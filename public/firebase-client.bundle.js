@@ -20652,36 +20652,85 @@ This typically indicates that your device does not have a healthy Internet conne
       handleFirestoreError(err, OperationType2.DELETE, `demo_requests/${requestId}`);
     }
   }
-  function subscribeUserRequests(onUpdate, onAuthChange) {
-    let unsubSnap = null;
+  async function submitTrialApplication({ fullName, email, organization, useCase, planTier, lang }) {
+    const user = await ensureSignedIn();
+    if (!user) return null;
+    const validUseCases = ["education", "launch", "publishing", "toys", "marketing", "events"];
+    const validPlans = ["creator-pro", "studio-premium"];
+    const now = /* @__PURE__ */ new Date();
+    const expires = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1e3);
+    const payload = {
+      ownerId: user.uid,
+      fullName: String(fullName || user.displayName || "Applicant").trim().slice(0, 100) || "Applicant",
+      email: String(email || user.email || "").trim().slice(0, 200),
+      organization: String(organization || "Independent Studio").trim().slice(0, 150) || "Independent Studio",
+      useCase: validUseCases.includes(useCase) ? useCase : "education",
+      planTier: validPlans.includes(planTier) ? planTier : "studio-premium",
+      lang: ["en", "zh-Hant", "ja"].includes(lang) ? lang : "en",
+      trialDays: 30,
+      status: "pending",
+      createdAt: now.toISOString(),
+      expiresAt: expires.toISOString()
+    };
+    try {
+      const ref = await addDoc(collection(db, "trial_applications"), payload);
+      return { applicationId: ref.id, expiresAt: payload.expiresAt, user };
+    } catch (err) {
+      handleFirestoreError(err, OperationType2.CREATE, "trial_applications");
+    }
+  }
+  async function deleteTrialApplication(applicationId) {
+    if (!auth.currentUser) return;
+    try {
+      await deleteDoc(doc(db, "trial_applications", applicationId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType2.DELETE, `trial_applications/${applicationId}`);
+    }
+  }
+  function subscribeUserData({ onRequests, onTrials, onAuthChange }) {
+    let unsubReqs = null;
+    let unsubTrials = null;
     onAuthStateChanged(auth, (user) => {
-      if (unsubSnap) {
-        unsubSnap();
-        unsubSnap = null;
+      if (unsubReqs) {
+        unsubReqs();
+        unsubReqs = null;
+      }
+      if (unsubTrials) {
+        unsubTrials();
+        unsubTrials = null;
       }
       if (onAuthChange) onAuthChange(user);
       if (!user) {
-        onUpdate([]);
+        if (onRequests) onRequests([]);
+        if (onTrials) onTrials([]);
         return;
       }
-      const q2 = query(
-        collection(db, "demo_requests"),
-        where("ownerId", "==", user.uid)
-      );
-      unsubSnap = onSnapshot(
-        q2,
+      const reqQ = query(collection(db, "demo_requests"), where("ownerId", "==", user.uid));
+      unsubReqs = onSnapshot(
+        reqQ,
         (snap) => {
           const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-          onUpdate(docs);
+          if (onRequests) onRequests(docs);
         },
         (err) => handleFirestoreError(err, OperationType2.LIST, "demo_requests")
+      );
+      const trialQ = query(collection(db, "trial_applications"), where("ownerId", "==", user.uid));
+      unsubTrials = onSnapshot(
+        trialQ,
+        (snap) => {
+          const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+          if (onTrials) onTrials(docs);
+        },
+        (err) => handleFirestoreError(err, OperationType2.LIST, "trial_applications")
       );
     });
   }
   window.ARWISDOM_FIREBASE = {
     submitDemoRequest,
     deleteDemoRequest,
-    subscribeUserRequests,
+    submitTrialApplication,
+    deleteTrialApplication,
+    subscribeUserData,
     signOutUser: () => signOut(auth),
     getCurrentUser: () => auth.currentUser,
     isEmbedded: () => window.self !== window.top

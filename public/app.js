@@ -336,15 +336,23 @@ function renderAll() {
   const group = (arr) => `<div class="ticker-group">${arr.map((s, i) => `<span>${s}</span><span style="color:${['#D9F93B','#FF3B1D','#1D5BFF','#D9F93B'][i%4]}">${['★','●','▲','★'][i%4]}</span>`).join('')}</div>`;
   document.getElementById('ticker-track').innerHTML = group(d.ticker) + group(d.ticker);
 
+  const videoNavLabels = { en: 'Promo Film', 'zh-Hant': '介紹影片', ja: '紹介動画' };
+  const navVideoEl = document.getElementById('nav-video');
+  if (navVideoEl) navVideoEl.textContent = videoNavLabels[state.lang] || videoNavLabels.en;
   document.getElementById('nav-features').textContent = d.nav.features;
   document.getElementById('nav-apps').textContent = d.nav.apps;
-  document.getElementById('nav-workflow').textContent = d.nav.workflow;
+  const trialNavLabels = { en: '30-Day Trial', 'zh-Hant': '30天免費試用', ja: '30日間無料試用' };
+  const heroTrialCta = { en: 'Apply 30-Day Free Trial →', 'zh-Hant': '申請 30 天免費試用 →', ja: '30日間無料トライアル申込 →' };
+  const navTrialEl = document.getElementById('nav-trial');
+  if (navTrialEl) navTrialEl.textContent = trialNavLabels[state.lang] || trialNavLabels.en;
   document.getElementById('nav-plans').textContent = d.nav.plans;
   document.getElementById('bag-btn-label').textContent = d.nav.bag;
 
   document.getElementById('hero-eyebrow').textContent = d.hero.eyebrow;
   document.getElementById('hero-title').textContent = d.hero.title;
   document.getElementById('hero-copy').textContent = d.hero.copy;
+  const heroTrialEl = document.getElementById('hero-cta-trial');
+  if (heroTrialEl) heroTrialEl.textContent = heroTrialCta[state.lang] || heroTrialCta.en;
   document.getElementById('hero-cta-primary').textContent = d.hero.cta1;
   document.getElementById('hero-cta-secondary').textContent = d.hero.cta2;
   document.getElementById('hero-card-tag').textContent = d.hero.cardTag;
@@ -366,11 +374,14 @@ function renderAll() {
   document.getElementById('brief-email').placeholder = d.bag.emailPlaceholder;
   document.getElementById('brief-submit-btn').textContent = d.bag.submitBtn;
 
+  renderPromoVideo();
   renderShowcaseAndInfographics();
   renderFeatures();
   renderApplications();
+  renderTrialSection();
   renderPlans();
   renderBag();
+  renderMyTrials();
 }
 
 const VISUAL_DATA = {
@@ -577,10 +588,15 @@ const MODE_IMAGES = {
   0: 'assets/modes/mode-01.jpg',
   1: 'assets/modes/mode-02.jpg',
   2: 'assets/modes/mode-03.jpg',
+  3: 'assets/modes/mode-04-ai.jpg',
   4: 'assets/modes/mode-05.jpg',
   5: 'assets/arwisdom-toys.jpg',
   6: 'assets/arwisdom-launch.jpg',
-  10: 'assets/modes/mode-04.jpg'
+  7: 'assets/modes/mode-08.jpg',
+  8: 'assets/modes/mode-09.jpg',
+  9: 'assets/modes/mode-10.jpg',
+  10: 'assets/modes/mode-04.jpg',
+  11: 'assets/modes/mode-12.jpg'
 };
 
 function renderFeatures() {
@@ -881,25 +897,416 @@ document.getElementById('brief-form').addEventListener('submit', async (e) => {
   }
 });
 
+const TRIAL_I18N = {
+  en: {
+    badge: '30-DAY FREE TRIAL ACCOUNT',
+    title: 'Test All 12 AR Modes Free for 30 Days.',
+    sub: 'Apply for an ARWISDOM Studio trial account to build real WebAR demos for your school, brand launch, book, or toy line—with zero credit card required.',
+    perks: [
+      'Full 30-day access to all 12 WebAR Modes (QR, NFC, GPS, AI Avatars & Projection)',
+      'Publish live browser links & dynamic QR codes for iOS & Android testing',
+      'No credit card or automatic billing after 30 days',
+      'Priority onboarding review & sample 3D starter kit'
+    ],
+    footnote: '30 DAYS FREE · NO CREDIT CARD · INSTANT APPLICATION TRACKING',
+    lblName: 'Full Name',
+    phName: 'Alex Chen',
+    lblEmail: 'Work or School Email',
+    phEmail: 'alex@studio.com',
+    lblOrg: 'Company / School / Studio',
+    phOrg: 'Horizon Publishing / STEM Lab',
+    lblUseCase: 'Primary Application',
+    lblPlan: 'Trial Account Tier',
+    useCases: [
+      ['education', 'Education & STEM'],
+      ['launch', 'Product Launch'],
+      ['publishing', 'Interactive AR Publishing'],
+      ['toys', 'AR Toys & Collectibles'],
+      ['marketing', 'Marketing & Retail'],
+      ['events', 'Events & Tourism']
+    ],
+    plans: [
+      ['studio-premium', 'Studio Premium (30-Day Free Trial)'],
+      ['creator-pro', 'Creator Pro (30-Day Free Trial)']
+    ],
+    submitBtn: 'Submit 30-Day Trial Application',
+    myTrialsTitle: 'My 30-Day Trial Applications',
+    statusPending: '30-Day Trial Pending',
+    expiresLabel: 'Valid 30 days until',
+    withdraw: 'Withdraw',
+    appliedToast: (id) => `30-Day Trial application submitted! (#${id})`,
+    signInPrompt: 'Sign in with Google to submit your 30-day trial application.'
+  },
+  'zh-Hant': {
+    badge: '30 天免費試用帳號申請',
+    title: '免費體驗完整 12 種 WebAR 模式長達 30 天。',
+    sub: '立即申請 ARWISDOM Studio 試用帳號，為您的學校教材、新品發表、互動出版或潮玩專案打造真實 WebAR 體驗——免綁信用卡。',
+    perks: [
+      '完整開放 12 種 WebAR 模式（QR、NFC、GPS、AI 虛擬化身與 AR 投影）30 天',
+      '支援發佈即時瀏覽器測試連結與動態 QR Code（iOS / Android 實機體驗）',
+      '免填信用卡，30 天到期絕不自動扣款',
+      '專人快速審核開通，並附贈 3D 入門素材套件'
+    ],
+    footnote: '30 天全功能試用 · 免信用卡 · 即時追蹤申請進度',
+    lblName: '聯絡人姓名',
+    phName: '陳小明',
+    lblEmail: '工作或學校信箱',
+    phEmail: 'alex@studio.com',
+    lblOrg: '公司 / 學校 / 工作室名稱',
+    phOrg: '創意出版社 / STEM 實驗室',
+    lblUseCase: '主要應用場景',
+    lblPlan: '申請試用方案',
+    useCases: [
+      ['education', '教育與 STEM 學習'],
+      ['launch', '新品發表與虛擬展間'],
+      ['publishing', '互動 AR 出版與印刷'],
+      ['toys', 'AR 玩具與潮流公仔'],
+      ['marketing', '互動行銷與新零售'],
+      ['events', '展覽活動與文化觀光']
+    ],
+    plans: [
+      ['studio-premium', 'Studio Premium 尊榮版（30 天免費試用）'],
+      ['creator-pro', 'Creator Pro 創作者版（30 天免費試用）']
+    ],
+    submitBtn: '送出 30 天免費試用申請',
+    myTrialsTitle: '我的 30 天試用申請紀錄',
+    statusPending: '30 天試用審核中',
+    expiresLabel: '30 天效期至',
+    withdraw: '撤回',
+    appliedToast: (id) => `已成功送出 30 天試用申請！（#${id}）`,
+    signInPrompt: '請使用 Google 登入以送出 30 天免費試用申請。'
+  },
+  ja: {
+    badge: '30日間無料トライアル申込',
+    title: '全12種のWebARモードを30日間無料でお試し。',
+    sub: '学校・新製品発表・インタラクティブ出版・ARトイ向けにARWISDOM Studioを30日間無料体験。クレジットカード登録は不要です。',
+    perks: [
+      '全12種のWebARモード（QR・NFC・GPS・AIアバター・AR投影）を30日間フル開放',
+      'iOS / Android実機で確認できる公開URL＆動的QRコードを即発行',
+      'クレジットカード不要・30日後の自動課金なし',
+      '優先オンボーディング審査＆3Dスターター素材付き'
+    ],
+    footnote: '30日間無料 · クレカ不要 · 申込状況をリアルタイム確認',
+    lblName: 'お名前',
+    phName: '山田 太郎',
+    lblEmail: 'ビジネス・学校メールアドレス',
+    phEmail: 'taro@studio.jp',
+    lblOrg: '企業・学校・スタジオ名',
+    phOrg: 'クリエイティブ出版社 / STEMラボ',
+    lblUseCase: '主な活用シーン',
+    lblPlan: '希望トライアルプラン',
+    useCases: [
+      ['education', '教育・STEM学習'],
+      ['launch', '新製品ローンチ'],
+      ['publishing', 'インタラクティブAR出版'],
+      ['toys', 'ARトイ＆コレクティブル'],
+      ['marketing', 'マーケティング＆リテール'],
+      ['events', 'イベント・観光・ギャラリー']
+    ],
+    plans: [
+      ['studio-premium', 'Studio Premium（30日間無料トライアル）'],
+      ['creator-pro', 'Creator Pro（30日間無料トライアル）']
+    ],
+    submitBtn: '30日間無料トライアルを申し込む',
+    myTrialsTitle: '30日間トライアル申込履歴',
+    statusPending: '30日間トライアル審査中',
+    expiresLabel: '30日間有効期限',
+    withdraw: '取消',
+    appliedToast: (id) => `30日間無料トライアルを申し込みました！（#${id}）`,
+    signInPrompt: '30日間無料トライアルを申し込むにはGoogleでサインインしてください。'
+  }
+};
+
+let savedTrialsCache = [];
+
+function renderTrialSection() {
+  const tr = TRIAL_I18N[state.lang] || TRIAL_I18N.en;
+  document.getElementById('trial-badge').textContent = tr.badge;
+  document.getElementById('trial-title').textContent = tr.title;
+  document.getElementById('trial-sub').textContent = tr.sub;
+  document.getElementById('trial-perks').innerHTML = tr.perks.map(p =>
+    `<li><span style="color:#D9F93B;font-weight:900;">✓</span><span>${p}</span></li>`
+  ).join('');
+  document.getElementById('trial-footnote').textContent = tr.footnote;
+
+  document.getElementById('lbl-trial-name').textContent = tr.lblName;
+  document.getElementById('trial-name').placeholder = tr.phName;
+  document.getElementById('lbl-trial-email').textContent = tr.lblEmail;
+  document.getElementById('trial-email').placeholder = tr.phEmail;
+  document.getElementById('lbl-trial-org').textContent = tr.lblOrg;
+  document.getElementById('trial-org').placeholder = tr.phOrg;
+  document.getElementById('lbl-trial-usecase').textContent = tr.lblUseCase;
+  document.getElementById('lbl-trial-plan').textContent = tr.lblPlan;
+  document.getElementById('trial-submit-btn').textContent = tr.submitBtn;
+
+  const ucSel = document.getElementById('trial-usecase');
+  const prevUc = ucSel.value || 'education';
+  ucSel.innerHTML = tr.useCases.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  ucSel.value = prevUc;
+
+  const plSel = document.getElementById('trial-plan');
+  const prevPl = plSel.value || 'studio-premium';
+  plSel.innerHTML = tr.plans.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  plSel.value = prevPl;
+}
+
+function renderMyTrials() {
+  const wrap = document.getElementById('my-trials-wrap');
+  const list = document.getElementById('my-trials-list');
+  const tr = TRIAL_I18N[state.lang] || TRIAL_I18N.en;
+  if (!wrap || !list) return;
+
+  if (!currentSignedInUser) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  document.getElementById('my-trials-title').textContent = tr.myTrialsTitle;
+  document.getElementById('trial-user-email').textContent = currentSignedInUser.email || '';
+
+  if (!savedTrialsCache.length) {
+    list.innerHTML = `<p style="margin:0;font-size:12px;color:var(--muted);">—</p>`;
+    return;
+  }
+
+  list.innerHTML = savedTrialsCache.slice(0, 5).map(item => {
+    const expDate = item.expiresAt ? String(item.expiresAt).slice(0, 10) : '';
+    const planLabel = item.planTier === 'creator-pro' ? 'Creator Pro' : 'Studio Premium';
+    return `
+      <div class="trial-status-row">
+        <div style="min-width:0;">
+          <strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.organization} · ${planLabel}</strong>
+          <span class="mono" style="color:var(--muted);">${tr.statusPending} · ${tr.expiresLabel} ${expDate}</span>
+        </div>
+        <button type="button" data-del-trial="${item.id}" style="border:none;background:none;color:var(--vermilion);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">${tr.withdraw}</button>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('[data-del-trial]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.ARWISDOM_FIREBASE) {
+        window.ARWISDOM_FIREBASE.deleteTrialApplication(btn.dataset.delTrial);
+      }
+    });
+  });
+}
+
+function showTrialAuthFallbackIfNeeded() {
+  const banner = document.getElementById('trial-auth-fallback');
+  const link = document.getElementById('trial-auth-link');
+  if (!banner || !link) return;
+  const u = new URL(window.location.href);
+  if (u.hostname === '127.0.0.1') u.hostname = 'localhost';
+  link.href = u.toString();
+  banner.style.display = 'block';
+}
+
+document.getElementById('trial-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const tr = TRIAL_I18N[state.lang] || TRIAL_I18N.en;
+  const submitBtn = document.getElementById('trial-submit-btn');
+  const fullName = document.getElementById('trial-name').value.trim();
+  const email = document.getElementById('trial-email').value.trim();
+  const organization = document.getElementById('trial-org').value.trim();
+  const useCase = document.getElementById('trial-usecase').value;
+  const planTier = document.getElementById('trial-plan').value;
+
+  submitBtn.disabled = true;
+  try {
+    if (!window.ARWISDOM_FIREBASE) throw new Error('Client SDK not loaded');
+    const res = await window.ARWISDOM_FIREBASE.submitTrialApplication({
+      fullName,
+      email,
+      organization,
+      useCase,
+      planTier,
+      lang: state.lang
+    });
+    if (!res) return;
+    document.getElementById('trial-org').value = '';
+    showToast(tr.appliedToast(res.applicationId.slice(0, 6).toUpperCase()));
+  } catch (err) {
+    const code = err?.code || '';
+    if (
+      window.self !== window.top ||
+      ['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/unauthorized-domain'].includes(code)
+    ) {
+      showTrialAuthFallbackIfNeeded();
+    }
+    showToast(tr.signInPrompt);
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
 if (window.ARWISDOM_FIREBASE) {
   if (window.ARWISDOM_FIREBASE.isEmbedded()) {
     showAuthFallbackIfNeeded();
+    showTrialAuthFallbackIfNeeded();
   }
-  window.ARWISDOM_FIREBASE.subscribeUserRequests(
-    (docs) => {
+  window.ARWISDOM_FIREBASE.subscribeUserData({
+    onRequests: (docs) => {
       savedRequestsCache = docs;
       renderSavedRequests();
     },
-    (user) => {
+    onTrials: (docs) => {
+      savedTrialsCache = docs;
+      renderMyTrials();
+    },
+    onAuthChange: (user) => {
       currentSignedInUser = user;
       if (user?.email) {
         const emailInput = document.getElementById('brief-email');
         if (emailInput && !emailInput.value) emailInput.value = user.email;
+        const trialEmail = document.getElementById('trial-email');
+        if (trialEmail && !trialEmail.value) trialEmail.value = user.email;
+      }
+      if (user?.displayName) {
+        const trialName = document.getElementById('trial-name');
+        if (trialName && !trialName.value) trialName.value = user.displayName;
       }
       renderSavedRequests();
+      renderMyTrials();
     }
-  );
+  });
 }
 
+const VIDEO_I18N = {
+  en: {
+    vlang: 'en',
+    eyebrow: '30-SECOND CAPTIONED FILM · 3 LANGUAGES',
+    title: 'See How ARWISDOM Studio Makes the Difference',
+    sub: 'Watch our 30-second captioned overview covering zero-app WebAR, all 12 AR modes, real-world impact, and why brands & educators switch.',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30s HD SHOWREEL (ENGLISH)',
+    stageBadge: 'CAPTIONS + AUDIO',
+    videoSrc: 'assets/videos/arwisdom-promo-en.mp4?v=12',
+    vttSrc: 'assets/videos/arwisdom-promo-en.vtt?v=12',
+    vttLang: 'en',
+    vttLabel: 'English',
+    chapters: [
+      { t: 0, time: '0:00', title: 'Zero-App WebAR' },
+      { t: 5, time: '0:05', title: 'QR · NFC · GPS' },
+      { t: 10, time: '0:10', title: 'AI Avatars & Projection' },
+      { t: 15, time: '0:15', title: 'Education & Books' },
+      { t: 20, time: '0:20', title: 'Launches & AR Toys' },
+      { t: 25, time: '0:25', title: '30-Day Free Trial' }
+    ]
+  },
+  zh: {
+    vlang: 'zh',
+    eyebrow: '30 秒三語字幕介紹影片 · EN / 繁中 / 日本語',
+    title: '30 秒看懂 ARWISDOM Studio 如何創造真正的差異',
+    sub: '完整呈現免下載 WebAR 優勢、12 大專業 AR 模式、教育與行銷實績，以及雲端即時更新如何倍增互動轉換。',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30 秒 HD 精華影片（繁體中文）',
+    stageBadge: '內建中文字幕 + 配樂',
+    videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=12',
+    vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=12',
+    vttLang: 'zh-Hant',
+    vttLabel: '繁體中文',
+    chapters: [
+      { t: 0, time: '0:00', title: '免下載 App WebAR' },
+      { t: 5, time: '0:05', title: 'QR · NFC · GPS' },
+      { t: 10, time: '0:10', title: 'AI 虛擬人與空間投影' },
+      { t: 15, time: '0:15', title: '教育與互動出版' },
+      { t: 20, time: '0:20', title: '新品發表與 AR 玩具' },
+      { t: 25, time: '0:25', title: '30 天免費試用' }
+    ]
+  },
+  ja: {
+    vlang: 'ja',
+    eyebrow: '30秒 3言語字幕付き紹介ムービー',
+    title: 'ARWISDOM Studio が選ばれる理由を30秒で体感',
+    sub: 'アプリ不要WebAR、全12種類のARモード、教育・新製品発表・ARトイでの圧倒的な成果を字幕付きでご紹介します。',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30秒 HD 紹介動画（日本語）',
+    stageBadge: '日本語字幕 + サウンド',
+    videoSrc: 'assets/videos/arwisdom-promo-ja.mp4?v=12',
+    vttSrc: 'assets/videos/arwisdom-promo-ja.vtt?v=12',
+    vttLang: 'ja',
+    vttLabel: '日本語',
+    chapters: [
+      { t: 0, time: '0:00', title: 'アプリ不要WebAR' },
+      { t: 5, time: '0:05', title: 'QR・NFC・GPS' },
+      { t: 10, time: '0:10', title: 'AIアバター＆空間投影' },
+      { t: 15, time: '0:15', title: '教育・AR出版' },
+      { t: 20, time: '0:20', title: '新製品発表・ARトイ' },
+      { t: 25, time: '0:25', title: '30日間無料トライアル' }
+    ]
+  }
+};
+
+let activeVideoLang = null;
+
+function mapSiteLangToVideoLang(lang) {
+  if (lang === 'zh-Hant') return 'zh';
+  if (lang === 'ja') return 'ja';
+  return 'en';
+}
+
+function renderPromoVideo(explicitVLang) {
+  const vlang = explicitVLang || mapSiteLangToVideoLang(state.lang);
+  const cfg = VIDEO_I18N[vlang] || VIDEO_I18N.en;
+
+  const eyebrowEl = document.getElementById('video-eyebrow');
+  if (!eyebrowEl) return;
+  eyebrowEl.textContent = cfg.eyebrow;
+  document.getElementById('video-title').textContent = cfg.title;
+  document.getElementById('video-sub').textContent = cfg.sub;
+  document.getElementById('video-stage-label').textContent = cfg.stageLabel;
+  document.getElementById('video-stage-badge').textContent = cfg.stageBadge;
+
+  document.querySelectorAll('#video-lang-pills button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.vlang === vlang);
+  });
+
+  const videoEl = document.getElementById('promo-video-player');
+  const sourceEl = document.getElementById('promo-video-source');
+  const trackEl = document.getElementById('promo-video-track');
+  if (videoEl && sourceEl && activeVideoLang !== vlang) {
+    const wasPlaying = !videoEl.paused && !videoEl.ended;
+    const prevTime = activeVideoLang ? videoEl.currentTime : 0;
+    activeVideoLang = vlang;
+    sourceEl.src = cfg.videoSrc;
+    if (trackEl) {
+      trackEl.src = cfg.vttSrc;
+      trackEl.srclang = cfg.vttLang;
+      trackEl.label = cfg.vttLabel;
+    }
+    videoEl.load();
+    if (prevTime > 0 && prevTime < 29) {
+      videoEl.addEventListener('loadedmetadata', () => {
+        try { videoEl.currentTime = prevTime; } catch (_) {}
+        if (wasPlaying) videoEl.play().catch(() => {});
+      }, { once: true });
+    } else if (wasPlaying) {
+      videoEl.play().catch(() => {});
+    }
+  }
+
+  const chWrap = document.getElementById('video-chapters');
+  if (chWrap) {
+    chWrap.innerHTML = cfg.chapters.map(c => `
+      <button type="button" class="video-chapter-btn" data-seek="${c.t}">
+        <span class="video-chapter-time mono">${c.time}</span>
+        <span class="video-chapter-title">${c.title}</span>
+      </button>
+    `).join('');
+    chWrap.querySelectorAll('[data-seek]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!videoEl) return;
+        videoEl.currentTime = Number(btn.dataset.seek);
+        videoEl.play().catch(() => {});
+      });
+    });
+  }
+}
+
+document.querySelectorAll('#video-lang-pills button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    renderPromoVideo(btn.dataset.vlang);
+  });
+});
+
 renderAll();
+
 

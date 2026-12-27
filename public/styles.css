@@ -664,4 +664,193 @@ body {
   transform: scale(1.07) rotate(-1deg);
 }
 
+/* 30-Day Free Trial Application Section */
+.trial-card {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.trial-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .trial-split { grid-template-columns: 0.92fr 1.08fr; }
+}
+.trial-pitch {
+  background: var(--cobalt);
+  color: var(--bg);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+@media (min-width: 900px) {
+  .trial-pitch { border-bottom: none; border-right: 2px solid var(--ink); }
+}
+.trial-heading {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.12;
+  margin: 14px 0 10px;
+}
+.trial-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  opacity: 0.92;
+}
+.trial-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.trial-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.trial-note {
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 247, 240, 0.28);
+  font-size: 12px;
+  color: var(--citrus);
+}
+.trial-form-wrap {
+  padding: 28px;
+  background: var(--surface);
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .form-row-2 { grid-template-columns: 1fr 1fr; }
+}
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.my-trials-wrap {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(20, 20, 19, 0.18);
+}
+.trial-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+/* Multilingual Captioned Promo Video Section */
+.promo-video-band {
+  background: linear-gradient(180deg, rgba(239, 236, 227, 0.55) 0%, rgba(250, 247, 240, 0) 100%);
+}
+.video-stage {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.video-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  border-bottom: 2px solid rgba(250, 247, 240, 0.14);
+}
+.video-live-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--citrus);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 11px;
+}
+.video-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0d0c;
+}
+.promo-video-el {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #0d0d0c;
+}
+.video-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+}
+@media (min-width: 760px) {
+  .video-chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1080px) {
+  .video-chapters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.video-chapter-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.video-chapter-btn:hover {
+  background: var(--citrus);
+  transform: translateY(-2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.video-chapter-time {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cobalt);
+}
+.video-chapter-title {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+
+
 

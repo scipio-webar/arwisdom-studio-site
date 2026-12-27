@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div class="ticker">
@@ -26,9 +26,10 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary">
-        <a href="#features" id="nav-features" class="nav-anchor">WebAR Features</a>
+        <a href="#promo-video" id="nav-video" class="nav-anchor">Promo Film</a>
+        <a href="#features" id="nav-features" class="nav-anchor">12 AR Modes</a>
         <a href="#applications" id="nav-apps" class="nav-anchor">Applications</a>
-        <a href="#workflow" id="nav-workflow" class="nav-anchor">How It Works</a>
+        <a href="#trial" id="nav-trial" class="nav-anchor">30-Day Trial</a>
         <a href="#plans" id="nav-plans" class="nav-anchor">Studio Premium</a>
       </nav>
 
@@ -54,7 +55,8 @@
           <h1 id="hero-title" class="hero-title"></h1>
           <p id="hero-copy" class="hero-copy"></p>
           <div class="hero-ctas">
-            <a href="#features" id="hero-cta-primary" class="btn btn-primary"></a>
+            <a href="#trial" id="hero-cta-trial" class="btn btn-primary"></a>
+            <a href="#features" id="hero-cta-primary" class="btn btn-citrus" style="padding:13px 20px;"></a>
             <a href="#applications" id="hero-cta-secondary" class="btn btn-secondary"></a>
           </div>
           <div id="hero-stats" class="hero-stats"></div>
@@ -68,6 +70,38 @@
             </div>
             <img src="assets/arwisdom-hero.jpg" alt="ARWISDOM WebAR scanning an interactive book and toy with floating 3D objects" class="hero-photo" />
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Language Captioned Promo Video -->
+    <section id="promo-video" class="section-block promo-video-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p id="video-eyebrow" class="eyebrow mono accent-red"></p>
+            <h2 id="video-title" class="section-title"></h2>
+            <p id="video-sub" class="section-sub"></p>
+          </div>
+          <div id="video-lang-pills" class="tabs" role="group" aria-label="Video language selector">
+            <button type="button" class="tab-btn" data-vlang="en">English · CC</button>
+            <button type="button" class="tab-btn" data-vlang="zh">繁體中文 · 字幕</button>
+            <button type="button" class="tab-btn" data-vlang="ja">日本語 · 字幕</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-stage-bar mono">
+            <span id="video-stage-label">30s CAPTIONED SHOWREEL · HD 720P</span>
+            <span id="video-stage-badge" class="video-live-pill">CC ON · SOUND</span>
+          </div>
+          <div class="video-player-wrap">
+            <video id="promo-video-player" class="promo-video-el" controls playsinline preload="metadata" poster="assets/arwisdom-hero.jpg">
+              <source id="promo-video-source" src="assets/videos/arwisdom-promo-en.mp4?v=12" type="video/mp4" />
+              <track id="promo-video-track" kind="captions" src="assets/videos/arwisdom-promo-en.vtt?v=12" srclang="en" label="English" />
+            </video>
+          </div>
+          <div id="video-chapters" class="video-chapters"></div>
         </div>
       </div>
     </section>
@@ -142,6 +176,70 @@
       </div>
     </section>
 
+    <!-- 30-Day Free Trial Account Application -->
+    <section id="trial" class="section-block">
+      <div class="container">
+        <div class="trial-card">
+          <div class="trial-split">
+            <div class="trial-pitch">
+              <div>
+                <span id="trial-badge" class="tag-pill mono" style="background:#D9F93B;color:#141413;"></span>
+                <h2 id="trial-title" class="trial-heading"></h2>
+                <p id="trial-sub" class="trial-sub"></p>
+                <ul id="trial-perks" class="trial-perks"></ul>
+              </div>
+              <div class="trial-note mono" id="trial-footnote"></div>
+            </div>
+
+            <div class="trial-form-wrap">
+              <div id="trial-auth-fallback" style="display:none;margin-bottom:12px;padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:var(--citrus);font-size:12px;">
+                <a id="trial-auth-link" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:var(--ink);">Open in Browser to Sign In</a>
+              </div>
+
+              <form id="trial-form" class="trial-form">
+                <div class="form-row-2">
+                  <div>
+                    <label for="trial-name" id="lbl-trial-name" class="field-label"></label>
+                    <input id="trial-name" type="text" required maxlength="100" class="text-input" />
+                  </div>
+                  <div>
+                    <label for="trial-email" id="lbl-trial-email" class="field-label"></label>
+                    <input id="trial-email" type="email" required maxlength="200" class="text-input" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="trial-org" id="lbl-trial-org" class="field-label"></label>
+                  <input id="trial-org" type="text" required maxlength="150" class="text-input" />
+                </div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label for="trial-usecase" id="lbl-trial-usecase" class="field-label"></label>
+                    <select id="trial-usecase" class="text-input"></select>
+                  </div>
+                  <div>
+                    <label for="trial-plan" id="lbl-trial-plan" class="field-label"></label>
+                    <select id="trial-plan" class="text-input"></select>
+                  </div>
+                </div>
+
+                <button id="trial-submit-btn" type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;"></button>
+              </form>
+
+              <div id="my-trials-wrap" class="my-trials-wrap" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong id="my-trials-title" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;"></strong>
+                  <span id="trial-user-email" class="mono" style="font-size:11px;color:var(--muted);"></span>
+                </div>
+                <div id="my-trials-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="plans" class="section-block">
       <div class="container">
         <div class="section-head">
@@ -204,7 +302,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="firebase-client.bundle.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="firebase-client.bundle.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

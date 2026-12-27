@@ -31,7 +31,7 @@
         },
         "status": {
           "type": "string",
-          "description": "Current inquiry status (submitted).",
+          "description": "Current inquiry status (submitted or cancelled).",
           "maxLength": 32
         },
         "createdAt": {
@@ -41,12 +41,78 @@
         }
       },
       "required": ["ownerId", "email", "lang", "itemsSummary", "estimatedTotal", "status", "createdAt"]
+    },
+    "TrialApplication": {
+      "title": "30-Day Free Trial Application",
+      "description": "A 30-day ARWISDOM Studio trial account application owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the applicant.",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Applicant full name.",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Applicant work or school email.",
+          "maxLength": 200
+        },
+        "organization": {
+          "type": "string",
+          "description": "Company, studio, publisher, or school name.",
+          "maxLength": 150
+        },
+        "useCase": {
+          "type": "string",
+          "description": "Primary WebAR application area.",
+          "maxLength": 32
+        },
+        "planTier": {
+          "type": "string",
+          "description": "Requested trial plan tier (creator-pro or studio-premium).",
+          "maxLength": 32
+        },
+        "lang": {
+          "type": "string",
+          "description": "Selected UI language (en, zh-Hant, or ja).",
+          "maxLength": 16
+        },
+        "trialDays": {
+          "type": "number",
+          "description": "Fixed 30-day trial duration."
+        },
+        "status": {
+          "type": "string",
+          "description": "Application status (pending or cancelled).",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 creation timestamp.",
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp 30 days after application.",
+          "maxLength": 64
+        }
+      },
+      "required": ["ownerId", "fullName", "email", "organization", "useCase", "planTier", "lang", "trialDays", "status", "createdAt", "expiresAt"]
     }
   },
   "firestore": {
     "/demo_requests/{requestId}": {
       "schema": "DemoRequest",
       "description": "User-owned Studio Bag demo and quote requests."
+    },
+    "/trial_applications/{applicationId}": {
+      "schema": "TrialApplication",
+      "description": "User-owned 30-day free trial account applications."
     }
   }
 }

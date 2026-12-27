@@ -1,21 +1,36 @@
 rules_version = '2';
 
 // Assumed Data Model:
-// Collection demo_requests (ID: auto-generated) -> fields:
-//   ownerId: string (required, immutable, == request.auth.uid, size 1..128)
-//   email: string (required, valid email, size <= 200)
-//   lang: string (required, in ['en', 'zh-Hant', 'ja'], size <= 16)
-//   itemsSummary: string (required, size 1..500)
-//   estimatedTotal: number (required, >= 0 && <= 1000000)
-//   status: string (required, == 'submitted' on create, in ['submitted', 'cancelled'], size <= 32)
-//   createdAt: string (required, immutable, size 1..64)
+// 1. Collection demo_requests (ID: auto-generated) -> fields:
+//    ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    email: string (required, valid email, size 5..200)
+//    lang: string (required, in ['en', 'zh-Hant', 'ja'], size <= 16)
+//    itemsSummary: string (required, size 1..500)
+//    estimatedTotal: number (required, >= 0 && <= 1000000)
+//    status: string (required, == 'submitted' on create, in ['submitted', 'cancelled'], size <= 32)
+//    createdAt: string (required, immutable, size 1..64)
+// 2. Collection trial_applications (ID: auto-generated) -> fields:
+//    ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    fullName: string (required, size 1..100)
+//    email: string (required, valid email, size 5..200)
+//    organization: string (required, size 1..150)
+//    useCase: string (required, in ['education', 'launch', 'publishing', 'toys', 'marketing', 'events'])
+//    planTier: string (required, in ['creator-pro', 'studio-premium'])
+//    lang: string (required, in ['en', 'zh-Hant', 'ja'])
+//    trialDays: number (required, immutable, == 30)
+//    status: string (required, == 'pending' on create, in ['pending', 'cancelled'])
+//    createdAt: string (required, immutable, size 1..64)
+//    expiresAt: string (required, immutable, size 1..64)
 //
 // Access Matrix:
 // Collection demo_requests ->
-//   get, list: authenticated owner only (resource.data.ownerId == request.auth.uid)
-//   create: authenticated owner only (request.resource.data.ownerId == request.auth.uid, status == 'submitted', valid schema)
-//   update: authenticated owner only (resource.data.ownerId == request.auth.uid, immutable ownerId & createdAt, valid schema)
-//   delete: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   get, list, delete: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   create: authenticated owner only (ownerId == request.auth.uid, status == 'submitted', valid schema)
+//   update: authenticated owner only (immutable ownerId & createdAt, valid schema)
+// Collection trial_applications ->
+//   get, list, delete: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   create: authenticated owner only (ownerId == request.auth.uid, trialDays == 30, status == 'pending', valid schema)
+//   update: authenticated owner only (immutable ownerId, trialDays, createdAt, expiresAt, valid schema)
 // All other paths: denied by default.
 
 service cloud.firestore {
@@ -65,6 +80,37 @@ service cloud.firestore {
         && data.createdAt.size() <= 64;
     }
 
+    function isValidTrialApplication(data) {
+      return hasRequiredFields(['ownerId', 'fullName', 'email', 'organization', 'useCase', 'planTier', 'lang', 'trialDays', 'status', 'createdAt', 'expiresAt'])
+        && hasOnlyAllowedFields(['ownerId', 'fullName', 'email', 'organization', 'useCase', 'planTier', 'lang', 'trialDays', 'status', 'createdAt', 'expiresAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 100
+        && isValidEmail(data.email)
+        && data.organization is string
+        && data.organization.size() >= 1
+        && data.organization.size() <= 150
+        && data.useCase is string
+        && data.useCase in ['education', 'launch', 'publishing', 'toys', 'marketing', 'events']
+        && data.planTier is string
+        && data.planTier in ['creator-pro', 'studio-premium']
+        && data.lang is string
+        && data.lang in ['en', 'zh-Hant', 'ja']
+        && data.trialDays is number
+        && data.trialDays == 30
+        && data.status is string
+        && data.status in ['pending', 'cancelled']
+        && data.createdAt is string
+        && data.createdAt.size() >= 1
+        && data.createdAt.size() <= 64
+        && data.expiresAt is string
+        && data.expiresAt.size() >= 1
+        && data.expiresAt.size() <= 64;
+    }
+
     match /demo_requests/{requestId} {
       allow get, list: if isAuthenticated()
         && resource.data.ownerId == request.auth.uid;
@@ -78,6 +124,25 @@ service cloud.firestore {
         && resource.data.ownerId == request.auth.uid
         && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
         && isValidDemoRequest(request.resource.data);
+
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /trial_applications/{applicationId} {
+      allow get, list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.trialDays == 30
+        && request.resource.data.status == 'pending'
+        && isValidTrialApplication(request.resource.data);
+
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'trialDays', 'createdAt', 'expiresAt'])
+        && isValidTrialApplication(request.resource.data);
 
       allow delete: if isAuthenticated()
         && resource.data.ownerId == request.auth.uid;
