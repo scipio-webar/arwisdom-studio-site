@@ -26,13 +26,13 @@ const I18N = {
     feat: {
       eyebrow: '12 WEBAR MODES + STUDIO PLATFORM',
       title: '12 AR Modes Inside ARWISDOM Studio Premium',
-      sub: 'QR code, NFC tap, GPS geo-location, spatial AR projection, 6DoF SLAM, 360° portals, and interactive 3D—all running straight in the mobile browser with zero app downloads.',
-      cats: { All: '12 AR Modes', Activation: 'Activation (3)', Tracking: 'Tracking & Projection (6)', Immersive: 'Immersive 3D (3)', Studio: 'Studio & Analytics (4)' },
+      sub: 'QR code, NFC tap, GPS geo-location, AI-powered AR avatars, spatial AR projection, 6DoF SLAM, and 360° portals—all running straight in the mobile browser with zero app downloads.',
+      cats: { All: '12 AR Modes', Activation: 'Activation (3)', Tracking: 'Tracking & AI (6)', Immersive: 'Immersive 3D (3)', Studio: 'Studio & Analytics (4)' },
       items: [
         { title: '01. QR Code Activation AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: 'Launch WebAR instantly from print books, packaging, billboards, menus, and event badges with dynamic, updatable QR kits.' },
         { title: '02. NFC Tap-to-Activate AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'Tap any smartphone to NFC-embedded toys, vinyl sleeves, business cards, or museum plaques to summon AR without opening a scanner.' },
         { title: '03. GPS & Geo-Location AR', cat: 'Activation', tag: 'MODE 03 · GPS', color: '#FF3B1D', desc: 'Pin outdoor AR sculptures, city treasure hunts, campus tours, and retail store unlocks to exact GPS coordinates and geofences.' },
-        { title: '04. Alpha Hologram Video AR', cat: 'Tracking', tag: 'MODE 04 · HOLOGRAM', color: '#1D5BFF', desc: 'Place transparent green-screen/alpha-channel human presenters, spokespeople, and performances directly into real space.' },
+        { title: '04. AI-Powered AR Avatars', cat: 'Tracking', tag: 'MODE 04 · AI AVATAR', color: '#1D5BFF', desc: 'Summon conversational 3D & hologram AI avatars into real space—virtual tutors, brand ambassadors, and multilingual museum guides that talk and react in real time.' },
         { title: '05. Image Tracking AR', cat: 'Tracking', tag: 'MODE 05 · IMAGE', color: '#1D5BFF', desc: 'Lock crisp 3D models, animations, and interactive buttons directly onto posters, flyers, business cards, and print ads.' },
         { title: '06. Multi-Target Tracking (100+)', cat: 'Tracking', tag: 'MODE 06 · MULTI', color: '#1D5BFF', desc: 'Recognize up to 100 book pages, trading cards, gallery artworks, and retail boxes simultaneously with seamless scene switching.' },
         { title: '07. World & Surface SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'Anchor true-to-scale 3D products, furniture, and animated characters onto tables, floors, and outdoor ground planes.' },
@@ -127,13 +127,13 @@ const I18N = {
     feat: {
       eyebrow: '12 大 WEBAR 模式 + 工作室平台',
       title: 'ARWISDOM Studio Premium 完整 12 種 AR 模式',
-      sub: '涵蓋 QR Code、NFC 感應、GPS 定位、空間 AR 投影、6DoF 平面追蹤、360° 任意門與互動 3D，全數免下載 App 直接於手機瀏覽器運行。',
-      cats: { All: '12 種 AR 模式', Activation: '啟動觸發 (3)', Tracking: '追蹤與投影 (6)', Immersive: '沉浸 3D (3)', Studio: '工作室與分析 (4)' },
+      sub: '涵蓋 QR Code、NFC 感應、GPS 定位、AI 智能虛擬化身、空間 AR 投影、6DoF 平面追蹤與 360° 任意門，全數免下載 App 直接於手機瀏覽器運行。',
+      cats: { All: '12 種 AR 模式', Activation: '啟動觸發 (3)', Tracking: '追蹤與 AI (6)', Immersive: '沉浸 3D (3)', Studio: '工作室與分析 (4)' },
       items: [
         { title: '01. QR Code 即掃啟動 AR', cat: 'Activation', tag: '模式 01 · QR', color: '#FF3B1D', desc: '從實體書籍、包裝盒、戶外看板、菜單與活動識別證一掃即啟，支援隨時更新內容的動態 QR 套件。' },
         { title: '02. NFC 輕觸感應 AR', cat: 'Activation', tag: '模式 02 · NFC', color: '#FF3B1D', desc: '手機輕靠內嵌 NFC 晶片的公仔、黑膠唱片、名片或展覽說明牌，免開掃描器直接召喚 AR 體驗。' },
         { title: '03. GPS 地理定位 AR', cat: 'Activation', tag: '模式 03 · GPS', color: '#FF3B1D', desc: '將戶外巨型 AR 裝置、城市尋寶任務、校園導覽與門市限定優惠精準錨定於 GPS 座標與地理圍欄。' },
-        { title: '04. 去背全息影片 AR', cat: 'Tracking', tag: '模式 04 · 全息影音', color: '#1D5BFF', desc: '將去背透明背景的真人代言人、講師導覽與舞台演出直接投影至現實空間中。' },
+        { title: '04. AI 智能虛擬化身 AR', cat: 'Tracking', tag: '模式 04 · AI 化身', color: '#1D5BFF', desc: '將支援即時語音對話的 3D 與全息 AI 虛擬化身召喚至現實空間——化身專屬助教、品牌大使與多語展覽導覽員。' },
         { title: '05. 單圖平面追蹤 AR', cat: 'Tracking', tag: '模式 05 · 圖像', color: '#1D5BFF', desc: '將高精細 3D 模型、動態特效與互動按鈕穩固鎖定於海報、傳單、名片與平面廣告上。' },
         { title: '06. 百圖多目標追蹤 (100+)', cat: 'Tracking', tag: '模式 06 · 多圖', color: '#1D5BFF', desc: '同時辨識高達 100 張書籍內頁、遊戲卡牌、展覽畫作與產品包裝，實現無縫翻頁切換體驗。' },
         { title: '07. 空間平面 SLAM (6DoF)', cat: 'Tracking', tag: '模式 07 · SLAM', color: '#1D5BFF', desc: '將真實比例的 3D 商品、家具或角色穩固放置於桌面、地板與戶外地面空間。' },
@@ -228,13 +228,13 @@ const I18N = {
     feat: {
       eyebrow: '12種類のWEBARモード + 制作スタジオ',
       title: 'ARWISDOM Studio Premium の全12種ARモード',
-      sub: 'QRコード、NFCタッチ、GPSロケーション、空間ARプロジェクション、6DoF SLAM、360°ポータル、3Dコンフィギュレーターまでアプリ不要で完結。',
-      cats: { All: '12種のARモード', Activation: '起動トリガー (3)', Tracking: '認識・投影 (6)', Immersive: '没入3D (3)', Studio: '制作・分析 (4)' },
+      sub: 'QRコード、NFCタッチ、GPSロケーション、AI搭載ARアバター、空間ARプロジェクション、6DoF SLAM、360°ポータルまでアプリ不要で完結。',
+      cats: { All: '12種のARモード', Activation: '起動トリガー (3)', Tracking: '認識・AI (6)', Immersive: '没入3D (3)', Studio: '制作・分析 (4)' },
       items: [
         { title: '01. QRコード起動 AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: '書籍、パッケージ、屋外看板、メニュー、イベントパスからカメラで即起動。中身を後から更新できる動的QRに対応。' },
         { title: '02. NFCタッチ起動 AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'NFC内蔵トイ、レコードジャケット、名刺、美術館プレートにスマホをかざすだけでスキャン不要のAR体験を起動。' },
         { title: '03. GPS・ジオロケーション AR', cat: 'Activation', tag: 'MODE 03 · GPS', color: '#FF3B1D', desc: '緯度経度とジオフェンスに連動した屋外ARアート、街歩き宝探し、キャンパスツアー、店舗限定アンロックを実現。' },
-        { title: '04. 透過ホログラム動画 AR', cat: 'Tracking', tag: 'MODE 04 · ホログラム', color: '#1D5BFF', desc: '背景透過クロマ／アルファ動画により、リアルな人物ガイドやアンバサダー、ステージ演出を空間に召喚。' },
+        { title: '04. AIパワード ARアバター', cat: 'Tracking', tag: 'MODE 04 · AIアバター', color: '#1D5BFF', desc: 'リアルタイム音声会話ができる3D＆ホログラムAIアバターを現実空間に召喚。AI家庭教師、ブランド大使、多言語ガイドとして活躍。' },
         { title: '05. 画像トラッキング AR', cat: 'Tracking', tag: 'MODE 05 · 画像認識', color: '#1D5BFF', desc: 'ポスター、チラシ、名刺、雑誌広告に高精細3Dモデルやアニメーション、CTAボタンをピタッと固定表示。' },
         { title: '06. マルチターゲット認識 (100+)', cat: 'Tracking', tag: 'MODE 06 · マルチ', color: '#1D5BFF', desc: '書籍ページ、トレカ、ギャラリー作品、商品箱を最大100種まで同時に高精度認識しスムーズに演出を切替。' },
         { title: '07. 空間・平面SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'テーブルや床、屋外空間に実寸大の3D商品・家具・キャラクターをリアルに固定配置。' },
@@ -545,8 +545,8 @@ const MODE_SVGS = [
   `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><circle cx="114" cy="54" r="30" fill="#D9F93B" stroke="#141413" stroke-width="3"/><circle cx="114" cy="54" r="18" stroke="#141413" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="114" cy="54" r="7" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><path d="M74 38 C82 46 82 62 74 70" stroke="#1D5BFF" stroke-width="3.5" stroke-linecap="round"/><path d="M64 30 C76 42 76 66 64 78" stroke="#1D5BFF" stroke-width="3.5" stroke-linecap="round"/><rect x="24" y="20" width="34" height="68" rx="8" fill="#141413" stroke="#141413" stroke-width="2.5"/><rect x="29" y="27" width="24" height="50" rx="4" fill="#FAF7F0"/><circle cx="41" cy="52" r="7" fill="#FF3B1D" stroke="#141413" stroke-width="2"/></svg>`,
   // 03 GPS & Geo-Location AR
   `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><ellipse cx="80" cy="84" rx="58" ry="14" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><ellipse cx="80" cy="84" rx="34" ry="8" stroke="#1D5BFF" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M80 18 C64 18 52 30 52 46 C52 65 80 84 80 84 C80 84 108 65 108 46 C108 30 96 18 80 18 Z" fill="#FF3B1D" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="45" r="11" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><circle cx="34" cy="34" r="6" fill="#1D5BFF" stroke="#141413" stroke-width="2"/><circle cx="128" cy="38" r="7" fill="#D9F93B" stroke="#141413" stroke-width="2"/></svg>`,
-  // 04 Spatial AR Projection
-  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="18" y="64" width="32" height="22" rx="5" fill="#141413"/><circle cx="42" cy="75" r="6" fill="#D9F93B"/><polygon points="50,70 134,20 134,90 50,80" fill="#1D5BFF" fill-opacity="0.22" stroke="#1D5BFF" stroke-width="2" stroke-dasharray="5 3"/><rect x="122" y="18" width="18" height="74" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><circle cx="102" cy="54" r="18" fill="#FF3B1D" stroke="#141413" stroke-width="3"/><polygon points="102,42 112,62 92,62" fill="#D9F93B" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  // 04 AI-Powered AR Avatars (full-bleed 4:3 studio editorial art)
+  `<svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="bg4" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F2E8"/><stop offset="1" stop-color="#E5DDD0"/></linearGradient><radialGradient id="halo4" cx="0.5" cy="0.46" r="0.48"><stop stop-color="#1D5BFF" stop-opacity="0.30"/><stop offset="1" stop-color="#1D5BFF" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#bg4)"/><circle cx="192" cy="144" r="126" fill="url(#halo4)"/><ellipse cx="192" cy="252" rx="112" ry="20" fill="#1D5BFF" fill-opacity="0.16" stroke="#1D5BFF" stroke-width="2.5" stroke-dasharray="7 5"/><ellipse cx="192" cy="252" rx="70" ry="12" fill="#D9F93B" fill-opacity="0.55" stroke="#141413" stroke-width="2.5"/><path d="M126 244 C132 184 158 166 192 166 C226 166 252 184 258 244 Z" fill="#1D5BFF" stroke="#141413" stroke-width="4" stroke-linejoin="round"/><path d="M168 172 L192 204 L216 172" stroke="#D9F93B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="192" cy="112" r="46" fill="#FAF7F0" stroke="#141413" stroke-width="4"/><rect x="160" y="96" width="64" height="24" rx="12" fill="#141413"/><circle cx="178" cy="108" r="6" fill="#D9F93B"/><circle cx="206" cy="108" r="6" fill="#D9F93B"/><path d="M180 134 Q192 144 204 134" stroke="#FF3B1D" stroke-width="4" stroke-linecap="round"/><path d="M144 96 C140 62 164 46 192 46 C220 46 244 62 240 96" stroke="#FF3B1D" stroke-width="5" stroke-linecap="round"/><rect x="262" y="42" width="114" height="58" rx="14" fill="#FFFFFF" stroke="#141413" stroke-width="3.5"/><path d="M262 78 L244 90 L274 96" fill="#FFFFFF" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><rect x="278" y="64" width="6" height="18" rx="3" fill="#FF3B1D"/><rect x="290" y="54" width="6" height="34" rx="3" fill="#1D5BFF"/><rect x="302" y="60" width="6" height="24" rx="3" fill="#141413"/><rect x="314" y="52" width="6" height="38" rx="3" fill="#FF3B1D"/><rect x="326" y="62" width="6" height="20" rx="3" fill="#1D5BFF"/><rect x="338" y="58" width="6" height="28" rx="3" fill="#141413"/><rect x="350" y="66" width="6" height="14" rx="3" fill="#FF3B1D"/><path d="M72 64 L78 78 L92 84 L78 90 L72 104 L66 90 L52 84 L66 78 Z" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><rect x="28" y="34" width="110" height="30" rx="9" fill="#141413"/><text x="83" y="53" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#D9F93B">AI AVATAR</text></svg>`,
   // 05 Image Tracking AR
   `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="36" y="26" width="88" height="60" rx="8" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><path d="M26 36 V20 H42 M118 20 H134 V36 M26 72 V88 H42 M118 88 H134 V72" stroke="#FF3B1D" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="56" r="14" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="86" y="42" width="24" height="28" rx="5" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/></svg>`,
   // 06 Multi-Target Tracking (100+)
@@ -577,7 +577,6 @@ const MODE_IMAGES = {
   0: 'assets/modes/mode-01.jpg',
   1: 'assets/modes/mode-02.jpg',
   2: 'assets/modes/mode-03.jpg',
-  3: 'assets/arwisdom-education.jpg',
   4: 'assets/modes/mode-05.jpg',
   5: 'assets/arwisdom-toys.jpg',
   6: 'assets/arwisdom-launch.jpg',
