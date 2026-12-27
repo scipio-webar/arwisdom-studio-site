@@ -1062,6 +1062,80 @@ body {
   transform: translate(-1px, -1px);
 }
 
+/* Customised AR Solutions — Talk to Our Agent, We Build for You */
+.custom-solutions-band {
+  background: linear-gradient(180deg, rgba(250, 247, 240, 0) 0%, rgba(239, 236, 227, 0.72) 100%);
+}
+.custom-ar-card {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--cobalt);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .custom-ar-card {
+    grid-template-columns: 1.35fr 0.65fr;
+    padding: 36px;
+  }
+}
+.custom-ar-title {
+  margin: 14px 0 10px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--bg);
+}
+.custom-ar-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(250, 247, 240, 0.9);
+  max-width: 620px;
+}
+.custom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.custom-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 247, 240, 0.35);
+  background: rgba(20, 20, 19, 0.28);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.custom-ar-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.custom-cta-note {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.custom-agent-btn, .custom-portal-btn {
+  width: 100%;
+  text-align: center;
+}
+
+
 
 
 

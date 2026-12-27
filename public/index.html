@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <div class="ticker">
@@ -268,6 +268,25 @@
         <div id="plans-grid" class="three-grid"></div>
       </div>
     </section>
+
+    <!-- Customised AR Solutions — Talk to Our Agent, We Build for You -->
+    <section id="custom-solutions" class="section-block custom-solutions-band">
+      <div class="container">
+        <div class="custom-ar-card">
+          <div class="custom-ar-left">
+            <span id="custom-badge" class="tag-pill mono" style="background:var(--citrus);color:var(--ink);"></span>
+            <h2 id="custom-title" class="custom-ar-title"></h2>
+            <p id="custom-sub" class="custom-ar-sub"></p>
+            <div id="custom-chips" class="custom-chips"></div>
+          </div>
+          <div class="custom-ar-right">
+            <p id="custom-cta-note" class="custom-cta-note mono"></p>
+            <button id="custom-agent-btn" type="button" class="btn btn-primary custom-agent-btn"></button>
+            <a id="custom-portal-link" href="https://ar.madmadman.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary custom-portal-btn"></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -330,6 +349,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-client.bundle.js?v=13"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

@@ -407,6 +407,47 @@ function renderAll() {
     </div>
   `).join('');
 
+  const customI18n = {
+    en: {
+      badge: 'CUSTOMISED AR SOLUTIONS · WE BUILD FOR YOU',
+      title: 'Need a Customised AR Solution? Talk to Our Agent — We Build for You.',
+      sub: 'From bespoke 3D modeling and AI avatars to museum installations, custom CRM/API integrations, and global multi-language campaigns across iOS, Android, PC & Mac—our specialist team designs, builds, and launches everything end to end.',
+      chips: ['Bespoke 3D & AI Avatars', 'Custom UX & API Integration', 'End-to-End Turnkey Launch', 'Dedicated Project Agent'],
+      note: 'DIRECT CONSULTATION · FAST PROPOSAL',
+      agentBtn: 'Talk to Our Agent →',
+      portalBtn: 'ARWISDOM Studio Login ↗'
+    },
+    'zh-Hant': {
+      badge: '專屬客製化 AR 解決方案 · 專人為您量身打造',
+      title: '需要客製化 AR 專案？聯繫我們的專員——我們為您全程打造。',
+      sub: '無論是專屬 3D 角色建模、AI 虛擬導覽員、博物館與展場空間投影、企業系統 API 串接，或是跨 iOS、Android、PC 與 Mac 的多語行銷活動，我們的團隊皆能從企劃到上線一站式包辦。',
+      chips: ['客製 3D 與 AI 虛擬人', '專屬 UX 與系統整合', '一站式專案全包上線', '專屬專案顧問對接'],
+      note: '專人一對一諮詢 · 快速客製提案',
+      agentBtn: '聯繫我們的專員 →',
+      portalBtn: '登入 ARWISDOM Studio ↗'
+    },
+    ja: {
+      badge: 'オーダーメイドAR開発 · すべて私たちが制作します',
+      title: 'カスタムARソリューションをご希望ですか？専任エージェントにご相談ください。',
+      sub: 'オリジナル3D制作やAIアバター、博物館・展示会の空間演出、企業システム・API連携、iOS・Android・PC・Mac対応の多言語キャンペーンまで、企画から公開までワンストップで制作いたします。',
+      chips: ['カスタム3D＆AIアバター', '独自UX・APIシステム連携', '企画〜公開まで丸ごと制作', '専任エージェント対応'],
+      note: '専任エージェントへ直接相談 · 迅速なお見積り',
+      agentBtn: 'エージェントに相談する →',
+      portalBtn: 'ARWISDOM Studio ログイン ↗'
+    }
+  };
+  const cCopy = customI18n[state.lang] || customI18n.en;
+  const cBadge = document.getElementById('custom-badge');
+  if (cBadge) {
+    cBadge.textContent = cCopy.badge;
+    document.getElementById('custom-title').textContent = cCopy.title;
+    document.getElementById('custom-sub').textContent = cCopy.sub;
+    document.getElementById('custom-chips').innerHTML = cCopy.chips.map(ch => `<span class="custom-chip">${ch}</span>`).join('');
+    document.getElementById('custom-cta-note').textContent = cCopy.note;
+    document.getElementById('custom-agent-btn').textContent = cCopy.agentBtn;
+    document.getElementById('custom-portal-link').textContent = cCopy.portalBtn;
+  }
+
   const heritageI18n = {
     en: {
       unit: 'YEARS AR',
@@ -1415,6 +1456,18 @@ document.querySelectorAll('#video-lang-pills button').forEach(btn => {
   btn.addEventListener('click', () => {
     renderPromoVideo(btn.dataset.vlang);
   });
+});
+
+document.getElementById('custom-agent-btn')?.addEventListener('click', () => {
+  document.getElementById('bag-backdrop')?.classList.add('open');
+  const emailEl = document.getElementById('brief-email');
+  if (emailEl) setTimeout(() => emailEl.focus(), 120);
+  const agentMsg = {
+    en: 'Talk to our agent — enter your email to request your customised AR build!',
+    'zh-Hant': '聯繫我們的專員 — 請輸入聯絡信箱，專人將為您客製 AR 方案！',
+    ja: '専任エージェントへご相談 — メールアドレスを入力してカスタムAR制作をご依頼ください！'
+  };
+  showToast(agentMsg[state.lang] || agentMsg.en);
 });
 
 renderAll();
