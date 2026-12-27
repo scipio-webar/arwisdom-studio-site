@@ -1381,6 +1381,7 @@ const VIDEO_I18N = {
     sub: 'Full 10-chapter narrated film with captions covering zero-app WebAR, all 12 AR modes, AI avatars, real-world results, and why brands & educators switch.',
     stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:05 HD NARRATED FILM (ENGLISH VOICE)',
     stageBadge: 'ENGLISH VOICE + CC',
+    posterSrc: 'assets/videos/poster-en.jpg?v=22',
     videoSrc: 'assets/videos/arwisdom-promo-en.mp4?v=13',
     vttSrc: 'assets/videos/arwisdom-promo-en.vtt?v=13',
     vttLang: 'en',
@@ -1405,6 +1406,7 @@ const VIDEO_I18N = {
     sub: '10 大章節自然廣東話配音與繁體中文字幕，帶你深入了解免下載 WebAR、12 大 AR 模式、AI 虛擬人與教育及品牌實績。',
     stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:38 HD 完整介紹影片（自然廣東話旁白）',
     stageBadge: '廣東話旁白 + 繁中字幕',
+    posterSrc: 'assets/videos/poster-zh.jpg?v=22',
     videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=15',
     vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=15',
     vttLang: 'zh-Hant',
@@ -1429,6 +1431,7 @@ const VIDEO_I18N = {
     sub: 'アプリ不要WebAR、全12種類のARモード、AIアバター、教育・新製品発表・ARトイでの圧倒的成果を全10章で詳しくご紹介します。',
     stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:30 HD 紹介動画（日本語ナレーション）',
     stageBadge: '日本語音声 + 字幕',
+    posterSrc: 'assets/videos/poster-ja.jpg?v=22',
     videoSrc: 'assets/videos/arwisdom-promo-ja.mp4?v=13',
     vttSrc: 'assets/videos/arwisdom-promo-ja.vtt?v=13',
     vttLang: 'ja',
@@ -1478,6 +1481,7 @@ function renderPromoVideo(explicitVLang) {
   if (videoEl && sourceEl && activeVideoLang !== vlang) {
     const wasPlaying = !videoEl.paused && !videoEl.ended;
     activeVideoLang = vlang;
+    if (cfg.posterSrc) videoEl.poster = cfg.posterSrc;
     sourceEl.src = cfg.videoSrc;
     if (trackEl) {
       trackEl.src = cfg.vttSrc;
