@@ -800,7 +800,7 @@ const APP_IMAGES = {
   launch: 'assets/arwisdom-launch.jpg',
   publishing: 'assets/arwisdom-hero.jpg',
   toys: 'assets/arwisdom-toys.jpg',
-  marketing: 'assets/modes/mode-08.jpg',
+  marketing: 'assets/apps/app-marketing.jpg',
   law: 'assets/apps/app-law.jpg',
   exhibition: 'assets/apps/app-exhibition.jpg',
   medical: 'assets/apps/app-medical.jpg',
@@ -810,10 +810,10 @@ const APP_IMAGES = {
   game: 'assets/apps/app-game.jpg',
   pets: 'assets/apps/app-pets.jpg',
   tourism: 'assets/apps/app-tourism.jpg',
-  design: 'assets/modes/mode-12.jpg',
-  drama: 'assets/modes/mode-04.jpg',
-  fnb: 'assets/modes/mode-01.jpg',
-  museum: 'assets/modes/mode-10.jpg'
+  design: 'assets/apps/app-design.jpg',
+  drama: 'assets/apps/app-drama.jpg',
+  fnb: 'assets/apps/app-fnb.jpg',
+  museum: 'assets/apps/app-museum.jpg'
 };
 
 function renderApplications() {
