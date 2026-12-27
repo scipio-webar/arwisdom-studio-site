@@ -17,23 +17,20 @@
   "routes": [
     { "pattern": "madmadman.com", "custom_domain": true },
     { "pattern": "www.madmadman.com", "custom_domain": true }
-  ],
-
-  // Dedicated D1 database for ARWISDOM Studio demo requests & WebAR asset metadata
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "arwisdom-studio-db",
-      // Replace with the UUID returned by: npx wrangler d1 create arwisdom-studio-db
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-    }
-  ],
-
-  // Dedicated R2 bucket for WebAR 3D models (.glb/.usdz), alpha videos & tracking targets
-  "r2_buckets": [
-    {
-      "binding": "MEDIA_BUCKET",
-      "bucket_name": "arwisdom-studio-media"
-    }
   ]
+
+  // Optional: Uncomment after creating your D1 database & R2 bucket (or attach them in Cloudflare Dashboard -> Settings -> Bindings)
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "arwisdom-studio-db",
+  //     "database_id": "YOUR_D1_DATABASE_ID"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "arwisdom-studio-media"
+  //   }
+  // ]
 }
