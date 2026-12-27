@@ -593,6 +593,18 @@ const MODE_SVGS = [
   `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><line x1="24" y1="86" x2="136" y2="86" stroke="#141413" stroke-width="3" stroke-linecap="round"/><rect x="34" y="58" width="18" height="28" rx="4" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><rect x="60" y="44" width="18" height="42" rx="4" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="86" y="34" width="18" height="52" rx="4" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><rect x="112" y="22" width="18" height="64" rx="4" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/></svg>`
 ];
 
+const MODE_IMAGES = {
+  0: 'assets/modes/mode-01.jpg',
+  1: 'assets/modes/mode-02.jpg',
+  2: 'assets/modes/mode-03.jpg',
+  3: 'assets/modes/mode-04.jpg',
+  4: 'assets/modes/mode-05.jpg',
+  5: 'assets/arwisdom-toys.jpg',
+  6: 'assets/arwisdom-launch.jpg',
+  10: 'assets/arwisdom-education.jpg',
+  11: 'assets/arwisdom-hero.jpg'
+};
+
 function renderFeatures() {
   const d = t().feat;
   document.getElementById('feat-eyebrow').textContent = d.eyebrow;
@@ -613,17 +625,23 @@ function renderFeatures() {
     ? indexed.filter(f => f.cat !== 'Studio')
     : indexed.filter(f => f.cat === state.featureFilter);
 
-  document.getElementById('features-grid').innerHTML = list.map(f => `
-    <article class="feature-card">
-      <div class="feature-art">${MODE_SVGS[f._idx] || MODE_SVGS[0]}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span class="tag-pill mono" style="background:${f.color};color:${f.color === '#D9F93B' ? '#141413' : '#FAF7F0'};">${f.tag}</span>
-        <span class="mono" style="font-size:12px;color:var(--muted);">${d.cats[f.cat] || f.cat}</span>
-      </div>
-      <h3 style="margin:0;font-size:16px;">${f.title}</h3>
-      <p style="margin:0;font-size:14px;color:var(--muted);">${f.desc}</p>
-    </article>
-  `).join('');
+  document.getElementById('features-grid').innerHTML = list.map(f => {
+    const imgSrc = MODE_IMAGES[f._idx];
+    const visual = imgSrc
+      ? `<img src="${imgSrc}" alt="${f.title}" loading="lazy" />`
+      : (MODE_SVGS[f._idx] || MODE_SVGS[0]);
+    return `
+      <article class="feature-card">
+        <div class="feature-art">${visual}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="tag-pill mono" style="background:${f.color};color:${f.color === '#D9F93B' ? '#141413' : '#FAF7F0'};">${f.tag}</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">${d.cats[f.cat] || f.cat}</span>
+        </div>
+        <h3 style="margin:0;font-size:16px;">${f.title}</h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">${f.desc}</p>
+      </article>
+    `;
+  }).join('');
 }
 
 function renderApplications() {
