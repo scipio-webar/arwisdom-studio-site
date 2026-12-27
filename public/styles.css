@@ -390,7 +390,67 @@ body {
 .billing-toggle button.active { background: var(--ink); color: var(--bg); }
 
 /* Footer & Drawer */
-.site-footer { border-top: 2px solid var(--ink); background: var(--surface); padding: 28px 0; }
+.site-footer { border-top: 2px solid var(--ink); background: var(--surface); padding: 30px 0 28px; }
+.footer-heritage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+.heritage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--citrus);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+.heritage-num {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+.heritage-unit {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.heritage-copy {
+  flex: 1;
+  min-width: 220px;
+}
+.heritage-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--bg);
+}
+.heritage-sub {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(250, 247, 240, 0.78);
+}
+.heritage-years {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(217, 249, 59, 0.55);
+  color: var(--citrus);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 
 .overlay {

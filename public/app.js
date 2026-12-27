@@ -404,6 +404,31 @@ function renderAll() {
     </div>
   `).join('');
 
+  const heritageI18n = {
+    en: {
+      unit: 'YEARS AR',
+      title: '15 Years of Augmented Reality Experience',
+      sub: 'Pioneering commercial WebAR, interactive 3D publishing, education, and spatial experiences since 2011.'
+    },
+    'zh-Hant': {
+      unit: '年 AR 經驗',
+      title: '深耕擴增實境領域 15 年實戰經驗',
+      sub: '自 2011 年起專注商業級 AR 與 WebAR 創新，累積橫跨教育、出版、展覽、零售與空間互動的深厚實力。'
+    },
+    ja: {
+      unit: '年のAR実績',
+      title: '拡張現実（AR）分野で15年の豊富な実績',
+      sub: '2011年より商用WebAR・インタラクティブ3D出版・教育・空間演出を牽引し続けてきた信頼のクリエイティブ技術。'
+    }
+  };
+  const hCopy = heritageI18n[state.lang] || heritageI18n.en;
+  const hUnit = document.getElementById('heritage-unit');
+  if (hUnit) hUnit.textContent = hCopy.unit;
+  const hTitle = document.getElementById('heritage-title');
+  if (hTitle) hTitle.textContent = hCopy.title;
+  const hSub = document.getElementById('heritage-sub');
+  if (hSub) hSub.textContent = hCopy.sub;
+
   document.getElementById('footer-copy').textContent = d.footer;
   document.getElementById('drawer-title').textContent = d.bag.title;
   document.getElementById('bag-total-label').textContent = d.bag.totalLabel;
