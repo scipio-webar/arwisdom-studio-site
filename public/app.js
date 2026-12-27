@@ -81,8 +81,8 @@ const I18N = {
       oneTime: 'one-time',
       addBtn: (n) => `Add ${n} to Bag`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro', badge: 'SOLO & EDUCATORS', monthly: 49, annual: 39, oneTime: false, highlight: false, desc: 'Ideal for educators, indie publishers, and creators launching interactive WebAR projects fast.', perks: ['No-Code ARWISDOM Visual Studio', 'Image & World Surface Tracking', '25,000 monthly WebAR views', 'Custom splash screen & QR kit', 'Built-in engagement analytics'] },
-        { id: 'studio-premium', name: 'Studio Premium', badge: 'MOST POPULAR', monthly: 149, annual: 119, oneTime: false, highlight: true, desc: 'Full-power WebAR platform for brands, agencies, toy makers, and commercial publishing teams.', perks: ['Unlimited projects & 100-target multi-tracking', 'Face AR, Hand Gestures & Geo-Location AR', 'White-label custom domain (madmadman.com)', '3D Configurator + 500 AI 3D credits/mo', 'Priority CDN, GA4/CRM hooks & team seats'] },
+        { id: 'creator-pro', name: 'Creator Pro', badge: 'SOLO & EDUCATORS', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: 'Ideal for educators, indie publishers, and creators launching interactive WebAR projects fast.', perks: ['No-Code ARWISDOM Visual Studio', 'Image & World Surface Tracking', '25,000 monthly WebAR views', 'Custom splash screen & QR kit', 'Built-in engagement analytics'] },
+        { id: 'studio-premium', name: 'Studio Premium', badge: 'MOST POPULAR', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'Full-power WebAR platform for brands, agencies, toy makers, and commercial publishing teams.', perks: ['Unlimited projects & 100-target multi-tracking', 'Face AR, Hand Gestures & Geo-Location AR', 'White-label custom domain (madmadman.com)', '3D Configurator + 500 AI 3D credits/mo', 'Priority CDN, GA4/CRM hooks & team seats'] },
         { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 2900, annual: 2900, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Real-device QA on iOS Safari & Android Chrome', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] }
       ]
     },
@@ -182,8 +182,8 @@ const I18N = {
       oneTime: '專案一次計費',
       addBtn: (n) => `加入「${n}」`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro 創作者版', badge: '教育與獨立創作', monthly: 49, annual: 39, oneTime: false, highlight: false, desc: '適合教育工作者、獨立出版者與創意人快速推出互動 WebAR 專案。', perks: ['零程式碼 ARWISDOM 視覺化工作室', '支援圖像追蹤與平面 SLAM 追蹤', '每月 25,000 次 WebAR 瀏覽額度', '自訂載入畫面與高解析 QR 套件', '內建互動數據分析儀表板'] },
-        { id: 'studio-premium', name: 'Studio Premium 尊榮版', badge: '最受歡迎', monthly: 149, annual: 119, oneTime: false, highlight: true, desc: '專為品牌、代理商、玩具大廠與商業出版團隊打造的全功能 WebAR 旗艦平台。', perks: ['無限專案數與百圖多目標同步追蹤', '臉部 AR、手勢互動與 GPS 地理 AR', '白牌自訂網域（支援 madmadman.com）', '3D 產品客製器 + 每月 500 AI 建模點數', '全球高速 CDN、GA4 串接與團隊協作'] },
+        { id: 'creator-pro', name: 'Creator Pro 創作者版', badge: '教育與獨立創作', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '適合教育工作者、獨立出版者與創意人快速推出互動 WebAR 專案。', perks: ['零程式碼 ARWISDOM 視覺化工作室', '支援圖像追蹤與平面 SLAM 追蹤', '每月 25,000 次 WebAR 瀏覽額度', '自訂載入畫面與高解析 QR 套件', '內建互動數據分析儀表板'] },
+        { id: 'studio-premium', name: 'Studio Premium 尊榮版', badge: '最受歡迎', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '專為品牌、代理商、玩具大廠與商業出版團隊打造的全功能 WebAR 旗艦平台。', perks: ['無限專案數與百圖多目標同步追蹤', '臉部 AR、手勢互動與 GPS 地理 AR', '白牌自訂網域（支援 madmadman.com）', '3D 產品客製器 + 每月 500 AI 建模點數', '全球高速 CDN、GA4 串接與團隊協作'] },
         { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 2900, annual: 2900, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS Safari 與 Android Chrome 實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] }
       ]
     },
@@ -283,8 +283,8 @@ const I18N = {
       oneTime: '買い切り制作',
       addBtn: (n) => `${n} を追加`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro', badge: '教育・個人クリエイター', monthly: 49, annual: 39, oneTime: false, highlight: false, desc: '教育機関、個人出版、クリエイターがスピーディにWebARを公開するための定番プラン。', perks: ['ノーコード ARWISDOM ビジュアルスタジオ', '画像認識・空間SLAMトラッキング対応', '月間25,000 WebARビュー付属', 'カスタム起動画面＆印刷用QRキット', '標準アナリティクスダッシュボード'] },
-        { id: 'studio-premium', name: 'Studio Premium', badge: '一番人気', monthly: 149, annual: 119, oneTime: false, highlight: true, desc: 'ブランド、代理店、トイメーカー、商業出版向けのフルスペックWebARプラットフォーム。', perks: ['プロジェクト無制限＆最大100枚マルチ認識', '顔AR・ハンドジェスチャー・GPS Geo-AR対応', '独自ドメイン完全ホワイトラベル (madmadman.com)', '3Dコンフィギュレーター + 月500 AI生成クレジット', '高速CDN、GA4/CRM連携＆チーム共同編集'] },
+        { id: 'creator-pro', name: 'Creator Pro', badge: '教育・個人クリエイター', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '教育機関、個人出版、クリエイターがスピーディにWebARを公開するための定番プラン。', perks: ['ノーコード ARWISDOM ビジュアルスタジオ', '画像認識・空間SLAMトラッキング対応', '月間25,000 WebARビュー付属', 'カスタム起動画面＆印刷用QRキット', '標準アナリティクスダッシュボード'] },
+        { id: 'studio-premium', name: 'Studio Premium', badge: '一番人気', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'ブランド、代理店、トイメーカー、商業出版向けのフルスペックWebARプラットフォーム。', perks: ['プロジェクト無制限＆最大100枚マルチ認識', '顔AR・ハンドジェスチャー・GPS Geo-AR対応', '独自ドメイン完全ホワイトラベル (madmadman.com)', '3Dコンフィギュレーター + 月500 AI生成クレジット', '高速CDN、GA4/CRM連携＆チーム共同編集'] },
         { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 2900, annual: 2900, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS Safari / Android Chrome 実機QA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] }
       ]
     },
