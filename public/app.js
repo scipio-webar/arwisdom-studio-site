@@ -671,6 +671,26 @@ function renderFeatures() {
   }).join('');
 }
 
+const APP_IMAGES = {
+  education: 'assets/arwisdom-education.jpg',
+  launch: 'assets/arwisdom-launch.jpg',
+  publishing: 'assets/arwisdom-hero.jpg',
+  toys: 'assets/arwisdom-toys.jpg',
+  marketing: 'assets/modes/mode-08.jpg',
+  law: 'assets/apps/app-law.jpg',
+  exhibition: 'assets/apps/app-exhibition.jpg',
+  medical: 'assets/apps/app-medical.jpg',
+  engineering: 'assets/apps/app-engineering.jpg',
+  scitech: 'assets/apps/app-scitech.jpg',
+  gallery: 'assets/apps/app-gallery.jpg',
+  game: 'assets/apps/app-game.jpg',
+  pets: 'assets/apps/app-pets.jpg',
+  tourism: 'assets/apps/app-tourism.jpg',
+  design: 'assets/modes/mode-12.jpg',
+  drama: 'assets/modes/mode-04.jpg',
+  fnb: 'assets/modes/mode-01.jpg'
+};
+
 function renderApplications() {
   const d = t().apps;
   document.getElementById('apps-eyebrow').textContent = d.eyebrow;
@@ -688,12 +708,16 @@ function renderApplications() {
 
   if (state.appIdx >= d.items.length) state.appIdx = 0;
   const a = d.items[state.appIdx];
+  const aImg = APP_IMAGES[a.id] || 'assets/arwisdom-hero.jpg';
   document.getElementById('app-spotlight').innerHTML = `
     <div class="spotlight-grid">
       <div class="spotlight-left" style="background:${a.accent};">
         <div>
           <span class="tag-pill mono" style="background:#D9F93B;color:#141413;margin-bottom:12px;">${a.name}</span>
-          <h3 style="margin:8px 0 10px;font-size:24px;line-height:1.18;">${a.headline}</h3>
+          <div class="spotlight-photo-wrap">
+            <img src="${aImg}" alt="${a.name} WebAR photorealistic illustration" class="spotlight-photo" />
+          </div>
+          <h3 style="margin:12px 0 8px;font-size:22px;line-height:1.18;">${a.headline}</h3>
           <p style="margin:0;font-size:14px;opacity:0.92;">${a.summary}</p>
         </div>
         <div style="padding-top:14px;border-top:1px solid rgba(250,247,240,0.28);display:flex;justify-content:space-between;align-items:center;">
@@ -716,15 +740,23 @@ function renderApplications() {
     </div>
   `;
 
-  document.getElementById('app-cards-overview').innerHTML = d.items.map((app, idx) => `
-    <button type="button" class="overview-btn ${idx === state.appIdx ? 'active' : ''}" data-pick-app="${idx}">
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <strong style="font-size:14px;">${app.name}</strong>
-        <span class="mono" style="font-size:12px;color:var(--vermilion);font-weight:700;">${app.stat}</span>
-      </div>
-      <p style="margin:0;font-size:12px;color:var(--muted);">${app.headline}</p>
-    </button>
-  `).join('');
+  document.getElementById('app-cards-overview').innerHTML = d.items.map((app, idx) => {
+    const thumb = APP_IMAGES[app.id] || 'assets/arwisdom-hero.jpg';
+    return `
+      <button type="button" class="overview-btn overview-btn-visual ${idx === state.appIdx ? 'active' : ''}" data-pick-app="${idx}">
+        <div class="overview-thumb-wrap">
+          <img src="${thumb}" alt="${app.name}" class="overview-thumb" loading="lazy" />
+        </div>
+        <div class="overview-body">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;align-items:baseline;">
+            <strong style="font-size:14px;">${app.name}</strong>
+            <span class="mono" style="font-size:11px;color:var(--vermilion);font-weight:700;flex-shrink:0;">${app.stat}</span>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.4;">${app.headline}</p>
+        </div>
+      </button>
+    `;
+  }).join('');
   document.querySelectorAll('[data-pick-app]').forEach(b => b.addEventListener('click', () => {
     state.appIdx = Number(b.dataset.pickApp);
     renderApplications();
@@ -1241,24 +1273,24 @@ const VIDEO_I18N = {
     vlang: 'zh',
     eyebrow: '三語旁白字幕介紹影片 · 廣東話 · ENGLISH · 日本語',
     title: '廣東話旁白完整介紹：ARWISDOM Studio 如何創造真正的差異',
-    sub: '10 大章節完整配音與繁體中文字幕，帶你深入了解免下載 WebAR、12 大 AR 模式、AI 虛擬人與教育及品牌實績。',
-    stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:29 HD 完整介紹影片（廣東話旁白）',
+    sub: '10 大章節自然廣東話配音與繁體中文字幕，帶你深入了解免下載 WebAR、12 大 AR 模式、AI 虛擬人與教育及品牌實績。',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:38 HD 完整介紹影片（自然廣東話旁白）',
     stageBadge: '廣東話旁白 + 繁中字幕',
-    videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=13',
-    vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=13',
+    videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=15',
+    vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=15',
     vttLang: 'zh-Hant',
     vttLabel: '繁體中文',
     chapters: [
       { t: 0, time: '0:00', title: '01 · 免下載 WebAR' },
-      { t: 16, time: '0:16', title: '02 · QR · NFC · GPS' },
-      { t: 33, time: '0:33', title: '03 · AI AR 虛擬化身' },
-      { t: 48, time: '0:48', title: '04 · 100+ 多圖卡追蹤' },
-      { t: 62, time: '1:02', title: '05 · SLAM 與空間投影' },
-      { t: 77, time: '1:17', title: '06 · 試戴・手勢・任意門' },
-      { t: 91, time: '1:31', title: '07 · 3D 產品配置器' },
-      { t: 105, time: '1:45', title: '08 · 教育與互動出版' },
-      { t: 120, time: '2:00', title: '09 · AR 玩具與行銷' },
-      { t: 134, time: '2:14', title: '10 · 真正創造差異' }
+      { t: 17, time: '0:17', title: '02 · 二維碼 · NFC · GPS' },
+      { t: 35, time: '0:35', title: '03 · AI AR 虛擬化身' },
+      { t: 52, time: '0:52', title: '04 · 100+ 多圖卡追蹤' },
+      { t: 67, time: '1:07', title: '05 · SLAM 與空間投影' },
+      { t: 83, time: '1:23', title: '06 · 試戴・手勢・任意門' },
+      { t: 97, time: '1:37', title: '07 · 3D 產品配置器' },
+      { t: 112, time: '1:52', title: '08 · 教育與互動出版' },
+      { t: 127, time: '2:07', title: '09 · AR 玩具與行銷' },
+      { t: 142, time: '2:22', title: '10 · 真正創造差異' }
     ]
   },
   ja: {
