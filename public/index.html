@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="ticker">
@@ -278,11 +278,53 @@
             <h2 id="custom-title" class="custom-ar-title"></h2>
             <p id="custom-sub" class="custom-ar-sub"></p>
             <div id="custom-chips" class="custom-chips"></div>
+            <div class="custom-direct-email mono">
+              <span id="custom-direct-label">Direct Agent Email:</span>
+              <a href="mailto:scipio@magazinar.com" style="color:var(--citrus);font-weight:800;text-decoration:underline;">scipio@magazinar.com</a>
+            </div>
           </div>
+
           <div class="custom-ar-right">
             <p id="custom-cta-note" class="custom-cta-note mono"></p>
-            <button id="custom-agent-btn" type="button" class="btn btn-primary custom-agent-btn"></button>
-            <a id="custom-portal-link" href="https://ar.madmadman.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary custom-portal-btn"></a>
+            <form id="custom-inquiry-form" class="custom-form">
+              <div class="form-row-2">
+                <div>
+                  <label for="custom-name" id="lbl-custom-name" class="field-label"></label>
+                  <input id="custom-name" type="text" required maxlength="100" class="text-input" />
+                </div>
+                <div>
+                  <label for="custom-company" id="lbl-custom-company" class="field-label"></label>
+                  <input id="custom-company" type="text" required maxlength="150" class="text-input" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div>
+                  <label for="custom-phone" id="lbl-custom-phone" class="field-label"></label>
+                  <input id="custom-phone" type="tel" required maxlength="40" class="text-input" />
+                </div>
+                <div>
+                  <label for="custom-email" id="lbl-custom-email" class="field-label"></label>
+                  <input id="custom-email" type="email" required maxlength="200" class="text-input" />
+                </div>
+              </div>
+
+              <div>
+                <label for="custom-desc" id="lbl-custom-desc" class="field-label"></label>
+                <textarea id="custom-desc" rows="3" required maxlength="1200" class="text-input custom-textarea"></textarea>
+              </div>
+
+              <button id="custom-submit-btn" type="submit" class="btn btn-primary custom-agent-btn"></button>
+            </form>
+
+            <div id="custom-send-actions" class="custom-send-actions" style="display:none;">
+              <p id="custom-sent-msg" class="custom-sent-msg"></p>
+              <div class="custom-send-btns">
+                <a id="custom-mailto-link" href="mailto:scipio@magazinar.com" class="btn btn-citrus" style="padding:8px 12px;font-size:12px;"></a>
+                <a id="custom-gmail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=scipio@magazinar.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 12px;font-size:12px;"></a>
+                <button id="custom-copy-btn" type="button" class="btn btn-secondary" style="padding:8px 12px;font-size:12px;"></button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -349,6 +391,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-client.bundle.js?v=13"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

@@ -413,27 +413,69 @@ function renderAll() {
       title: 'Need a Customised AR Solution? Talk to Our Agent — We Build for You.',
       sub: 'From bespoke 3D modeling and AI avatars to museum installations, custom CRM/API integrations, and global multi-language campaigns across iOS, Android, PC & Mac—our specialist team designs, builds, and launches everything end to end.',
       chips: ['Bespoke 3D & AI Avatars', 'Custom UX & API Integration', 'End-to-End Turnkey Launch', 'Dedicated Project Agent'],
-      note: 'DIRECT CONSULTATION · FAST PROPOSAL',
-      agentBtn: 'Talk to Our Agent →',
-      portalBtn: 'ARWISDOM Studio Login ↗'
+      directLabel: 'Direct Agent Email:',
+      note: 'PROJECT INQUIRY FORM · SENDS TO SCIPIO@MAGAZINAR.COM',
+      lblName: 'Name',
+      phName: 'Alex Chen',
+      lblCompany: 'Company / Organization',
+      phCompany: 'Horizon Group',
+      lblPhone: 'Phone Number',
+      phPhone: '+852 9123 4567',
+      lblEmail: 'Email Address',
+      phEmail: 'alex@company.com',
+      lblDesc: 'Brief Description of Your AR Project',
+      phDesc: 'Tell us your industry, target AR modes (QR, NFC, AI Avatar, GPS, 3D Menu...), and timeline.',
+      submitBtn: 'Send to Agent (scipio@magazinar.com) →',
+      sentMsg: 'Your AR project brief is ready for scipio@magazinar.com! If your email app did not open automatically, choose an option below:',
+      mailtoBtn: 'Open Mail App',
+      gmailBtn: 'Send via Gmail Web ↗',
+      copyBtn: 'Copy Brief'
     },
     'zh-Hant': {
       badge: '專屬客製化 AR 解決方案 · 專人為您量身打造',
       title: '需要客製化 AR 專案？聯繫我們的專員——我們為您全程打造。',
       sub: '無論是專屬 3D 角色建模、AI 虛擬導覽員、博物館與展場空間投影、企業系統 API 串接，或是跨 iOS、Android、PC 與 Mac 的多語行銷活動，我們的團隊皆能從企劃到上線一站式包辦。',
       chips: ['客製 3D 與 AI 虛擬人', '專屬 UX 與系統整合', '一站式專案全包上線', '專屬專案顧問對接'],
-      note: '專人一對一諮詢 · 快速客製提案',
-      agentBtn: '聯繫我們的專員 →',
-      portalBtn: '登入 ARWISDOM Studio ↗'
+      directLabel: '專員直達信箱：',
+      note: '客製專案諮詢表單 · 寄送至 SCIPIO@MAGAZINAR.COM',
+      lblName: '姓名',
+      phName: '陳小明',
+      lblCompany: '公司 / 機構名稱',
+      phCompany: '創意科技有限公司',
+      lblPhone: '聯絡電話',
+      phPhone: '+852 9123 4567',
+      lblEmail: '電子郵件',
+      phEmail: 'alex@company.com',
+      lblDesc: 'AR 專案需求簡介',
+      phDesc: '請簡述您的所屬產業、想應用的 AR 模式（二維碼、NFC、AI 虛擬人、GPS、3D 菜單等）與預計時程。',
+      submitBtn: '寄送專案需求至 scipio@magazinar.com →',
+      sentMsg: '您的 AR 專案需求已準備寄送至 scipio@magazinar.com！若未自動開啟郵件軟體，請點選下方方式：',
+      mailtoBtn: '開啟郵件軟體',
+      gmailBtn: '使用 Gmail 網頁版寄送 ↗',
+      copyBtn: '複製表單內容'
     },
     ja: {
       badge: 'オーダーメイドAR開発 · すべて私たちが制作します',
       title: 'カスタムARソリューションをご希望ですか？専任エージェントにご相談ください。',
       sub: 'オリジナル3D制作やAIアバター、博物館・展示会の空間演出、企業システム・API連携、iOS・Android・PC・Mac対応の多言語キャンペーンまで、企画から公開までワンストップで制作いたします。',
       chips: ['カスタム3D＆AIアバター', '独自UX・APIシステム連携', '企画〜公開まで丸ごと制作', '専任エージェント対応'],
-      note: '専任エージェントへ直接相談 · 迅速なお見積り',
-      agentBtn: 'エージェントに相談する →',
-      portalBtn: 'ARWISDOM Studio ログイン ↗'
+      directLabel: '専任エージェント宛メール：',
+      note: 'カスタムARご相談フォーム · SCIPIO@MAGAZINAR.COM 宛',
+      lblName: 'お名前',
+      phName: '山田 太郎',
+      lblCompany: '会社・団体名',
+      phCompany: '株式会社クリエイティブ',
+      lblPhone: '電話番号',
+      phPhone: '+81 90-1234-5678',
+      lblEmail: 'メールアドレス',
+      phEmail: 'taro@company.jp',
+      lblDesc: 'ARプロジェクトの概要',
+      phDesc: '業種、ご希望のARモード（QR・NFC・AIアバター・GPS・3Dメニュー等）、公開時期をお知らせください。',
+      submitBtn: '専任エージェントへ送信 (scipio@magazinar.com) →',
+      sentMsg: 'scipio@magazinar.com 宛の送信内容を作成しました。メールアプリが開かない場合は下記をご利用ください：',
+      mailtoBtn: 'メールアプリを開く',
+      gmailBtn: 'Gmailウェブ版で送信 ↗',
+      copyBtn: '内容をコピー'
     }
   };
   const cCopy = customI18n[state.lang] || customI18n.en;
@@ -443,9 +485,23 @@ function renderAll() {
     document.getElementById('custom-title').textContent = cCopy.title;
     document.getElementById('custom-sub').textContent = cCopy.sub;
     document.getElementById('custom-chips').innerHTML = cCopy.chips.map(ch => `<span class="custom-chip">${ch}</span>`).join('');
+    document.getElementById('custom-direct-label').textContent = cCopy.directLabel;
     document.getElementById('custom-cta-note').textContent = cCopy.note;
-    document.getElementById('custom-agent-btn').textContent = cCopy.agentBtn;
-    document.getElementById('custom-portal-link').textContent = cCopy.portalBtn;
+    document.getElementById('lbl-custom-name').textContent = cCopy.lblName;
+    document.getElementById('custom-name').placeholder = cCopy.phName;
+    document.getElementById('lbl-custom-company').textContent = cCopy.lblCompany;
+    document.getElementById('custom-company').placeholder = cCopy.phCompany;
+    document.getElementById('lbl-custom-phone').textContent = cCopy.lblPhone;
+    document.getElementById('custom-phone').placeholder = cCopy.phPhone;
+    document.getElementById('lbl-custom-email').textContent = cCopy.lblEmail;
+    document.getElementById('custom-email').placeholder = cCopy.phEmail;
+    document.getElementById('lbl-custom-desc').textContent = cCopy.lblDesc;
+    document.getElementById('custom-desc').placeholder = cCopy.phDesc;
+    document.getElementById('custom-submit-btn').textContent = cCopy.submitBtn;
+    document.getElementById('custom-sent-msg').textContent = cCopy.sentMsg;
+    document.getElementById('custom-mailto-link').textContent = cCopy.mailtoBtn;
+    document.getElementById('custom-gmail-link').textContent = cCopy.gmailBtn;
+    document.getElementById('custom-copy-btn').textContent = cCopy.copyBtn;
   }
 
   const heritageI18n = {
@@ -1458,16 +1514,67 @@ document.querySelectorAll('#video-lang-pills button').forEach(btn => {
   });
 });
 
-document.getElementById('custom-agent-btn')?.addEventListener('click', () => {
-  document.getElementById('bag-backdrop')?.classList.add('open');
-  const emailEl = document.getElementById('brief-email');
-  if (emailEl) setTimeout(() => emailEl.focus(), 120);
-  const agentMsg = {
-    en: 'Talk to our agent — enter your email to request your customised AR build!',
-    'zh-Hant': '聯繫我們的專員 — 請輸入聯絡信箱，專人將為您客製 AR 方案！',
-    ja: '専任エージェントへご相談 — メールアドレスを入力してカスタムAR制作をご依頼ください！'
+let lastCustomBriefText = '';
+
+document.getElementById('custom-inquiry-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('custom-name').value.trim();
+  const company = document.getElementById('custom-company').value.trim();
+  const phone = document.getElementById('custom-phone').value.trim();
+  const email = document.getElementById('custom-email').value.trim();
+  const desc = document.getElementById('custom-desc').value.trim();
+
+  const recipient = 'scipio@magazinar.com';
+  const subject = `[ARWISDOM Custom AR Inquiry] ${company} — ${name}`;
+  const body = [
+    'Customised AR Solution Inquiry (ARWISDOM Studio Premium)',
+    '--------------------------------------------------',
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    '',
+    'Brief Description of AR Project:',
+    desc,
+    '',
+    `Submitted via: ${window.location.origin} (${state.lang})`
+  ].join('\n');
+
+  lastCustomBriefText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+
+  const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  const mailtoLink = document.getElementById('custom-mailto-link');
+  const gmailLink = document.getElementById('custom-gmail-link');
+  const actionsBox = document.getElementById('custom-send-actions');
+  if (mailtoLink) mailtoLink.href = mailtoUrl;
+  if (gmailLink) gmailLink.href = gmailUrl;
+  if (actionsBox) actionsBox.style.display = 'block';
+
+  window.location.href = mailtoUrl;
+
+  const toastMsg = {
+    en: `Opening email draft to ${recipient}...`,
+    'zh-Hant': `正在開啟寄往 ${recipient} 的專案諮詢郵件…`,
+    ja: `${recipient} 宛のメール作成画面を開いています…`
   };
-  showToast(agentMsg[state.lang] || agentMsg.en);
+  showToast(toastMsg[state.lang] || toastMsg.en);
+});
+
+document.getElementById('custom-copy-btn')?.addEventListener('click', async () => {
+  if (!lastCustomBriefText) return;
+  try {
+    await navigator.clipboard.writeText(lastCustomBriefText);
+    const copied = {
+      en: 'Project brief copied! Send to scipio@magazinar.com',
+      'zh-Hant': '已複製專案簡介！請寄送至 scipio@magazinar.com',
+      ja: '内容をコピーしました！scipio@magazinar.com 宛にお送りください'
+    };
+    showToast(copied[state.lang] || copied.en);
+  } catch (_) {
+    showToast('scipio@magazinar.com');
+  }
 });
 
 renderAll();

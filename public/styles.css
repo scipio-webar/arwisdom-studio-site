@@ -1078,9 +1078,9 @@ body {
   gap: 24px;
   align-items: center;
 }
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .custom-ar-card {
-    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-columns: 0.92fr 1.08fr;
     padding: 36px;
   }
 }
@@ -1112,11 +1112,22 @@ body {
   font-size: 12px;
   font-weight: 700;
 }
+.custom-direct-email {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 247, 240, 0.25);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: rgba(250, 247, 240, 0.85);
+}
 .custom-ar-right {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px;
+  padding: 22px;
   border-radius: var(--radius-md);
   border: 2px solid var(--ink);
   background: var(--surface);
@@ -1127,12 +1138,37 @@ body {
   margin: 0 0 4px;
   font-size: 11px;
   font-weight: 800;
-  color: var(--muted);
+  color: var(--cobalt);
   letter-spacing: 0.05em;
+}
+.custom-textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.45;
 }
 .custom-agent-btn, .custom-portal-btn {
   width: 100%;
   text-align: center;
+}
+.custom-send-actions {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.custom-sent-msg {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.custom-send-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 
