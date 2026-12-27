@@ -968,6 +968,25 @@ body {
   width: 100%;
 }
 
+/* ARWISDOM Studio Premium Portal Login Button */
+.btn-login {
+  background: var(--ink);
+  color: var(--bg);
+  border: 2px solid var(--ink);
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--vermilion);
+}
+.btn-login:hover {
+  background: var(--vermilion);
+  color: var(--bg);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+
 
 
 

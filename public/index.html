@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <div class="ticker">
@@ -39,6 +39,10 @@
           <button type="button" data-lang="zh-Hant">繁中</button>
           <button type="button" data-lang="ja">日本語</button>
         </div>
+        <a id="studio-login-btn" href="https://ar.madmadman.com" target="_blank" rel="noopener noreferrer" class="btn btn-login">
+          <span id="studio-login-label">Studio Login</span>
+          <span class="mono" aria-hidden="true">↗</span>
+        </a>
         <button id="bag-open-btn" type="button" class="btn btn-citrus">
           <span id="bag-btn-label" class="hide-mobile">Studio Bag</span>
           <span id="bag-count" class="badge-count mono">0</span>
@@ -66,7 +70,7 @@
           <div class="hero-card">
             <div class="hero-card-bar mono">
               <span id="hero-card-tag">ARWISDOM WEBAR LIVE</span>
-              <span>iOS · ANDROID</span>
+              <span>iOS · ANDROID · PC · MAC</span>
             </div>
             <img src="assets/arwisdom-hero.jpg" alt="ARWISDOM WebAR scanning an interactive book and toy with floating 3D objects" class="hero-photo" />
           </div>
@@ -278,7 +282,7 @@
           <strong style="color:var(--ink);">ARWISDOM STUDIO PREMIUM · MADMADMAN.COM</strong>
           <p id="footer-copy" style="margin:4px 0 0;"></p>
         </div>
-        <div class="mono">EN / 繁體中文 / 日本語 · WebXR / SLAM / Image / Face / Geo</div>
+        <div class="mono">iOS / Android / PC / Mac · EN / 繁體中文 / 日本語 · WebXR / SLAM / Image / Face / Geo</div>
       </div>
     </div>
   </footer>
@@ -319,6 +323,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-client.bundle.js?v=13"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

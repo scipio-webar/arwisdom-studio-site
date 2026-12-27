@@ -3,7 +3,7 @@ const I18N = {
     pageTitle: 'ARWISDOM Studio Premium — WebAR Platform | madmadman.com',
     ticker: [
       'ARWISDOM STUDIO PREMIUM · MADMADMAN.COM',
-      'ZERO-APP WEBAR FOR IOS & ANDROID BROWSERS',
+      'ZERO-APP WEBAR FOR iOS, ANDROID, PC & MAC',
       'EDUCATION · PRODUCT LAUNCH · AR PUBLISHING · AR TOYS · MARKETING',
       'WHITE-LABEL CUSTOM DOMAINS & REAL-TIME ANALYTICS'
     ],
@@ -19,7 +19,7 @@ const I18N = {
       subDesc: 'Scan any box, poster, or book to trigger 1:1 3D models and instant purchase links.',
       stats: [
         { val: '0 Apps', label: 'Instant browser launch' },
-        { val: '3.5B+', label: 'iOS & Android devices' },
+        { val: '4 OS', label: 'iOS · Android · PC · Mac' },
         { val: '4.8x', label: 'Avg. dwell-time lift' }
       ]
     },
@@ -95,7 +95,7 @@ const I18N = {
       items: [
         { id: 'creator-pro', name: 'Creator Pro', badge: 'SOLO & EDUCATORS', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: 'Ideal for educators, indie publishers, and creators launching interactive WebAR projects fast.', perks: ['No-Code ARWISDOM Visual Studio', 'Image & World Surface Tracking', '25,000 monthly WebAR views', 'Custom splash screen & QR kit', 'Built-in engagement analytics'] },
         { id: 'studio-premium', name: 'Studio Premium', badge: 'MOST POPULAR', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'Full-power WebAR platform for brands, agencies, toy makers, and commercial publishing teams.', perks: ['Unlimited projects & 100-target multi-tracking', 'Face AR, Hand Gestures & Geo-Location AR', 'White-label custom domain (madmadman.com)', '3D Configurator + 500 AI 3D credits/mo', 'Priority CDN, GA4/CRM hooks & team seats'] },
-        { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Real-device QA on iOS Safari & Android Chrome', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] }
+        { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] }
       ]
     },
     bag: {
@@ -116,7 +116,7 @@ const I18N = {
     pageTitle: 'ARWISDOM Studio Premium — WebAR 擴增實境平台 | madmadman.com',
     ticker: [
       'ARWISDOM STUDIO PREMIUM · MADMADMAN.COM',
-      '免下載 APP！支援 iOS 與 Android 瀏覽器即掃即玩 WebAR',
+      '免下載 APP！跨平台支援 iOS · Android · PC · Mac 瀏覽器 WebAR',
       '教育互動 · 新品發表 · 互動 AR 出版 · AR 玩具 · 行銷零售',
       '支援自訂網域白牌化與即時數據分析'
     ],
@@ -132,7 +132,7 @@ const I18N = {
       subDesc: '掃描包裝盒、海報或書籍內頁，立即呈現 1:1 3D 模型與導購按鈕。',
       stats: [
         { val: '0 App', label: '瀏覽器秒速啟動' },
-        { val: '35億+', label: '支援全球智慧手機' },
+        { val: '4 平台', label: 'iOS · Android · PC · Mac' },
         { val: '4.8倍', label: '平均停留時間提升' }
       ]
     },
@@ -208,7 +208,7 @@ const I18N = {
       items: [
         { id: 'creator-pro', name: 'Creator Pro 創作者版', badge: '教育與獨立創作', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '適合教育工作者、獨立出版者與創意人快速推出互動 WebAR 專案。', perks: ['零程式碼 ARWISDOM 視覺化工作室', '支援圖像追蹤與平面 SLAM 追蹤', '每月 25,000 次 WebAR 瀏覽額度', '自訂載入畫面與高解析 QR 套件', '內建互動數據分析儀表板'] },
         { id: 'studio-premium', name: 'Studio Premium 尊榮版', badge: '最受歡迎', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '專為品牌、代理商、玩具大廠與商業出版團隊打造的全功能 WebAR 旗艦平台。', perks: ['無限專案數與百圖多目標同步追蹤', '臉部 AR、手勢互動與 GPS 地理 AR', '白牌自訂網域（支援 madmadman.com）', '3D 產品客製器 + 每月 500 AI 建模點數', '全球高速 CDN、GA4 串接與團隊協作'] },
-        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS Safari 與 Android Chrome 實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] }
+        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] }
       ]
     },
     bag: {
@@ -229,7 +229,7 @@ const I18N = {
     pageTitle: 'ARWISDOM Studio Premium — WebARプラットフォーム | madmadman.com',
     ticker: [
       'ARWISDOM STUDIO PREMIUM · MADMADMAN.COM',
-      'アプリ不要！iOS＆Androidブラウザで即起動するWebAR',
+      'アプリ不要！iOS・Android・PC・Macブラウザ対応WebAR',
       '教育 · 新製品ローンチ · AR出版 · ARトイ · マーケティング',
       '独自ドメイン対応・リアルタイム分析完備'
     ],
@@ -245,7 +245,7 @@ const I18N = {
       subDesc: '商品箱やポスター、書籍をスキャンして実寸3Dモデルと購入導線を即起動。',
       stats: [
         { val: '0 アプリ', label: 'ブラウザで即起動' },
-        { val: '35億台+', label: 'iOS / Android対応' },
+        { val: '4 OS', label: 'iOS · Android · PC · Mac対応' },
         { val: '4.8倍', label: '平均滞在時間アップ' }
       ]
     },
@@ -321,7 +321,7 @@ const I18N = {
       items: [
         { id: 'creator-pro', name: 'Creator Pro', badge: '教育・個人クリエイター', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '教育機関、個人出版、クリエイターがスピーディにWebARを公開するための定番プラン。', perks: ['ノーコード ARWISDOM ビジュアルスタジオ', '画像認識・空間SLAMトラッキング対応', '月間25,000 WebARビュー付属', 'カスタム起動画面＆印刷用QRキット', '標準アナリティクスダッシュボード'] },
         { id: 'studio-premium', name: 'Studio Premium', badge: '一番人気', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'ブランド、代理店、トイメーカー、商業出版向けのフルスペックWebARプラットフォーム。', perks: ['プロジェクト無制限＆最大100枚マルチ認識', '顔AR・ハンドジェスチャー・GPS Geo-AR対応', '独自ドメイン完全ホワイトラベル (madmadman.com)', '3Dコンフィギュレーター + 月500 AI生成クレジット', '高速CDN、GA4/CRM連携＆チーム共同編集'] },
-        { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS Safari / Android Chrome 実機QA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] }
+        { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] }
       ]
     },
     bag: {
@@ -382,6 +382,9 @@ function renderAll() {
   const navTrialEl = document.getElementById('nav-trial');
   if (navTrialEl) navTrialEl.textContent = trialNavLabels[state.lang] || trialNavLabels.en;
   document.getElementById('nav-plans').textContent = d.nav.plans;
+  const studioLoginLabels = { en: 'Studio Login', 'zh-Hant': '登入 Studio', ja: 'Studio ログイン' };
+  const studioLoginEl = document.getElementById('studio-login-label');
+  if (studioLoginEl) studioLoginEl.textContent = studioLoginLabels[state.lang] || studioLoginLabels.en;
   document.getElementById('bag-btn-label').textContent = d.nav.bag;
 
   document.getElementById('hero-eyebrow').textContent = d.hero.eyebrow;
@@ -476,7 +479,7 @@ const VISUAL_DATA = {
     archSub: 'Built for sub-second global WebAR delivery on madmadman.com.',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. Physical Trigger', desc: 'Scan book page, toy box, poster, NFC, or ad link' },
-      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. Browser WebAR Engine', desc: 'iOS Safari & Android Chrome — Image, SLAM, Face & Geo' },
+      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. Browser WebAR Engine', desc: 'iOS, Android, PC & Mac browsers — Image, SLAM, Face & Geo' },
       { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. Global 3D Media Delivery', desc: 'Fast streaming for .GLB, .USDZ & alpha hologram video' },
       { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. Real-Time Insights', desc: 'Live scans, dwell time, conversions & remote updates' }
     ]
@@ -511,7 +514,7 @@ const VISUAL_DATA = {
     archSub: '為全球毫秒級 WebAR 互動體驗而打造。',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. 實體觸發入口', desc: '掃描書頁、公仔盒、海報、NFC 或社群連結' },
-      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. 瀏覽器 WebAR 引擎', desc: 'iOS Safari / Android Chrome 原生支援多模追蹤' },
+      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. 瀏覽器 WebAR 引擎', desc: 'iOS / Android / PC / Mac 瀏覽器原生支援多模追蹤' },
       { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. 全球 3D 媒體串流', desc: '高速載入 .GLB / .USDZ 與去背全息影片' },
       { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. 即時互動數據洞察', desc: '即時紀錄掃描數、停留時長與雲端內容更新' }
     ]
@@ -546,7 +549,7 @@ const VISUAL_DATA = {
     archSub: '世界中で瞬時に起動する高速WebAR配信を実現。',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. リアル接点トリガー', desc: '書籍、トイ箱、ポスター、NFC、SNSリンクから起動' },
-      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. ブラウザWebARエンジン', desc: 'iOS Safari / Android Chrome で画像・SLAM・顔・Geo対応' },
+      { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. ブラウザWebARエンジン', desc: 'iOS・Android・PC・Macブラウザで画像・SLAM・顔・Geo対応' },
       { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. グローバル3Dメディア配信', desc: '.GLB / .USDZ・透過ホログラム動画を高速配信' },
       { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. リアルタイム効果測定', desc: 'スキャン数・滞在時間・CVをリアルタイム集計' }
     ]
@@ -1001,7 +1004,7 @@ const TRIAL_I18N = {
     testNotice: '⚠ TEST SITE ONLY: This page is a preview/test site only. Applications submitted here are for testing purposes and do not activate a live commercial trial account.',
     perks: [
       'Full 30-day access to all 12 WebAR Modes (QR, NFC, GPS, AI Avatars & Projection)',
-      'Publish live browser links & dynamic QR codes for iOS & Android testing',
+      'Publish live browser links & dynamic QR codes across iOS, Android, PC & Mac',
       'No credit card or automatic billing after 30 days',
       'Priority onboarding review & sample 3D starter kit'
     ],
@@ -1041,7 +1044,7 @@ const TRIAL_I18N = {
     testNotice: '⚠ 僅供測試使用：本網站目前僅為測試展示站點（Test Site Only），在此提交的 30 天試用申請僅作測試示範用途，不會正式開通商用帳號。',
     perks: [
       '完整開放 12 種 WebAR 模式（QR、NFC、GPS、AI 虛擬化身與 AR 投影）30 天',
-      '支援發佈即時瀏覽器測試連結與動態 QR Code（iOS / Android 實機體驗）',
+      '支援發佈即時瀏覽器測試連結與動態 QR Code（跨 iOS / Android / PC / Mac）',
       '免填信用卡，30 天到期絕不自動扣款',
       '專人快速審核開通，並附贈 3D 入門素材套件'
     ],
@@ -1081,7 +1084,7 @@ const TRIAL_I18N = {
     testNotice: '⚠ テストサイト専用：本サイトはテスト・プレビュー専用サイト（Test Site Only）です。ここから送信された申込はテスト目的のみであり、本番アカウントは発行されません。',
     perks: [
       '全12種のWebARモード（QR・NFC・GPS・AIアバター・AR投影）を30日間フル開放',
-      'iOS / Android実機で確認できる公開URL＆動的QRコードを即発行',
+      'iOS・Android・PC・Macで確認できる公開URL＆動的QRコードを即発行',
       'クレジットカード不要・30日後の自動課金なし',
       '優先オンボーディング審査＆3Dスターター素材付き'
     ],
