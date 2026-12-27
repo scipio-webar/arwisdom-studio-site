@@ -558,6 +558,41 @@ function renderShowcaseAndInfographics() {
   `).join('');
 }
 
+const MODE_SVGS = [
+  // 01 QR Code Activation
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="20" y="20" width="54" height="54" rx="8" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><rect x="28" y="28" width="14" height="14" rx="2" fill="#141413"/><rect x="52" y="28" width="14" height="14" rx="2" fill="#141413"/><rect x="28" y="52" width="14" height="14" rx="2" fill="#141413"/><rect x="52" y="52" width="14" height="14" rx="2" fill="#FF3B1D"/><path d="M76 47 L102 34 L102 64 Z" fill="#D9F93B" fill-opacity="0.7" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/><polygon points="122,22 144,34 122,46 100,34" fill="#FF3B1D" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,34 122,46 122,72 100,60" fill="#1D5BFF" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/><polygon points="144,34 122,46 122,72 144,60" fill="#D9F93B" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  // 02 NFC Tap-to-Activate
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><circle cx="114" cy="54" r="30" fill="#D9F93B" stroke="#141413" stroke-width="3"/><circle cx="114" cy="54" r="18" stroke="#141413" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="114" cy="54" r="7" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><path d="M74 38 C82 46 82 62 74 70" stroke="#1D5BFF" stroke-width="3.5" stroke-linecap="round"/><path d="M64 30 C76 42 76 66 64 78" stroke="#1D5BFF" stroke-width="3.5" stroke-linecap="round"/><rect x="24" y="20" width="34" height="68" rx="8" fill="#141413" stroke="#141413" stroke-width="2.5"/><rect x="29" y="27" width="24" height="50" rx="4" fill="#FAF7F0"/><circle cx="41" cy="52" r="7" fill="#FF3B1D" stroke="#141413" stroke-width="2"/></svg>`,
+  // 03 GPS & Geo-Location AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><ellipse cx="80" cy="84" rx="58" ry="14" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><ellipse cx="80" cy="84" rx="34" ry="8" stroke="#1D5BFF" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M80 18 C64 18 52 30 52 46 C52 65 80 84 80 84 C80 84 108 65 108 46 C108 30 96 18 80 18 Z" fill="#FF3B1D" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="45" r="11" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><circle cx="34" cy="34" r="6" fill="#1D5BFF" stroke="#141413" stroke-width="2"/><circle cx="128" cy="38" r="7" fill="#D9F93B" stroke="#141413" stroke-width="2"/></svg>`,
+  // 04 Spatial AR Projection
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="18" y="64" width="32" height="22" rx="5" fill="#141413"/><circle cx="42" cy="75" r="6" fill="#D9F93B"/><polygon points="50,70 134,20 134,90 50,80" fill="#1D5BFF" fill-opacity="0.22" stroke="#1D5BFF" stroke-width="2" stroke-dasharray="5 3"/><rect x="122" y="18" width="18" height="74" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><circle cx="102" cy="54" r="18" fill="#FF3B1D" stroke="#141413" stroke-width="3"/><polygon points="102,42 112,62 92,62" fill="#D9F93B" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  // 05 Image Tracking AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="36" y="26" width="88" height="60" rx="8" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><path d="M26 36 V20 H42 M118 20 H134 V36 M26 72 V88 H42 M118 88 H134 V72" stroke="#FF3B1D" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="56" r="14" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="86" y="42" width="24" height="28" rx="5" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/></svg>`,
+  // 06 Multi-Target Tracking (100+)
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="18" y="30" width="44" height="58" rx="6" transform="rotate(-10 18 30)" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><rect x="58" y="24" width="44" height="58" rx="6" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><rect x="96" y="24" width="44" height="58" rx="6" transform="rotate(10 96 24)" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><circle cx="80" cy="48" r="10" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><circle cx="40" cy="54" r="7" fill="#1D5BFF" stroke="#141413" stroke-width="2"/><circle cx="118" cy="54" r="7" fill="#1D5BFF" stroke="#141413" stroke-width="2"/></svg>`,
+  // 07 World & Surface SLAM (6DoF)
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><polygon points="80,62 142,82 80,98 18,82" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><ellipse cx="80" cy="80" rx="36" ry="10" stroke="#1D5BFF" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="62" y="28" width="36" height="36" rx="8" fill="#1D5BFF" stroke="#141413" stroke-width="3"/><path d="M80 12 V24 M104 46 H118 M42 46 H56" stroke="#FF3B1D" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="46" r="7" fill="#D9F93B" stroke="#141413" stroke-width="2"/></svg>`,
+  // 08 Face Tracking & Try-On AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><circle cx="80" cy="56" r="34" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><rect x="54" y="44" width="22" height="14" rx="5" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="84" y="44" width="22" height="14" rx="5" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><line x1="76" y1="50" x2="84" y2="50" stroke="#141413" stroke-width="3"/><path d="M68 70 Q80 79 92 70" stroke="#141413" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="22" r="4" fill="#FF3B1D"/><circle cx="46" cy="56" r="4" fill="#D9F93B" stroke="#141413" stroke-width="1.5"/><circle cx="114" cy="56" r="4" fill="#D9F93B" stroke="#141413" stroke-width="1.5"/></svg>`,
+  // 09 Body & Hand Gesture AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><path d="M58 88 V46 C58 42 64 42 64 46 V60 M64 60 V36 C64 32 71 32 71 36 V58 M71 58 V32 C71 28 78 28 78 32 V58 M78 58 V38 C78 34 85 34 85 38 V66 C85 80 74 88 58 88 Z" fill="#D9F93B" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><circle cx="116" cy="40" r="16" fill="#FF3B1D" stroke="#141413" stroke-width="3"/><path d="M92 48 C98 42 100 40 104 38" stroke="#1D5BFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><circle cx="116" cy="40" r="24" stroke="#1D5BFF" stroke-width="2" stroke-dasharray="4 4"/></svg>`,
+  // 10 360° AR Portals
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><ellipse cx="80" cy="92" rx="48" ry="8" fill="#141413" fill-opacity="0.14"/><path d="M48 90 V48 C48 26 112 26 112 48 V90 Z" fill="#1D5BFF" stroke="#141413" stroke-width="3.5"/><path d="M58 90 V50 C58 36 102 36 102 50 V90 Z" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><circle cx="80" cy="54" r="10" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><path d="M60 76 L76 64 L88 74 L100 66" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  // 11 Alpha Hologram Video AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><ellipse cx="80" cy="88" rx="44" ry="10" fill="#1D5BFF" fill-opacity="0.2" stroke="#1D5BFF" stroke-width="2.5"/><circle cx="80" cy="34" r="13" fill="#FF3B1D" stroke="#141413" stroke-width="3"/><path d="M56 80 C56 58 104 58 104 80 Z" fill="#D9F93B" stroke="#141413" stroke-width="3"/><polygon points="76,62 76,74 88,68" fill="#141413"/><line x1="42" y1="42" x2="54" y2="42" stroke="#1D5BFF" stroke-width="2.5" stroke-linecap="round"/><line x1="106" y1="42" x2="118" y2="42" stroke="#1D5BFF" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  // 12 3D Product Configurator AR
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><polygon points="62,24 94,40 62,56 30,40" fill="#FF3B1D" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><polygon points="30,40 62,56 62,86 30,70" fill="#1D5BFF" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><polygon points="94,40 62,56 62,86 94,70" fill="#FFFFFF" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><circle cx="122" cy="32" r="10" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><circle cx="122" cy="56" r="10" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><circle cx="122" cy="80" r="10" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/></svg>`,
+  // 13 Studio: No-Code Editor
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="20" y="24" width="38" height="24" rx="6" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><rect x="64" y="60" width="40" height="24" rx="6" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="108" y="24" width="34" height="24" rx="6" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/><path d="M58 36 H78 V60 M104 72 H125 V48" stroke="#141413" stroke-width="3" stroke-linecap="round"/></svg>`,
+  // 14 Studio: AI 3D Generator
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><polygon points="80,18 110,48 80,88 50,48" fill="#1D5BFF" stroke="#141413" stroke-width="3" stroke-linejoin="round"/><polygon points="80,18 94,48 80,88 66,48" fill="#D9F93B" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 28 L40 36 L48 40 L40 44 L36 52 L32 44 L24 40 L32 36 Z" fill="#FF3B1D" stroke="#141413" stroke-width="2"/><circle cx="124" cy="34" r="6" fill="#D9F93B" stroke="#141413" stroke-width="2"/></svg>`,
+  // 15 Studio: White-Label Domain & Embed
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><rect x="22" y="20" width="116" height="68" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="3"/><line x1="22" y1="38" x2="138" y2="38" stroke="#141413" stroke-width="2.5"/><circle cx="34" cy="29" r="3" fill="#FF3B1D"/><circle cx="44" cy="29" r="3" fill="#D9F93B"/><circle cx="54" cy="29" r="3" fill="#1D5BFF"/><text x="80" y="68" text-anchor="middle" font-family="monospace" font-weight="900" font-size="18" fill="#141413">&lt;AR /&gt;</text></svg>`,
+  // 16 Studio: Real-Time Analytics
+  `<svg width="160" height="108" viewBox="0 0 160 108" fill="none"><line x1="24" y1="86" x2="136" y2="86" stroke="#141413" stroke-width="3" stroke-linecap="round"/><rect x="34" y="58" width="18" height="28" rx="4" fill="#EFECE3" stroke="#141413" stroke-width="2.5"/><rect x="60" y="44" width="18" height="42" rx="4" fill="#1D5BFF" stroke="#141413" stroke-width="2.5"/><rect x="86" y="34" width="18" height="52" rx="4" fill="#D9F93B" stroke="#141413" stroke-width="2.5"/><rect x="112" y="22" width="18" height="64" rx="4" fill="#FF3B1D" stroke="#141413" stroke-width="2.5"/></svg>`
+];
+
 function renderFeatures() {
   const d = t().feat;
   document.getElementById('feat-eyebrow').textContent = d.eyebrow;
@@ -573,11 +608,14 @@ function renderFeatures() {
     renderFeatures();
   }));
 
+  const indexed = d.items.map((item, idx) => ({ ...item, _idx: idx }));
   const list = state.featureFilter === 'All'
-    ? d.items.filter(f => f.cat !== 'Studio')
-    : d.items.filter(f => f.cat === state.featureFilter);
+    ? indexed.filter(f => f.cat !== 'Studio')
+    : indexed.filter(f => f.cat === state.featureFilter);
+
   document.getElementById('features-grid').innerHTML = list.map(f => `
     <article class="feature-card">
+      <div class="feature-art">${MODE_SVGS[f._idx] || MODE_SVGS[0]}</div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <span class="tag-pill mono" style="background:${f.color};color:${f.color === '#D9F93B' ? '#141413' : '#FAF7F0'};">${f.tag}</span>
         <span class="mono" style="font-size:12px;color:var(--muted);">${d.cats[f.cat] || f.cat}</span>
