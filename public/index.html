@@ -201,13 +201,23 @@
         <button id="bag-close-btn" type="button" class="btn btn-icon">✕</button>
       </div>
       <div id="bag-items" class="drawer-scroll"></div>
+      <div id="saved-requests-wrap" style="padding:12px 20px;border-top:1px solid rgba(20,20,19,0.14);background:var(--surface);display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="saved-requests-title" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;"></strong>
+          <button id="signout-btn" type="button" style="border:none;background:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;"></button>
+        </div>
+        <div id="saved-requests-list"></div>
+      </div>
       <div class="drawer-footer">
         <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:14px;">
           <span id="bag-total-label"></span>
           <span id="bag-total" class="mono">$0</span>
         </div>
+        <div id="auth-fallback-banner" style="display:none;margin-bottom:10px;padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:var(--citrus);font-size:12px;">
+          <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:var(--ink);">Open in Browser to Sign In</a>
+        </div>
         <form id="brief-form">
-          <input id="brief-email" type="email" required class="text-input" />
+          <input id="brief-email" type="email" required maxlength="200" class="text-input" />
           <button id="brief-submit-btn" type="submit" class="btn btn-primary" style="width:100%;"></button>
         </form>
       </div>
@@ -215,6 +225,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="firebase-client.bundle.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

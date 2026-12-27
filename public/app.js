@@ -24,23 +24,27 @@ const I18N = {
       ]
     },
     feat: {
-      eyebrow: 'COMPLETE PLATFORM CAPABILITIES',
-      title: 'Everything Inside ARWISDOM Studio Premium',
-      sub: 'From no-code drag-and-drop scene authoring to enterprise tracking, custom domains, and live analytics—all running straight in the mobile web browser.',
-      cats: { All: 'All', Tracking: 'Tracking', Studio: 'Studio', Publishing: 'Publishing' },
+      eyebrow: '12 WEBAR MODES + STUDIO PLATFORM',
+      title: '12 AR Modes Inside ARWISDOM Studio Premium',
+      sub: 'QR code, NFC tap, GPS geo-location, spatial AR projection, 6DoF SLAM, 360° portals, and interactive 3D—all running straight in the mobile browser with zero app downloads.',
+      cats: { All: '12 AR Modes', Activation: 'Activation (3)', Tracking: 'Tracking & Projection (6)', Immersive: 'Immersive 3D (3)', Studio: 'Studio & Analytics (4)' },
       items: [
-        { title: 'Zero-App Instant Launch', cat: 'Publishing', tag: 'CORE', color: '#FF3B1D', desc: 'Opens directly in iOS Safari and Android Chrome via QR code, NFC tag, or short URL—zero app store friction.' },
-        { title: 'Image & Multi-Target Tracking', cat: 'Tracking', tag: 'UP TO 100', color: '#1D5BFF', desc: 'Recognize posters, book pages, trading cards, and packaging simultaneously with rock-solid planar lock.' },
-        { title: 'World & Surface SLAM', cat: 'Tracking', tag: '6DOF', color: '#1D5BFF', desc: 'Anchor true-to-scale 3D products, furniture, and animated characters onto tables, floors, and outdoor spaces.' },
-        { title: 'Face & Hand Gesture AR', cat: 'Tracking', tag: 'INTERACTIVE', color: '#1D5BFF', desc: 'Browser-native face mesh try-ons (eyewear, masks, beauty) plus touchless hand-gesture triggers.' },
-        { title: 'Geo-Location & Outdoor AR', cat: 'Tracking', tag: 'GPS', color: '#1D5BFF', desc: 'Pin AR installations, city treasure hunts, and campus tours to exact latitude/longitude coordinates.' },
-        { title: 'No-Code Visual & Logic Editor', cat: 'Studio', tag: 'NO-CODE', color: '#D9F93B', desc: 'Drag-and-drop 3D scenes, timeline animations, branching quizzes, and tap actions without writing code.' },
-        { title: 'GLB / USDZ & Alpha Video', cat: 'Studio', tag: 'MEDIA', color: '#D9F93B', desc: 'Full PBR lighting, skeletal animations, spatial audio, and transparent chroma/alpha-channel hologram videos.' },
-        { title: '3D Product Configurator', cat: 'Studio', tag: 'COMMERCE', color: '#D9F93B', desc: 'Let customers swap colors, textures, and parts in real time inside AR before tapping Buy Now.' },
-        { title: 'AI 3D & Texture Generator', cat: 'Studio', tag: 'AI TOOLS', color: '#D9F93B', desc: 'Generate lightweight, mobile-optimized 3D props and playful textures directly inside ARWISDOM Studio.' },
-        { title: 'White-Label Custom Domain', cat: 'Publishing', tag: 'PREMIUM', color: '#FF3B1D', desc: 'Host experiences on your own brand domain (e.g., madmadman.com) with custom loaders and zero watermarks.' },
-        { title: '2-Click Website & Store Embed', cat: 'Publishing', tag: 'SDK / EMBED', color: '#FF3B1D', desc: 'Embed interactive 3D & WebAR viewers on Shopify, WooCommerce, Webflow, or custom landing pages.' },
-        { title: 'Real-Time Analytics & CRM', cat: 'Publishing', tag: 'INSIGHTS', color: '#FF3B1D', desc: 'Track scans, dwell time, CTA clicks, device mix, and funnel conversions with GA4 & webhook integrations.' }
+        { title: '01. QR Code Activation AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: 'Launch WebAR instantly from print books, packaging, billboards, menus, and event badges with dynamic, updatable QR kits.' },
+        { title: '02. NFC Tap-to-Activate AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'Tap any smartphone to NFC-embedded toys, vinyl sleeves, business cards, or museum plaques to summon AR without opening a scanner.' },
+        { title: '03. GPS & Geo-Location AR', cat: 'Activation', tag: 'MODE 03 · GPS', color: '#FF3B1D', desc: 'Pin outdoor AR sculptures, city treasure hunts, campus tours, and retail store unlocks to exact GPS coordinates and geofences.' },
+        { title: '04. Spatial AR Projection', cat: 'Tracking', tag: 'MODE 04 · PROJECTION', color: '#1D5BFF', desc: 'Project life-size 3D holograms, animated light layers, and interactive spatial overlays onto walls, stages, facades, and physical products.' },
+        { title: '05. Image Tracking AR', cat: 'Tracking', tag: 'MODE 05 · IMAGE', color: '#1D5BFF', desc: 'Lock crisp 3D models, animations, and interactive buttons directly onto posters, flyers, business cards, and print ads.' },
+        { title: '06. Multi-Target Tracking (100+)', cat: 'Tracking', tag: 'MODE 06 · MULTI', color: '#1D5BFF', desc: 'Recognize up to 100 book pages, trading cards, gallery artworks, and retail boxes simultaneously with seamless scene switching.' },
+        { title: '07. World & Surface SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'Anchor true-to-scale 3D products, furniture, and animated characters onto tables, floors, and outdoor ground planes.' },
+        { title: '08. Face Tracking & Try-On AR', cat: 'Tracking', tag: 'MODE 08 · FACE', color: '#1D5BFF', desc: 'Browser-native face mesh try-ons for eyewear, masks, hats, and beauty plus viral branded face filters without social apps.' },
+        { title: '09. Body & Hand Gesture AR', cat: 'Tracking', tag: 'MODE 09 · GESTURE', color: '#1D5BFF', desc: 'Touchless hand-gesture controls and full-body AR tracking for interactive installations, gaming, and virtual apparel.' },
+        { title: '10. 360° AR Portals', cat: 'Immersive', tag: 'MODE 10 · PORTAL', color: '#D9F93B', desc: 'Step through a floating AR doorway into immersive 360° showrooms, galleries, or brand worlds right from any smartphone.' },
+        { title: '11. Alpha Hologram Video AR', cat: 'Immersive', tag: 'MODE 11 · HOLOGRAM', color: '#D9F93B', desc: 'Place transparent green-screen/alpha-channel human presenters, spokespeople, and performances directly into real space.' },
+        { title: '12. 3D Product Configurator AR', cat: 'Immersive', tag: 'MODE 12 · 3D CONFIG', color: '#D9F93B', desc: 'Let buyers swap colors, materials, and parts live inside AR space with instant inquiry or checkout actions.' },
+        { title: 'No-Code Visual & Logic Editor', cat: 'Studio', tag: 'STUDIO', color: '#141413', desc: 'Drag-and-drop 3D scenes, timeline animations, branching quizzes, and mini-game tap actions without writing code.' },
+        { title: 'AI 3D & Texture Generator', cat: 'Studio', tag: 'AI TOOLS', color: '#141413', desc: 'Generate lightweight, mobile-optimized 3D props and playful textures directly inside ARWISDOM Studio.' },
+        { title: 'White-Label Domain & 2-Click Embed', cat: 'Studio', tag: 'PUBLISHING', color: '#141413', desc: 'Publish on your own brand domain with custom loaders, or embed WebAR viewers on Shopify, WooCommerce, and custom sites.' },
+        { title: 'Real-Time Analytics & CRM Hooks', cat: 'Studio', tag: 'ANALYTICS', color: '#141413', desc: 'Track QR, NFC, and GPS activations, dwell time, CTA clicks, device mix, and conversions with GA4 & webhooks.' }
       ]
     },
     apps: {
@@ -121,23 +125,27 @@ const I18N = {
       ]
     },
     feat: {
-      eyebrow: '完整平台核心技術',
-      title: 'ARWISDOM Studio Premium 全方位功能',
-      sub: '從零程式碼視覺化編輯器、多元空間追蹤，到白牌網域發佈與即時成效追蹤，全部直接運行於手機瀏覽器。',
-      cats: { All: '全部功能', Tracking: '追蹤引擎', Studio: '創作工具', Publishing: '發佈與分析' },
+      eyebrow: '12 大 WEBAR 模式 + 工作室平台',
+      title: 'ARWISDOM Studio Premium 完整 12 種 AR 模式',
+      sub: '涵蓋 QR Code、NFC 感應、GPS 定位、空間 AR 投影、6DoF 平面追蹤、360° 任意門與互動 3D，全數免下載 App 直接於手機瀏覽器運行。',
+      cats: { All: '12 種 AR 模式', Activation: '啟動觸發 (3)', Tracking: '追蹤與投影 (6)', Immersive: '沉浸 3D (3)', Studio: '工作室與分析 (4)' },
       items: [
-        { title: '免下載 App 即掃即啟', cat: 'Publishing', tag: '核心優勢', color: '#FF3B1D', desc: '透過 QR Code、NFC 或短網址直接於 iOS Safari 與 Android Chrome 開啟，徹底消除下載流失。' },
-        { title: '圖像與百圖同步追蹤', cat: 'Tracking', tag: '高達 100 張', color: '#1D5BFF', desc: '穩定辨識海報、書籍內頁、遊戲卡牌與產品包裝，支援多目標即時切換。' },
-        { title: '空間平面 SLAM 追蹤', cat: 'Tracking', tag: '6DOF', color: '#1D5BFF', desc: '將 1:1 真實比例的 3D 商品、家具或角色穩固放置於桌面、地板與戶外空間。' },
-        { title: '臉部與手勢互動 AR', cat: 'Tracking', tag: '趣味互動', color: '#1D5BFF', desc: '瀏覽器原生臉部虛擬試戴（眼鏡、面具、美妝）與免觸控手勢觸發特效。' },
-        { title: 'GPS 地理定位 AR', cat: 'Tracking', tag: '戶外實境', color: '#1D5BFF', desc: '將 AR 裝置藝術、城市尋寶與校園導覽精準錨定於指定經緯度座標。' },
-        { title: '零程式碼邏輯編輯器', cat: 'Studio', tag: 'NO-CODE', color: '#D9F93B', desc: '拖拉即可編排 3D 場景、時間軸動畫、互動問答與點擊事件，無需撰寫程式。' },
-        { title: '3D 模型與去背透明影片', cat: 'Studio', tag: '多媒體', color: '#D9F93B', desc: '支援 GLB/USDZ 骨骼動畫、PBR 物理光影、空間音效與去背全息人物影片。' },
-        { title: '互動 3D 產品客製器', cat: 'Studio', tag: '電商導購', color: '#D9F93B', desc: '讓買家在 AR 空間內即時切換材質、顏色與配件，滿意後直接前往結帳。' },
-        { title: '內建 AI 3D 建模助手', cat: 'Studio', tag: 'AI 賦能', color: '#D9F93B', desc: '於工作室內直接生成輕量化、針對手機優化的 3D 道具與創意材質。' },
-        { title: '自訂網域白牌化', cat: 'Publishing', tag: '尊榮限定', color: '#FF3B1D', desc: '綁定專屬品牌網域（如 madmadman.com），自訂載入畫面並移除平台浮水印。' },
-        { title: '兩鍵嵌入官網與電商', cat: 'Publishing', tag: '快速整合', color: '#FF3B1D', desc: '輕鬆將 3D 與 WebAR 預覽元件嵌入 Shopify、WooCommerce 或品牌形象官網。' },
-        { title: '即時數據分析與 CRM', cat: 'Publishing', tag: '成效洞察', color: '#FF3B1D', desc: '即時掌握掃描次數、停留時長、按鈕轉換率，並無縫串接 GA4 與行銷工具。' }
+        { title: '01. QR Code 即掃啟動 AR', cat: 'Activation', tag: '模式 01 · QR', color: '#FF3B1D', desc: '從實體書籍、包裝盒、戶外看板、菜單與活動識別證一掃即啟，支援隨時更新內容的動態 QR 套件。' },
+        { title: '02. NFC 輕觸感應 AR', cat: 'Activation', tag: '模式 02 · NFC', color: '#FF3B1D', desc: '手機輕靠內嵌 NFC 晶片的公仔、黑膠唱片、名片或展覽說明牌，免開掃描器直接召喚 AR 體驗。' },
+        { title: '03. GPS 地理定位 AR', cat: 'Activation', tag: '模式 03 · GPS', color: '#FF3B1D', desc: '將戶外巨型 AR 裝置、城市尋寶任務、校園導覽與門市限定優惠精準錨定於 GPS 座標與地理圍欄。' },
+        { title: '04. 空間 AR 投影映射', cat: 'Tracking', tag: '模式 04 · AR 投影', color: '#1D5BFF', desc: '將 1:1 全息立體影像、動態光影層與互動介面精準投影疊加於牆面、舞台、建築立面與實體商品。' },
+        { title: '05. 單圖平面追蹤 AR', cat: 'Tracking', tag: '模式 05 · 圖像', color: '#1D5BFF', desc: '將高精細 3D 模型、動態特效與互動按鈕穩固鎖定於海報、傳單、名片與平面廣告上。' },
+        { title: '06. 百圖多目標追蹤 (100+)', cat: 'Tracking', tag: '模式 06 · 多圖', color: '#1D5BFF', desc: '同時辨識高達 100 張書籍內頁、遊戲卡牌、展覽畫作與產品包裝，實現無縫翻頁切換體驗。' },
+        { title: '07. 空間平面 SLAM (6DoF)', cat: 'Tracking', tag: '模式 07 · SLAM', color: '#1D5BFF', desc: '將真實比例的 3D 商品、家具或角色穩固放置於桌面、地板與戶外地面空間。' },
+        { title: '08. 臉部追蹤與虛擬試戴 AR', cat: 'Tracking', tag: '模式 08 · 臉部', color: '#1D5BFF', desc: '瀏覽器原生臉部虛擬試戴（眼鏡、面具、帽飾、美妝）與免透過社群 App 的品牌濾鏡。' },
+        { title: '09. 身體與手勢體感 AR', cat: 'Tracking', tag: '模式 09 · 手勢', color: '#1D5BFF', desc: '免觸控手勢控制與全身 AR 追蹤，完美應用於互動裝置、體感遊戲與虛擬試穿。' },
+        { title: '10. 360° AR 任意門', cat: 'Immersive', tag: '模式 10 · 任意門', color: '#D9F93B', desc: '舉起手機走進懸浮的 AR 傳送門，身歷其境探索 360° 品牌展間、美術館與奇幻場景。' },
+        { title: '11. 去背全息影片 AR', cat: 'Immersive', tag: '模式 11 · 全息影音', color: '#D9F93B', desc: '將去背透明背景的真人代言人、講師導覽與舞台演出直接投影至現實空間中。' },
+        { title: '12. 互動 3D 產品客製器 AR', cat: 'Immersive', tag: '模式 12 · 3D 客製', color: '#D9F93B', desc: '讓買家在 AR 空間內即時切換材質、顏色與配件，滿意後直接導流下單或預約。' },
+        { title: '零程式碼視覺邏輯編輯器', cat: 'Studio', tag: '創作工具', color: '#141413', desc: '拖拉即可編排 3D 場景、時間軸動畫、互動問答與小遊戲點擊事件，無需撰寫程式。' },
+        { title: '內建 AI 3D 建模與材質助手', cat: 'Studio', tag: 'AI 賦能', color: '#141413', desc: '於工作室內直接生成輕量化、針對手機優化的 3D 道具與創意材質。' },
+        { title: '白牌自訂網域與兩鍵嵌入', cat: 'Studio', tag: '發佈整合', color: '#141413', desc: '綁定專屬品牌網域與自訂載入畫面，或兩鍵嵌入 Shopify、WooCommerce 與品牌官網。' },
+        { title: '即時數據分析與 CRM 串接', cat: 'Studio', tag: '成效洞察', color: '#141413', desc: '即時追蹤 QR、NFC 與 GPS 啟動次數、停留時長、點擊轉換率，並無縫串接 GA4 與 Webhook。' }
       ]
     },
     apps: {
@@ -218,23 +226,27 @@ const I18N = {
       ]
     },
     feat: {
-      eyebrow: 'プラットフォーム全機能',
-      title: 'ARWISDOM Studio Premium の主要機能',
-      sub: 'ノーコードの直感的な3Dエディタから高度なトラッキング、独自ドメイン配信、アクセス解析まで、すべてがブラウザ完結。',
-      cats: { All: 'すべて', Tracking: 'トラッキング', Studio: '制作スタジオ', Publishing: '配信・分析' },
+      eyebrow: '12種類のWEBARモード + 制作スタジオ',
+      title: 'ARWISDOM Studio Premium の全12種ARモード',
+      sub: 'QRコード、NFCタッチ、GPSロケーション、空間ARプロジェクション、6DoF SLAM、360°ポータル、3Dコンフィギュレーターまでアプリ不要で完結。',
+      cats: { All: '12種のARモード', Activation: '起動トリガー (3)', Tracking: '認識・投影 (6)', Immersive: '没入3D (3)', Studio: '制作・分析 (4)' },
       items: [
-        { title: 'アプリ不要の即時起動', cat: 'Publishing', tag: 'コア機能', color: '#FF3B1D', desc: 'QRコードやNFC、URLからiOS Safari・Android Chromeで直接起動。離脱率を大幅に削減します。' },
-        { title: '画像・最大100枚マルチ認識', cat: 'Tracking', tag: '最大100種', color: '#1D5BFF', desc: 'ポスター、書籍ページ、トレカ、商品パッケージを高精度に同時認識しスムーズに演出を切替。' },
-        { title: '空間・平面SLAMトラッキング', cat: 'Tracking', tag: '6DOF', color: '#1D5BFF', desc: 'テーブルや床、屋外空間に実寸大の3D商品やキャラクターをリアルに配置できます。' },
-        { title: '顔認識・ハンドジェスチャーAR', cat: 'Tracking', tag: '体験型', color: '#1D5BFF', desc: 'ブラウザ標準でメガネやコスメのバーチャル試着や、非接触の手の動きによる演出に対応。' },
-        { title: 'GPS・ロケーションAR', cat: 'Tracking', tag: '屋外連動', color: '#1D5BFF', desc: '緯度経度に連動したARアート、街歩きスタンプラリー、キャンパスツアーを自在に構築。' },
-        { title: 'ノーコード・ロジックエディタ', cat: 'Studio', tag: 'NO-CODE', color: '#D9F93B', desc: 'ドラッグ＆ドロップで3D配置、アニメーション、分岐クイズ、タップ演出をコード不要で作成。' },
-        { title: 'GLB/USDZ・透過動画対応', cat: 'Studio', tag: 'リッチ表現', color: '#D9F93B', desc: 'PBRライティング、ボーンアニメーション、立体音響、背景透過ホログラム動画に完全対応。' },
-        { title: '3D商品コンフィギュレーター', cat: 'Studio', tag: 'EC連携', color: '#D9F93B', desc: 'AR空間上で色・素材・パーツをリアルタイムに変更し、そのままEC購入ページへ誘導。' },
-        { title: 'AI 3Dアセット＆テクスチャ生成', cat: 'Studio', tag: 'AI搭載', color: '#D9F93B', desc: 'モバイル向けに軽量化された3Dオブジェクトやオリジナル質感をスタジオ内でAI生成。' },
-        { title: '独自ドメイン・ホワイトラベル', cat: 'Publishing', tag: 'プレミアム', color: '#FF3B1D', desc: 'madmadman.com など自社ドメインで配信可能。起動画面も自由にカスタマイズできます。' },
-        { title: '2クリックでWebサイト埋め込み', cat: 'Publishing', tag: '簡単連携', color: '#FF3B1D', desc: 'ShopifyやWooCommerce、ブランドLPにインタラクティブな3D/ARビューアーを即組み込み。' },
-        { title: 'リアルタイム分析＆CRM連携', cat: 'Publishing', tag: '効果測定', color: '#FF3B1D', desc: 'スキャン数・滞在時間・CTAクリック率を可視化し、GA4やWebhookへシームレスに連携。' }
+        { title: '01. QRコード起動 AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: '書籍、パッケージ、屋外看板、メニュー、イベントパスからカメラで即起動。中身を後から更新できる動的QRに対応。' },
+        { title: '02. NFCタッチ起動 AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'NFC内蔵トイ、レコードジャケット、名刺、美術館プレートにスマホをかざすだけでスキャン不要のAR体験を起動。' },
+        { title: '03. GPS・ジオロケーション AR', cat: 'Activation', tag: 'MODE 03 · GPS', color: '#FF3B1D', desc: '緯度経度とジオフェンスに連動した屋外ARアート、街歩き宝探し、キャンパスツアー、店舗限定アンロックを実現。' },
+        { title: '04. 空間ARプロジェクション', cat: 'Tracking', tag: 'MODE 04 · AR投影', color: '#1D5BFF', desc: '実寸大の3Dホログラムや光のアニメーション、インタラクティブ層を壁面・ステージ・建物・実物製品へ空間投影。' },
+        { title: '05. 画像トラッキング AR', cat: 'Tracking', tag: 'MODE 05 · 画像認識', color: '#1D5BFF', desc: 'ポスター、チラシ、名刺、雑誌広告に高精細3Dモデルやアニメーション、CTAボタンをピタッと固定表示。' },
+        { title: '06. マルチターゲット認識 (100+)', cat: 'Tracking', tag: 'MODE 06 · マルチ', color: '#1D5BFF', desc: '書籍ページ、トレカ、ギャラリー作品、商品箱を最大100種まで同時に高精度認識しスムーズに演出を切替。' },
+        { title: '07. 空間・平面SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'テーブルや床、屋外空間に実寸大の3D商品・家具・キャラクターをリアルに固定配置。' },
+        { title: '08. 顔認識・バーチャル試着 AR', cat: 'Tracking', tag: 'MODE 08 · 顔AR', color: '#1D5BFF', desc: 'ブラウザ標準でメガネ・マスク・帽子・コスメのバーチャル試着やブランド限定顔フィルターを実現。' },
+        { title: '09. ボディ＆ハンドジェスチャー AR', cat: 'Tracking', tag: 'MODE 09 · ジェスチャー', color: '#1D5BFF', desc: '非接触ハンドジェスチャー操作と全身トラッキングで、体験型展示・ミニゲーム・バーチャル試着に対応。' },
+        { title: '10. 360° ARポータル', cat: 'Immersive', tag: 'MODE 10 · ポータル', color: '#D9F93B', desc: '空間に出現するARドアをくぐり抜け、360°バーチャルショールームやギャラリー、ブランド世界へ没入体験。' },
+        { title: '11. 透過ホログラム動画 AR', cat: 'Immersive', tag: 'MODE 11 · ホログラム', color: '#D9F93B', desc: '背景透過クロマ／アルファ動画により、リアルな人物ガイドやアンバサダー、ステージ演出を空間に召喚。' },
+        { title: '12. 3D商品コンフィギュレーター AR', cat: 'Immersive', tag: 'MODE 12 · 3D設定', color: '#D9F93B', desc: 'AR空間上で色・素材・パーツをリアルタイムに変更し、そのまま購入・問い合わせ導線へ接続。' },
+        { title: 'ノーコード・ロジックエディタ', cat: 'Studio', tag: '制作ツール', color: '#141413', desc: 'ドラッグ＆ドロップで3D配置、タイムライン演出、分岐クイズ、ミニゲームのタップ動作をコード不要で作成。' },
+        { title: 'AI 3Dアセット＆テクスチャ生成', cat: 'Studio', tag: 'AI搭載', color: '#141413', desc: 'モバイル向けに軽量化された3Dオブジェクトやオリジナル質感をスタジオ内でAI生成。' },
+        { title: '独自ドメイン＆2クリック埋め込み', cat: 'Studio', tag: '配信・連携', color: '#141413', desc: '自社ドメインでの透かしなし配信や、Shopify・WooCommerce・ブランドLPへの簡単埋め込みに対応。' },
+        { title: 'リアルタイム分析＆CRM連携', cat: 'Studio', tag: '効果測定', color: '#141413', desc: 'QR・NFC・GPS別の起動数、滞在時間、CTAクリック率を可視化しGA4やWebhookへシームレス連携。' }
       ]
     },
     apps: {
@@ -390,13 +402,13 @@ const VISUAL_DATA = {
       { label: 'Update Speed (No Store Review)', webar: 98, app: 34, stat: 10, note: 'Instant Cloud' },
       { label: 'Organic Social Shareability', webar: 88, app: 41, stat: 18, note: 'URL / QR Native' }
     ],
-    archTitle: 'ARWISDOM × Cloudflare Edge Architecture',
-    archSub: 'Built on madmadman.com for sub-second global WebAR delivery.',
+    archTitle: 'ARWISDOM End-to-End WebAR Pipeline',
+    archSub: 'Built for sub-second global WebAR delivery on madmadman.com.',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. Physical Trigger', desc: 'Scan book page, toy box, poster, NFC, or ad link' },
       { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. Browser WebAR Engine', desc: 'iOS Safari & Android Chrome — Image, SLAM, Face & Geo' },
-      { code: 'R2', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. Cloudflare R2 3D CDN', desc: 'Zero-egress streaming for .GLB, .USDZ & alpha video' },
-      { code: 'D1', bg: '#FAF7F0', fg: '#141413', title: '4. Cloudflare D1 Analytics', desc: 'Real-time scans, conversions, leads & live updates' }
+      { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. Global 3D Media Delivery', desc: 'Fast streaming for .GLB, .USDZ & alpha hologram video' },
+      { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. Real-Time Insights', desc: 'Live scans, dwell time, conversions & remote updates' }
     ]
   },
   'zh-Hant': {
@@ -425,13 +437,13 @@ const VISUAL_DATA = {
       { label: '內容雲端更新速度', webar: 98, app: 34, stat: 10, note: '免審核即時改' },
       { label: '社群自發分享擴散力', webar: 88, app: 41, stat: 18, note: '網址即分享' }
     ],
-    archTitle: 'ARWISDOM × Cloudflare 邊緣架構',
-    archSub: '部署於 madmadman.com，實現全球毫秒級 WebAR 載入。',
+    archTitle: 'ARWISDOM 端到端 WebAR 運作架構',
+    archSub: '為全球毫秒級 WebAR 互動體驗而打造。',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. 實體觸發入口', desc: '掃描書頁、公仔盒、海報、NFC 或社群連結' },
       { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. 瀏覽器 WebAR 引擎', desc: 'iOS Safari / Android Chrome 原生支援多模追蹤' },
-      { code: 'R2', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. Cloudflare R2 3D 加速', desc: '零流量費高速串流 .GLB / .USDZ 與去背影片' },
-      { code: 'D1', bg: '#FAF7F0', fg: '#141413', title: '4. Cloudflare D1 即時分析', desc: '即時紀錄掃描數、名單轉換與雲端內容更新' }
+      { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. 全球 3D 媒體串流', desc: '高速載入 .GLB / .USDZ 與去背全息影片' },
+      { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. 即時互動數據洞察', desc: '即時紀錄掃描數、停留時長與雲端內容更新' }
     ]
   },
   ja: {
@@ -460,13 +472,13 @@ const VISUAL_DATA = {
       { label: '更新スピード（審査不要）', webar: 98, app: 34, stat: 10, note: 'クラウド即時反映' },
       { label: 'SNSシェア拡散性', webar: 88, app: 41, stat: 18, note: 'URL / QRで即共有' }
     ],
-    archTitle: 'ARWISDOM × Cloudflare エッジ構成',
-    archSub: 'madmadman.com 上で世界最速クラスのWebAR配信を実現。',
+    archTitle: 'ARWISDOM エンドツーエンド WebAR 構成',
+    archSub: '世界中で瞬時に起動する高速WebAR配信を実現。',
     archNodes: [
       { code: 'QR', bg: '#D9F93B', fg: '#141413', title: '1. リアル接点トリガー', desc: '書籍、トイ箱、ポスター、NFC、SNSリンクから起動' },
       { code: 'AR', bg: '#FF3B1D', fg: '#FAF7F0', title: '2. ブラウザWebARエンジン', desc: 'iOS Safari / Android Chrome で画像・SLAM・顔・Geo対応' },
-      { code: 'R2', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. Cloudflare R2 3D配信', desc: '転送料ゼロで .GLB / .USDZ・透過動画を高速配信' },
-      { code: 'D1', bg: '#FAF7F0', fg: '#141413', title: '4. Cloudflare D1 分析基盤', desc: 'スキャン数・CV・リード獲得をリアルタイム集計' }
+      { code: '3D', bg: '#1D5BFF', fg: '#FAF7F0', title: '3. グローバル3Dメディア配信', desc: '.GLB / .USDZ・透過ホログラム動画を高速配信' },
+      { code: 'KPI', bg: '#FAF7F0', fg: '#141413', title: '4. リアルタイム効果測定', desc: 'スキャン数・滞在時間・CVをリアルタイム集計' }
     ]
   }
 };
@@ -561,7 +573,9 @@ function renderFeatures() {
     renderFeatures();
   }));
 
-  const list = state.featureFilter === 'All' ? d.items : d.items.filter(f => f.cat === state.featureFilter);
+  const list = state.featureFilter === 'All'
+    ? d.items.filter(f => f.cat !== 'Studio')
+    : d.items.filter(f => f.cat === state.featureFilter);
   document.getElementById('features-grid').innerHTML = list.map(f => `
     <article class="feature-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -726,46 +740,132 @@ document.getElementById('bag-close-btn').addEventListener('click', () => documen
 document.getElementById('bag-backdrop').addEventListener('click', (e) => {
   if (e.target.id === 'bag-backdrop') document.getElementById('bag-backdrop').classList.remove('open');
 });
+const SAVED_LABELS = {
+  en: { title: 'My Submitted Requests', signOut: 'Sign out', del: 'Delete', signInPrompt: 'Please complete Google Sign-In to submit.' },
+  'zh-Hant': { title: '已提交的預約紀錄', signOut: '登出', del: '刪除', signInPrompt: '請完成 Google 登入以送出預約。' },
+  ja: { title: '送信済みのリクエスト', signOut: 'サインアウト', del: '削除', signInPrompt: '送信するにはGoogleサインインを完了してください。' }
+};
+
+let savedRequestsCache = [];
+let currentSignedInUser = null;
+
+function renderSavedRequests() {
+  const wrap = document.getElementById('saved-requests-wrap');
+  const list = document.getElementById('saved-requests-list');
+  const labels = SAVED_LABELS[state.lang] || SAVED_LABELS.en;
+  if (!wrap || !list) return;
+
+  if (!currentSignedInUser) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  document.getElementById('saved-requests-title').textContent = labels.title;
+  document.getElementById('signout-btn').textContent = labels.signOut;
+
+  if (!savedRequestsCache.length) {
+    list.innerHTML = `<p style="margin:0;font-size:12px;color:var(--muted);">—</p>`;
+    return;
+  }
+  list.innerHTML = savedRequestsCache.slice(0, 5).map(r => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(20,20,19,0.08);font-size:12px;">
+      <div style="min-width:0;">
+        <strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.itemsSummary}</strong>
+        <span class="mono" style="color:var(--muted);">$${Number(r.estimatedTotal || 0).toLocaleString()} · ${r.status}</span>
+      </div>
+      <button type="button" data-del-req="${r.id}" style="border:none;background:none;color:var(--vermilion);font-weight:700;font-size:11px;cursor:pointer;flex-shrink:0;">${labels.del}</button>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('[data-del-req]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.ARWISDOM_FIREBASE) {
+        window.ARWISDOM_FIREBASE.deleteDemoRequest(btn.dataset.delReq);
+      }
+    });
+  });
+}
+
+function showAuthFallbackIfNeeded() {
+  const banner = document.getElementById('auth-fallback-banner');
+  const link = document.getElementById('auth-fallback-link');
+  if (!banner || !link) return;
+  const u = new URL(window.location.href);
+  if (u.hostname === '127.0.0.1') u.hostname = 'localhost';
+  link.href = u.toString();
+  banner.style.display = 'block';
+}
+
+document.getElementById('signout-btn')?.addEventListener('click', async () => {
+  if (window.ARWISDOM_FIREBASE) await window.ARWISDOM_FIREBASE.signOutUser();
+});
+
 document.getElementById('brief-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = document.getElementById('brief-email').value.trim();
   const submitBtn = document.getElementById('brief-submit-btn');
   const d = t();
+  const labels = SAVED_LABELS[state.lang] || SAVED_LABELS.en;
   const estimatedTotal = state.bag.reduce((sum, item) => {
     const plan = d.plans.items.find(p => p.id === item.planId);
     if (!plan) return sum;
     return sum + (item.billing === 'annual' ? plan.annual : plan.monthly) * item.qty;
   }, 0);
+  const itemsSummary = state.bag.length
+    ? state.bag.map(item => {
+        const plan = d.plans.items.find(p => p.id === item.planId);
+        return plan ? `${plan.name} x${item.qty}` : `${item.planId} x${item.qty}`;
+      }).join(', ')
+    : 'ARWISDOM Studio Demo Inquiry';
 
   submitBtn.disabled = true;
-  let refSuffix = '';
   try {
-    const res = await fetch('/api/demo-request', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        lang: state.lang,
-        items: state.bag,
-        estimatedTotal
-      })
+    if (!window.ARWISDOM_FIREBASE) throw new Error('Client SDK not loaded');
+    const result = await window.ARWISDOM_FIREBASE.submitDemoRequest({
+      email,
+      lang: state.lang,
+      itemsSummary,
+      estimatedTotal
     });
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.requestId) refSuffix = ` (${data.requestId})`;
+    if (!result) return;
+    state.bag = [];
+    localStorage.setItem('arwisdom_bag', '[]');
+    renderBag();
+    e.target.reset();
+    showToast(`${d.bag.sentToast(email)} (#${result.requestId.slice(0, 6).toUpperCase()})`);
+  } catch (err) {
+    const code = err?.code || '';
+    if (
+      window.self !== window.top ||
+      ['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/unauthorized-domain'].includes(code)
+    ) {
+      showAuthFallbackIfNeeded();
     }
-  } catch (_) {
-    // Graceful fallback when previewing statically without Wrangler
+    showToast(labels.signInPrompt);
   } finally {
     submitBtn.disabled = false;
   }
-
-  state.bag = [];
-  localStorage.setItem('arwisdom_bag', '[]');
-  renderBag();
-  e.target.reset();
-  document.getElementById('bag-backdrop').classList.remove('open');
-  showToast(d.bag.sentToast(email) + refSuffix);
 });
 
+if (window.ARWISDOM_FIREBASE) {
+  if (window.ARWISDOM_FIREBASE.isEmbedded()) {
+    showAuthFallbackIfNeeded();
+  }
+  window.ARWISDOM_FIREBASE.subscribeUserRequests(
+    (docs) => {
+      savedRequestsCache = docs;
+      renderSavedRequests();
+    },
+    (user) => {
+      currentSignedInUser = user;
+      if (user?.email) {
+        const emailInput = document.getElementById('brief-email');
+        if (emailInput && !emailInput.value) emailInput.value = user.email;
+      }
+      renderSavedRequests();
+    }
+  );
+}
+
 renderAll();
+

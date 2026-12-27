@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection demo_requests (ID: auto-generated) -> fields:
+//   ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//   email: string (required, valid email, size <= 200)
+//   lang: string (required, in ['en', 'zh-Hant', 'ja'], size <= 16)
+//   itemsSummary: string (required, size 1..500)
+//   estimatedTotal: number (required, >= 0 && <= 1000000)
+//   status: string (required, == 'submitted' on create, in ['submitted', 'cancelled'], size <= 32)
+//   createdAt: string (required, immutable, size 1..64)
+//
+// Access Matrix:
+// Collection demo_requests ->
+//   get, list: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   create: authenticated owner only (request.resource.data.ownerId == request.auth.uid, status == 'submitted', valid schema)
+//   update: authenticated owner only (resource.data.ownerId == request.auth.uid, immutable ownerId & createdAt, valid schema)
+//   delete: authenticated owner only (resource.data.ownerId == request.auth.uid)
+// All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 200
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidDemoRequest(data) {
+      return hasRequiredFields(['ownerId', 'email', 'lang', 'itemsSummary', 'estimatedTotal', 'status', 'createdAt'])
+        && hasOnlyAllowedFields(['ownerId', 'email', 'lang', 'itemsSummary', 'estimatedTotal', 'status', 'createdAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && isValidEmail(data.email)
+        && data.lang is string
+        && data.lang in ['en', 'zh-Hant', 'ja']
+        && data.itemsSummary is string
+        && data.itemsSummary.size() >= 1
+        && data.itemsSummary.size() <= 500
+        && data.estimatedTotal is number
+        && data.estimatedTotal >= 0
+        && data.estimatedTotal <= 1000000
+        && data.status is string
+        && data.status in ['submitted', 'cancelled']
+        && data.createdAt is string
+        && data.createdAt.size() >= 1
+        && data.createdAt.size() <= 64;
+    }
+
+    match /demo_requests/{requestId} {
+      allow get, list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'submitted'
+        && isValidDemoRequest(request.resource.data);
+
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
+        && isValidDemoRequest(request.resource.data);
+
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

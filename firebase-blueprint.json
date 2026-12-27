@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "DemoRequest": {
+      "title": "Studio Demo Request",
+      "description": "A submitted ARWISDOM Studio Premium demo or package inquiry owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who submitted the request.",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address for the demo request.",
+          "maxLength": 200
+        },
+        "lang": {
+          "type": "string",
+          "description": "Selected UI language (en, zh-Hant, or ja).",
+          "maxLength": 16
+        },
+        "itemsSummary": {
+          "type": "string",
+          "description": "Compact summary of selected Studio plans and quantities.",
+          "maxLength": 500
+        },
+        "estimatedTotal": {
+          "type": "number",
+          "description": "Estimated total in USD."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current inquiry status (submitted).",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 creation timestamp.",
+          "maxLength": 64
+        }
+      },
+      "required": ["ownerId", "email", "lang", "itemsSummary", "estimatedTotal", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/demo_requests/{requestId}": {
+      "schema": "DemoRequest",
+      "description": "User-owned Studio Bag demo and quote requests."
+    }
+  }
+}
