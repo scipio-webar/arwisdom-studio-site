@@ -1,0 +1,15 @@
+{
+  "name": "arwisdom-studio-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ARWISDOM Studio Premium multilingual WebAR site hosted on Cloudflare Workers + D1 + R2 (madmadman.com)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute arwisdom-studio-db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute arwisdom-studio-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

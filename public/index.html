@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARWISDOM Studio Premium — WebAR Platform | madmadman.com</title>
+  <meta name="description" content="ARWISDOM Studio Premium on madmadman.com: No-app WebAR platform in English, Traditional Chinese, and Japanese for education, product launches, interactive AR publishing, AR toys, and marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ticker">
+    <div id="ticker-track" class="ticker-track"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AR</span>
+        <span>
+          <span class="brand-name">ARWISDOM <span class="accent-red">STUDIO</span></span>
+          <span class="brand-tld mono">PREMIUM · madmadman.com</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features" id="nav-features" class="nav-anchor">WebAR Features</a>
+        <a href="#applications" id="nav-apps" class="nav-anchor">Applications</a>
+        <a href="#workflow" id="nav-workflow" class="nav-anchor">How It Works</a>
+        <a href="#plans" id="nav-plans" class="nav-anchor">Studio Premium</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="zh-Hant">繁中</button>
+          <button type="button" data-lang="ja">日本語</button>
+        </div>
+        <button id="bag-open-btn" type="button" class="btn btn-citrus">
+          <span id="bag-btn-label" class="hide-mobile">Studio Bag</span>
+          <span id="bag-count" class="badge-count mono">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p id="hero-eyebrow" class="eyebrow mono"></p>
+          <h1 id="hero-title" class="hero-title"></h1>
+          <p id="hero-copy" class="hero-copy"></p>
+          <div class="hero-ctas">
+            <a href="#features" id="hero-cta-primary" class="btn btn-primary"></a>
+            <a href="#applications" id="hero-cta-secondary" class="btn btn-secondary"></a>
+          </div>
+          <div id="hero-stats" class="hero-stats"></div>
+        </div>
+
+        <div class="hero-visual-stack">
+          <div class="hero-card">
+            <div class="hero-card-bar mono">
+              <span id="hero-card-tag">ARWISDOM WEBAR LIVE</span>
+              <span>iOS · ANDROID</span>
+            </div>
+            <img src="assets/arwisdom-hero.jpg" alt="ARWISDOM WebAR scanning an interactive book and toy with floating 3D objects" class="hero-photo" />
+          </div>
+          <div class="hero-subcard">
+            <img src="assets/arwisdom-launch.jpg" alt="ARWISDOM WebAR product launch hologram preview" class="subcard-thumb" />
+            <div>
+              <strong id="subcard-title"></strong>
+              <p id="subcard-desc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Visual Showcase -->
+    <section id="showcase" class="section-block showcase-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p id="gal-eyebrow" class="eyebrow mono"></p>
+            <h2 id="gal-title" class="section-title"></h2>
+            <p id="gal-sub" class="section-sub"></p>
+          </div>
+        </div>
+        <div id="editorial-gallery" class="editorial-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Interactive WebAR Data Infographics -->
+    <section id="infographics" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p id="info-eyebrow" class="eyebrow mono accent-blue"></p>
+            <h2 id="info-title" class="section-title"></h2>
+            <p id="info-sub" class="section-sub"></p>
+          </div>
+        </div>
+
+        <!-- Radial KPI Rings -->
+        <div id="kpi-rings-grid" class="kpi-rings-grid"></div>
+
+        <!-- Comparison Bar Chart + Architecture Flow -->
+        <div class="infographic-split">
+          <div class="info-panel">
+            <div class="info-panel-head">
+              <h3 id="cmp-title" style="margin:0;font-size:18px;"></h3>
+              <div class="legend-row mono">
+                <span class="legend-item"><i style="background:#FF3B1D"></i>WebAR</span>
+                <span class="legend-item"><i style="background:#1D5BFF"></i>Native App</span>
+                <span class="legend-item"><i style="background:#B9B5AA"></i>Static</span>
+              </div>
+            </div>
+            <div id="comparison-bars" class="comparison-bars"></div>
+          </div>
+
+          <div class="info-panel info-panel-dark">
+            <h3 id="arch-title" style="margin:0 0 6px;font-size:18px;color:#FAF7F0;"></h3>
+            <p id="arch-sub" style="margin:0 0 18px;font-size:13px;color:rgba(250,247,240,0.75);"></p>
+            <div id="arch-flow" class="arch-flow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p id="feat-eyebrow" class="eyebrow mono accent-blue"></p>
+            <h2 id="feat-title" class="section-title"></h2>
+            <p id="feat-sub" class="section-sub"></p>
+          </div>
+          <div id="feature-filters" class="tabs"></div>
+        </div>
+        <div id="features-grid" class="features-grid"></div>
+      </div>
+    </section>
+
+    <section id="applications" class="section-block">
+      <div class="container">
+        <p id="apps-eyebrow" class="eyebrow mono"></p>
+        <h2 id="apps-title" class="section-title"></h2>
+        <p id="apps-sub" class="section-sub"></p>
+        <div id="app-tabs" class="tabs" style="margin-top:20px;margin-bottom:22px;"></div>
+        <div id="app-spotlight" class="spotlight-card"></div>
+        <div id="app-cards-overview" class="overview-grid"></div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section-block">
+      <div class="container">
+        <p id="wf-eyebrow" class="eyebrow mono accent-blue"></p>
+        <h2 id="wf-title" class="section-title"></h2>
+        <div id="workflow-grid" class="three-grid" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <section id="plans" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p id="plans-eyebrow" class="eyebrow mono"></p>
+            <h2 id="plans-title" class="section-title"></h2>
+          </div>
+          <div class="billing-toggle">
+            <button id="bill-monthly" type="button"></button>
+            <button id="bill-annual" type="button"></button>
+          </div>
+        </div>
+        <div id="plans-grid" class="three-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);">ARWISDOM STUDIO PREMIUM · MADMADMAN.COM</strong>
+        <p id="footer-copy" style="margin:4px 0 0;"></p>
+      </div>
+      <div class="mono">EN / 繁體中文 / 日本語 · WebXR / SLAM / Image / Face / Geo</div>
+    </div>
+  </footer>
+
+  <!-- Studio Bag Drawer -->
+  <div id="bag-backdrop" class="overlay drawer-overlay">
+    <aside class="drawer">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong id="drawer-title" style="font-size:18px;"></strong>
+          <span id="drawer-count" class="badge-count mono">0</span>
+        </div>
+        <button id="bag-close-btn" type="button" class="btn btn-icon">✕</button>
+      </div>
+      <div id="bag-items" class="drawer-scroll"></div>
+      <div class="drawer-footer">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:14px;">
+          <span id="bag-total-label"></span>
+          <span id="bag-total" class="mono">$0</span>
+        </div>
+        <form id="brief-form">
+          <input id="brief-email" type="email" required class="text-input" />
+          <button id="brief-submit-btn" type="submit" class="btn btn-primary" style="width:100%;"></button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
