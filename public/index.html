@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <div class="ticker">
@@ -74,7 +74,7 @@
       </div>
     </section>
 
-    <!-- 3-Language Captioned Promo Video -->
+    <!-- 3-Language Narrated & Captioned Promo Video -->
     <section id="promo-video" class="section-block promo-video-band">
       <div class="container">
         <div class="section-head">
@@ -84,21 +84,21 @@
             <p id="video-sub" class="section-sub"></p>
           </div>
           <div id="video-lang-pills" class="tabs" role="group" aria-label="Video language selector">
-            <button type="button" class="tab-btn" data-vlang="en">English · CC</button>
-            <button type="button" class="tab-btn" data-vlang="zh">繁體中文 · 字幕</button>
-            <button type="button" class="tab-btn" data-vlang="ja">日本語 · 字幕</button>
+            <button type="button" class="tab-btn" data-vlang="en">English · Voice + CC</button>
+            <button type="button" class="tab-btn" data-vlang="zh">廣東話旁白 · 繁中字幕</button>
+            <button type="button" class="tab-btn" data-vlang="ja">日本語音声 · 字幕</button>
           </div>
         </div>
 
         <div class="video-stage">
           <div class="video-stage-bar mono">
-            <span id="video-stage-label">30s CAPTIONED SHOWREEL · HD 720P</span>
-            <span id="video-stage-badge" class="video-live-pill">CC ON · SOUND</span>
+            <span id="video-stage-label">FULL NARRATED SHOWREEL · HD 720P</span>
+            <span id="video-stage-badge" class="video-live-pill">VOICEOVER + CC</span>
           </div>
           <div class="video-player-wrap">
             <video id="promo-video-player" class="promo-video-el" controls playsinline preload="metadata" poster="assets/arwisdom-hero.jpg">
-              <source id="promo-video-source" src="assets/videos/arwisdom-promo-en.mp4?v=12" type="video/mp4" />
-              <track id="promo-video-track" kind="captions" src="assets/videos/arwisdom-promo-en.vtt?v=12" srclang="en" label="English" />
+              <source id="promo-video-source" src="assets/videos/arwisdom-promo-en.mp4?v=13" type="video/mp4" />
+              <track id="promo-video-track" kind="captions" src="assets/videos/arwisdom-promo-en.vtt?v=13" srclang="en" label="English" />
             </video>
           </div>
           <div id="video-chapters" class="video-chapters"></div>
@@ -192,6 +192,8 @@
             </div>
 
             <div class="trial-form-wrap">
+              <div id="trial-test-notice" class="trial-test-notice" role="note"></div>
+
               <div id="trial-auth-fallback" style="display:none;margin-bottom:12px;padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:var(--citrus);font-size:12px;">
                 <a id="trial-auth-link" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:var(--ink);">Open in Browser to Sign In</a>
               </div>
@@ -302,7 +304,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="firebase-client.bundle.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="firebase-client.bundle.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

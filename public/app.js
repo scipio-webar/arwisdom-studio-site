@@ -899,16 +899,17 @@ document.getElementById('brief-form').addEventListener('submit', async (e) => {
 
 const TRIAL_I18N = {
   en: {
-    badge: '30-DAY FREE TRIAL ACCOUNT',
+    badge: '30-DAY FREE TRIAL ACCOUNT · TEST SITE',
     title: 'Test All 12 AR Modes Free for 30 Days.',
-    sub: 'Apply for an ARWISDOM Studio trial account to build real WebAR demos for your school, brand launch, book, or toy line—with zero credit card required.',
+    sub: 'Preview the ARWISDOM Studio 30-day trial application flow for your school, brand launch, book, or toy line—no credit card required.',
+    testNotice: '⚠ TEST SITE ONLY: This page is a preview/test site only. Applications submitted here are for testing purposes and do not activate a live commercial trial account.',
     perks: [
       'Full 30-day access to all 12 WebAR Modes (QR, NFC, GPS, AI Avatars & Projection)',
       'Publish live browser links & dynamic QR codes for iOS & Android testing',
       'No credit card or automatic billing after 30 days',
       'Priority onboarding review & sample 3D starter kit'
     ],
-    footnote: '30 DAYS FREE · NO CREDIT CARD · INSTANT APPLICATION TRACKING',
+    footnote: 'TEST SITE ONLY · 30 DAYS FREE PREVIEW · NO CREDIT CARD',
     lblName: 'Full Name',
     phName: 'Alex Chen',
     lblEmail: 'Work or School Email',
@@ -929,25 +930,26 @@ const TRIAL_I18N = {
       ['studio-premium', 'Studio Premium (30-Day Free Trial)'],
       ['creator-pro', 'Creator Pro (30-Day Free Trial)']
     ],
-    submitBtn: 'Submit 30-Day Trial Application',
-    myTrialsTitle: 'My 30-Day Trial Applications',
-    statusPending: '30-Day Trial Pending',
-    expiresLabel: 'Valid 30 days until',
+    submitBtn: 'Submit Test Trial Application',
+    myTrialsTitle: 'My Test Trial Submissions',
+    statusPending: 'Test Submission Recorded',
+    expiresLabel: 'Sample 30-day window until',
     withdraw: 'Withdraw',
-    appliedToast: (id) => `30-Day Trial application submitted! (#${id})`,
-    signInPrompt: 'Sign in with Google to submit your 30-day trial application.'
+    appliedToast: (id) => `Test 30-Day Trial submission saved! (#${id} · Test Site Only)`,
+    signInPrompt: 'Sign in with Google to submit a test 30-day trial application.'
   },
   'zh-Hant': {
-    badge: '30 天免費試用帳號申請',
+    badge: '30 天免費試用申請 · 僅供測試網站',
     title: '免費體驗完整 12 種 WebAR 模式長達 30 天。',
-    sub: '立即申請 ARWISDOM Studio 試用帳號，為您的學校教材、新品發表、互動出版或潮玩專案打造真實 WebAR 體驗——免綁信用卡。',
+    sub: '預覽 ARWISDOM Studio 30 天試用帳號申請流程，適用於學校教材、新品發表、互動出版或潮玩專案——免綁信用卡。',
+    testNotice: '⚠ 僅供測試使用：本網站目前僅為測試展示站點（Test Site Only），在此提交的 30 天試用申請僅作測試示範用途，不會正式開通商用帳號。',
     perks: [
       '完整開放 12 種 WebAR 模式（QR、NFC、GPS、AI 虛擬化身與 AR 投影）30 天',
       '支援發佈即時瀏覽器測試連結與動態 QR Code（iOS / Android 實機體驗）',
       '免填信用卡，30 天到期絕不自動扣款',
       '專人快速審核開通，並附贈 3D 入門素材套件'
     ],
-    footnote: '30 天全功能試用 · 免信用卡 · 即時追蹤申請進度',
+    footnote: '僅供測試網站（TEST SITE ONLY）· 30 天免費試用預覽 · 免信用卡',
     lblName: '聯絡人姓名',
     phName: '陳小明',
     lblEmail: '工作或學校信箱',
@@ -968,25 +970,26 @@ const TRIAL_I18N = {
       ['studio-premium', 'Studio Premium 尊榮版（30 天免費試用）'],
       ['creator-pro', 'Creator Pro 創作者版（30 天免費試用）']
     ],
-    submitBtn: '送出 30 天免費試用申請',
-    myTrialsTitle: '我的 30 天試用申請紀錄',
-    statusPending: '30 天試用審核中',
-    expiresLabel: '30 天效期至',
+    submitBtn: '送出 30 天免費試用測試申請',
+    myTrialsTitle: '我的測試試用申請紀錄',
+    statusPending: '測試申請已記錄',
+    expiresLabel: '示範 30 天效期至',
     withdraw: '撤回',
-    appliedToast: (id) => `已成功送出 30 天試用申請！（#${id}）`,
-    signInPrompt: '請使用 Google 登入以送出 30 天免費試用申請。'
+    appliedToast: (id) => `已記錄 30 天試用測試申請！（#${id} · 僅供測試）`,
+    signInPrompt: '請使用 Google 登入以送出 30 天試用測試申請。'
   },
   ja: {
-    badge: '30日間無料トライアル申込',
+    badge: '30日間無料トライアル申込 · テストサイト専用',
     title: '全12種のWebARモードを30日間無料でお試し。',
-    sub: '学校・新製品発表・インタラクティブ出版・ARトイ向けにARWISDOM Studioを30日間無料体験。クレジットカード登録は不要です。',
+    sub: '学校・新製品発表・インタラクティブ出版・ARトイ向けARWISDOM Studio 30日間トライアル申込のプレビューです。クレジットカード登録は不要です。',
+    testNotice: '⚠ テストサイト専用：本サイトはテスト・プレビュー専用サイト（Test Site Only）です。ここから送信された申込はテスト目的のみであり、本番アカウントは発行されません。',
     perks: [
       '全12種のWebARモード（QR・NFC・GPS・AIアバター・AR投影）を30日間フル開放',
       'iOS / Android実機で確認できる公開URL＆動的QRコードを即発行',
       'クレジットカード不要・30日後の自動課金なし',
       '優先オンボーディング審査＆3Dスターター素材付き'
     ],
-    footnote: '30日間無料 · クレカ不要 · 申込状況をリアルタイム確認',
+    footnote: 'テストサイト専用（TEST SITE ONLY）· 30日間無料プレビュー · クレカ不要',
     lblName: 'お名前',
     phName: '山田 太郎',
     lblEmail: 'ビジネス・学校メールアドレス',
@@ -1007,13 +1010,13 @@ const TRIAL_I18N = {
       ['studio-premium', 'Studio Premium（30日間無料トライアル）'],
       ['creator-pro', 'Creator Pro（30日間無料トライアル）']
     ],
-    submitBtn: '30日間無料トライアルを申し込む',
-    myTrialsTitle: '30日間トライアル申込履歴',
-    statusPending: '30日間トライアル審査中',
-    expiresLabel: '30日間有効期限',
+    submitBtn: '30日間無料トライアル（テスト申込）を送信',
+    myTrialsTitle: 'テスト申込履歴',
+    statusPending: 'テスト申込記録済み',
+    expiresLabel: 'テスト30日間目安',
     withdraw: '取消',
-    appliedToast: (id) => `30日間無料トライアルを申し込みました！（#${id}）`,
-    signInPrompt: '30日間無料トライアルを申し込むにはGoogleでサインインしてください。'
+    appliedToast: (id) => `テスト用30日間トライアル申込を記録しました！（#${id} · テストサイト専用）`,
+    signInPrompt: 'テスト用トライアル申込にはGoogleでサインインしてください。'
   }
 };
 
@@ -1024,6 +1027,8 @@ function renderTrialSection() {
   document.getElementById('trial-badge').textContent = tr.badge;
   document.getElementById('trial-title').textContent = tr.title;
   document.getElementById('trial-sub').textContent = tr.sub;
+  const noticeEl = document.getElementById('trial-test-notice');
+  if (noticeEl) noticeEl.textContent = tr.testNotice;
   document.getElementById('trial-perks').innerHTML = tr.perks.map(p =>
     `<li><span style="color:#D9F93B;font-weight:900;">✓</span><span>${p}</span></li>`
   ).join('');
@@ -1175,62 +1180,74 @@ if (window.ARWISDOM_FIREBASE) {
 const VIDEO_I18N = {
   en: {
     vlang: 'en',
-    eyebrow: '30-SECOND CAPTIONED FILM · 3 LANGUAGES',
-    title: 'See How ARWISDOM Studio Makes the Difference',
-    sub: 'Watch our 30-second captioned overview covering zero-app WebAR, all 12 AR modes, real-world impact, and why brands & educators switch.',
-    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30s HD SHOWREEL (ENGLISH)',
-    stageBadge: 'CAPTIONS + AUDIO',
-    videoSrc: 'assets/videos/arwisdom-promo-en.mp4?v=12',
-    vttSrc: 'assets/videos/arwisdom-promo-en.vtt?v=12',
+    eyebrow: 'NARRATED PROMO FILM · ENGLISH · CANTONESE · JAPANESE',
+    title: 'Watch & Listen: How ARWISDOM Studio Makes the Difference',
+    sub: 'Full 10-chapter narrated film with captions covering zero-app WebAR, all 12 AR modes, AI avatars, real-world results, and why brands & educators switch.',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:05 HD NARRATED FILM (ENGLISH VOICE)',
+    stageBadge: 'ENGLISH VOICE + CC',
+    videoSrc: 'assets/videos/arwisdom-promo-en.mp4?v=13',
+    vttSrc: 'assets/videos/arwisdom-promo-en.vtt?v=13',
     vttLang: 'en',
     vttLabel: 'English',
     chapters: [
-      { t: 0, time: '0:00', title: 'Zero-App WebAR' },
-      { t: 5, time: '0:05', title: 'QR · NFC · GPS' },
-      { t: 10, time: '0:10', title: 'AI Avatars & Projection' },
-      { t: 15, time: '0:15', title: 'Education & Books' },
-      { t: 20, time: '0:20', title: 'Launches & AR Toys' },
-      { t: 25, time: '0:25', title: '30-Day Free Trial' }
+      { t: 0, time: '0:00', title: '01 · Zero-App WebAR' },
+      { t: 16, time: '0:16', title: '02 · QR · NFC · GPS' },
+      { t: 28, time: '0:28', title: '03 · AI AR Avatars' },
+      { t: 41, time: '0:41', title: '04 · 100+ Image AR' },
+      { t: 52, time: '0:52', title: '05 · SLAM & Projection' },
+      { t: 64, time: '1:04', title: '06 · Try-On & Portals' },
+      { t: 75, time: '1:15', title: '07 · 3D Configurator' },
+      { t: 88, time: '1:28', title: '08 · Education & Books' },
+      { t: 100, time: '1:40', title: '09 · AR Toys & Retail' },
+      { t: 113, time: '1:53', title: '10 · Why ARWISDOM' }
     ]
   },
   zh: {
     vlang: 'zh',
-    eyebrow: '30 秒三語字幕介紹影片 · EN / 繁中 / 日本語',
-    title: '30 秒看懂 ARWISDOM Studio 如何創造真正的差異',
-    sub: '完整呈現免下載 WebAR 優勢、12 大專業 AR 模式、教育與行銷實績，以及雲端即時更新如何倍增互動轉換。',
-    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30 秒 HD 精華影片（繁體中文）',
-    stageBadge: '內建中文字幕 + 配樂',
-    videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=12',
-    vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=12',
+    eyebrow: '三語旁白字幕介紹影片 · 廣東話 · ENGLISH · 日本語',
+    title: '廣東話旁白完整介紹：ARWISDOM Studio 如何創造真正的差異',
+    sub: '10 大章節完整配音與繁體中文字幕，帶你深入了解免下載 WebAR、12 大 AR 模式、AI 虛擬人與教育及品牌實績。',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:29 HD 完整介紹影片（廣東話旁白）',
+    stageBadge: '廣東話旁白 + 繁中字幕',
+    videoSrc: 'assets/videos/arwisdom-promo-zh.mp4?v=13',
+    vttSrc: 'assets/videos/arwisdom-promo-zh.vtt?v=13',
     vttLang: 'zh-Hant',
     vttLabel: '繁體中文',
     chapters: [
-      { t: 0, time: '0:00', title: '免下載 App WebAR' },
-      { t: 5, time: '0:05', title: 'QR · NFC · GPS' },
-      { t: 10, time: '0:10', title: 'AI 虛擬人與空間投影' },
-      { t: 15, time: '0:15', title: '教育與互動出版' },
-      { t: 20, time: '0:20', title: '新品發表與 AR 玩具' },
-      { t: 25, time: '0:25', title: '30 天免費試用' }
+      { t: 0, time: '0:00', title: '01 · 免下載 WebAR' },
+      { t: 16, time: '0:16', title: '02 · QR · NFC · GPS' },
+      { t: 33, time: '0:33', title: '03 · AI AR 虛擬化身' },
+      { t: 48, time: '0:48', title: '04 · 100+ 多圖卡追蹤' },
+      { t: 62, time: '1:02', title: '05 · SLAM 與空間投影' },
+      { t: 77, time: '1:17', title: '06 · 試戴・手勢・任意門' },
+      { t: 91, time: '1:31', title: '07 · 3D 產品配置器' },
+      { t: 105, time: '1:45', title: '08 · 教育與互動出版' },
+      { t: 120, time: '2:00', title: '09 · AR 玩具與行銷' },
+      { t: 134, time: '2:14', title: '10 · 真正創造差異' }
     ]
   },
   ja: {
     vlang: 'ja',
-    eyebrow: '30秒 3言語字幕付き紹介ムービー',
-    title: 'ARWISDOM Studio が選ばれる理由を30秒で体感',
-    sub: 'アプリ不要WebAR、全12種類のARモード、教育・新製品発表・ARトイでの圧倒的な成果を字幕付きでご紹介します。',
-    stageLabel: 'ARWISDOM STUDIO PREMIUM · 30秒 HD 紹介動画（日本語）',
-    stageBadge: '日本語字幕 + サウンド',
-    videoSrc: 'assets/videos/arwisdom-promo-ja.mp4?v=12',
-    vttSrc: 'assets/videos/arwisdom-promo-ja.vtt?v=12',
+    eyebrow: '3言語ナレーション＆字幕付き紹介ムービー',
+    title: '日本語ナレーションで体感：ARWISDOM Studio が選ばれる理由',
+    sub: 'アプリ不要WebAR、全12種類のARモード、AIアバター、教育・新製品発表・ARトイでの圧倒的成果を全10章で詳しくご紹介します。',
+    stageLabel: 'ARWISDOM STUDIO PREMIUM · 2:30 HD 紹介動画（日本語ナレーション）',
+    stageBadge: '日本語音声 + 字幕',
+    videoSrc: 'assets/videos/arwisdom-promo-ja.mp4?v=13',
+    vttSrc: 'assets/videos/arwisdom-promo-ja.vtt?v=13',
     vttLang: 'ja',
     vttLabel: '日本語',
     chapters: [
-      { t: 0, time: '0:00', title: 'アプリ不要WebAR' },
-      { t: 5, time: '0:05', title: 'QR・NFC・GPS' },
-      { t: 10, time: '0:10', title: 'AIアバター＆空間投影' },
-      { t: 15, time: '0:15', title: '教育・AR出版' },
-      { t: 20, time: '0:20', title: '新製品発表・ARトイ' },
-      { t: 25, time: '0:25', title: '30日間無料トライアル' }
+      { t: 0, time: '0:00', title: '01 · アプリ不要WebAR' },
+      { t: 20, time: '0:20', title: '02 · QR・NFC・GPS' },
+      { t: 36, time: '0:36', title: '03 · AI ARアバター' },
+      { t: 49, time: '0:49', title: '04 · 100+ 画像認識' },
+      { t: 61, time: '1:01', title: '05 · SLAM＆空間投影' },
+      { t: 76, time: '1:16', title: '06 · 試着・手振り・360°' },
+      { t: 90, time: '1:30', title: '07 · 3Dコンフィギュレータ' },
+      { t: 103, time: '1:43', title: '08 · 教育＆AR出版' },
+      { t: 119, time: '1:59', title: '09 · ARトイ＆販促' },
+      { t: 132, time: '2:12', title: '10 · 選ばれる理由' }
     ]
   }
 };
@@ -1264,7 +1281,6 @@ function renderPromoVideo(explicitVLang) {
   const trackEl = document.getElementById('promo-video-track');
   if (videoEl && sourceEl && activeVideoLang !== vlang) {
     const wasPlaying = !videoEl.paused && !videoEl.ended;
-    const prevTime = activeVideoLang ? videoEl.currentTime : 0;
     activeVideoLang = vlang;
     sourceEl.src = cfg.videoSrc;
     if (trackEl) {
@@ -1273,12 +1289,7 @@ function renderPromoVideo(explicitVLang) {
       trackEl.label = cfg.vttLabel;
     }
     videoEl.load();
-    if (prevTime > 0 && prevTime < 29) {
-      videoEl.addEventListener('loadedmetadata', () => {
-        try { videoEl.currentTime = prevTime; } catch (_) {}
-        if (wasPlaying) videoEl.play().catch(() => {});
-      }, { once: true });
-    } else if (wasPlaying) {
+    if (wasPlaying) {
       videoEl.play().catch(() => {});
     }
   }

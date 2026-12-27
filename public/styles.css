@@ -727,6 +727,18 @@ body {
   padding: 28px;
   background: var(--surface);
 }
+.trial-test-notice {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--citrus);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: 3px 3px 0 var(--ink);
+}
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr;
@@ -819,7 +831,7 @@ body {
 }
 @media (min-width: 1080px) {
   .video-chapters {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .video-chapter-btn {
