@@ -8,10 +8,16 @@ const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
 
-// Serve static frontend files from ./public
+// Serve static frontend files from ./public (no-cache for HTML/JS/CSS so updates appear immediately)
 app.use(express.static(path.join(__dirname, 'public'), {
   extensions: ['html'],
-  maxAge: '1h'
+  setHeaders: (res, filePath) => {
+    if (/\.(html|js|css)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    }
+  }
 }));
 
 // Health endpoint
