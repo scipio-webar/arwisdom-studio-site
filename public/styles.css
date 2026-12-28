@@ -1386,6 +1386,75 @@ body {
   font-size: 12px;
 }
 
+/* Plan Card Operation Manual Box */
+.plan-manual-box {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-card.featured .plan-manual-box {
+  background: #FAFDE6;
+}
+.plan-manual-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.plan-manual-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--cobalt);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.plan-manual-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.plan-manual-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+.plan-manual-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.plan-manual-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.plan-manual-btn-preview {
+  background: var(--surface);
+  color: var(--ink);
+}
+.plan-manual-btn-download {
+  background: var(--ink);
+  color: var(--citrus);
+}
+.plan-manual-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
 
 
 

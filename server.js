@@ -45,6 +45,19 @@ app.get('/download/brochure.pdf', (req, res) => {
   res.download(filePath, filename);
 });
 
+// Direct download routes for Operation Manuals (Creator Basic & Creator Advance / Premium)
+const MANUAL_FILES = {
+  basic: 'ARWISDOM_Studio_Basic_Operation_Manual.pdf',
+  premium: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf'
+};
+app.get('/download/manual-:tier.pdf', (req, res) => {
+  const tier = String(req.params.tier || 'basic').toLowerCase();
+  const filename = MANUAL_FILES[tier] || MANUAL_FILES.basic;
+  const filePath = path.join(__dirname, 'public', 'assets', filename);
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.download(filePath, filename);
+});
+
 // SPA / root fallback
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
