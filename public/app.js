@@ -85,24 +85,25 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: 'ANNUAL SUBSCRIPTIONS, SCHOOL, NGO & TURNKEY PACKS',
+      eyebrow: 'ALL PRICES IN HONG KONG DOLLARS (HK$) · ANNUAL SUBSCRIPTIONS & SPECIAL TIERS',
       title: 'Launch With ARWISDOM Studio',
-      monthly: 'Annual Plan · Pay Monthly',
-      annual: 'Annual Plan · Pay Upfront -20%',
-      perMo: '/mo',
+      quarterly: 'Annual Plan · Pay Quarterly',
+      annual: 'Annual Plan · Pay Upfront (Save 20%+)',
+      perQtr: '/qtr',
       perYr: '/yr',
-      oneTime: 'one-time',
-      termBadge: '12-Month Annual Subscription',
-      cmpMonthlyLbl: 'Monthly payment',
-      cmpAnnualLbl: 'Annual upfront (-20%)',
-      saveTxt: (amt) => `Save $${amt.toLocaleString()}/yr`,
+      oneTime: 'starting from',
+      fromPrefix: 'From ',
+      termBadge: '12-Month Annual Subscription · HKD (HK$)',
+      cmpQtrLbl: 'Quarterly payment (4×/yr)',
+      cmpAnnualLbl: 'Annual upfront',
+      saveTxt: (amt, pct) => `Save HK$${amt.toLocaleString()}/yr (${pct}% off)`,
       addBtn: (n) => `Add ${n} to Bag`,
       items: [
-        { id: 'creator-pro', name: 'Creator Basic', badge: 'ANNUAL PLAN · SOLO & EDUCATORS', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '12-month annual subscription (monthly or annual payment) for educators, indie publishers, and creators.', perks: ['30 AR experiences included', '10,000 monthly AR views', '5 GB cloud storage', 'No-Code ARWISDOM Visual Studio & Image / SLAM tracking', 'Custom splash screen, QR kit & built-in analytics'] },
-        { id: 'studio-premium', name: 'Creator Advance', badge: 'ANNUAL PLAN · MOST POPULAR', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '12-month annual subscription (monthly or annual payment) equipped with all 12 AR modes for brands & agencies.', perks: ['Equipped with all 12 AR modes', '100,000 monthly AR views', '100 AR experiences included', '10 GB cloud storage', 'Custom domain available at extra cost'] },
-        { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] },
-        { id: 'school-account', name: 'School Account', badge: 'EDUCATION CAMPUS · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Campus-wide WebAR platform empowering teachers and students to create and publish unlimited AR experiences.', perks: ['Up to 1,000 accounts for teachers & students', '100 GB cloud storage for 3D & media assets', 'Unique custom domain name for your school', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)', 'Unlimited AR experiences across iOS, Android, PC & Mac'] },
-        { id: 'ngo-special', name: 'Charity / NGO Special Plan', badge: 'CHARITY & NGO SPECIAL · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Dedicated annual WebAR grant-tier plan tailored for registered charity organisations and non-profits (NGOs).', perks: ['Up to 10 coworker accounts with shared workspace', '100 GB cloud storage for campaigns & exhibitions', 'Unlimited AR experiences for outreach & fundraising', 'Unique custom domain name for your organisation', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)'] }
+        { id: 'creator-pro', name: 'Creator Basic', badge: 'ANNUAL PLAN · SOLO & EDUCATORS', quarterly: 1900, annual: 6000, oneTime: false, highlight: false, desc: '12-month annual subscription (annual upfront or quarterly payment) for educators, indie publishers, and creators.', perks: ['30 AR experiences included', '10,000 monthly AR views', '5 GB cloud storage', 'Operation Manual of ARWISDOM Studio Standard included', 'No-Code Visual Studio, Image / SLAM tracking, QR kit & analytics'] },
+        { id: 'studio-premium', name: 'Creator Advance', badge: 'ANNUAL PLAN · MOST POPULAR', quarterly: 5000, annual: 16000, oneTime: false, highlight: true, desc: '12-month annual subscription (annual upfront or quarterly payment) equipped with all 12 AR modes for brands & agencies.', perks: ['Equipped with all 12 AR modes', '100,000 monthly AR views', '100 AR experiences included', '10 GB cloud storage', 'Operation Manual of ARWISDOM Studio Platform included', 'Custom domain available at extra cost'] },
+        { id: 'turnkey-campaign', name: 'Turnkey / Custom-Built AR', badge: 'CUSTOM BUILT · FROM HK$13,800', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your bespoke WebAR campaign (starting from HK$13,800).', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] },
+        { id: 'school-account', name: 'School Account', badge: 'EDUCATION CAMPUS · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Campus-wide WebAR platform empowering teachers and students to create and publish unlimited AR experiences.', perks: ['Up to 1,000 accounts for teachers & students', '100 GB cloud storage for 3D & media assets', 'Unique custom domain name for your school', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)', 'Unlimited AR experiences across iOS, Android, PC & Mac'] },
+        { id: 'ngo-special', name: 'Charity / NGO Special Plan', badge: 'CHARITY & NGO SPECIAL · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Dedicated annual WebAR grant-tier plan tailored for registered charity organisations and non-profits (NGOs).', perks: ['Up to 10 coworker accounts with shared workspace', '100 GB cloud storage for campaigns & exhibitions', 'Unlimited AR experiences for outreach & fundraising', 'Unique custom domain name for your organisation', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)'] }
       ]
     },
     bag: {
@@ -205,24 +206,25 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: '年約訂閱、學校、慈善機構與專案方案',
+      eyebrow: '所有價格均以港幣（HK$）計算 · 年約訂閱、學校、慈善機構與專案方案',
       title: '立即啟用 ARWISDOM Studio',
-      monthly: '年約月繳',
-      annual: '年約一次年繳 8 折',
-      perMo: '/月',
+      quarterly: '年約季繳',
+      annual: '年約一次年繳（省 20%+）',
+      perQtr: '/季',
       perYr: '/年',
-      oneTime: '專案一次計費',
-      termBadge: '12 個月年約訂閱方案',
-      cmpMonthlyLbl: '按月付款',
-      cmpAnnualLbl: '一次年繳（8 折）',
-      saveTxt: (amt) => `年省 $${amt.toLocaleString()}`,
+      oneTime: '起（客製專案）',
+      fromPrefix: '',
+      termBadge: '12 個月年約訂閱方案 · 港幣 HK$',
+      cmpQtrLbl: '每季付款（一年 4 期）',
+      cmpAnnualLbl: '一次年繳優惠',
+      saveTxt: (amt, pct) => `年繳現省 HK$${amt.toLocaleString()}（省 ${pct}%）`,
       addBtn: (n) => `加入「${n}」`,
       items: [
-        { id: 'creator-pro', name: 'Creator Basic 創作者基礎版', badge: '12 個月年約 · 教育與獨立創作', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '12 個月年約訂閱方案（可選月繳或一次年繳享 8 折），適合教育工作者與獨立創作者。', perks: ['包含 30 個 AR 互動體驗', '每月 10,000 次 AR 瀏覽額度', '5 GB 雲端儲存空間', '零程式碼視覺化工作室、圖像與平面 SLAM 追蹤', '自訂載入畫面、高解析 QR 套件與數據分析'] },
-        { id: 'studio-premium', name: 'Creator Advance 創作者進階版', badge: '12 個月年約 · 最受歡迎', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '12 個月年約訂閱方案（可選月繳或一次年繳享 8 折），完整配備 12 種專業 AR 模式。', perks: ['完整配備 12 種專業 AR 模式', '每月 100,000 次 AR 瀏覽額度', '包含 100 個 AR 互動體驗', '10 GB 雲端儲存空間', '可另行加購專屬自訂網域（Custom Domain）'] },
-        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] },
-        { id: 'school-account', name: '學校教育專屬帳號方案', badge: '學校校園年繳方案 · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為中小學、大專院校與教育機構打造的全校級 WebAR 創作與教學平台。', perks: ['最多支援 1,000 個教師及學生帳號', '100 GB 雲端儲存空間（3D 與影音素材）', '專屬獨立學校網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）', '無限個 AR 互動體驗（支援 iOS / Android / PC / Mac）'] },
-        { id: 'ngo-special', name: '慈善機構／NGO 專屬方案', badge: '慈善與非牟利組織優惠 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為註冊慈善機構與非牟利組織（NGO）提供的公益優惠年繳方案，助力社區推廣與籌款展覽。', perks: ['最多支援 10 個同工協作帳號', '100 GB 雲端儲存空間', '無限個 AR 互動體驗，推動公益教育與展覽', '專屬獨立機構網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）'] }
+        { id: 'creator-pro', name: 'Creator Basic 創作者基礎版', badge: '12 個月年約 · 教育與獨立創作', quarterly: 1900, annual: 6000, oneTime: false, highlight: false, desc: '12 個月年約訂閱方案（可選一次年繳 HK$6,000 或季繳 HK$1,900），適合教育工作者與獨立創作者。', perks: ['包含 30 個 AR 互動體驗', '每月 10,000 次 AR 瀏覽額度', '5 GB 雲端儲存空間', '附贈 ARWISDOM Studio Standard 操作手冊', '零程式碼視覺化工作室、圖像／平面 SLAM、QR 與數據分析'] },
+        { id: 'studio-premium', name: 'Creator Advance 創作者進階版', badge: '12 個月年約 · 最受歡迎', quarterly: 5000, annual: 16000, oneTime: false, highlight: true, desc: '12 個月年約訂閱方案（可選一次年繳 HK$16,000 或季繳 HK$5,000），完整配備 12 種專業 AR 模式。', perks: ['完整配備 12 種專業 AR 模式', '每月 100,000 次 AR 瀏覽額度', '包含 100 個 AR 互動體驗', '10 GB 雲端儲存空間', '附贈 ARWISDOM Studio 平台完整操作手冊', '可另行加購專屬自訂網域（Custom Domain）'] },
+        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '客製開發 · HK$13,800 起', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動（HK$13,800 起）。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] },
+        { id: 'school-account', name: '學校教育專屬帳號方案', badge: '學校校園年繳方案 · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為中小學、大專院校與教育機構打造的全校級 WebAR 創作與教學平台。', perks: ['最多支援 1,000 個教師及學生帳號', '100 GB 雲端儲存空間（3D 與影音素材）', '專屬獨立學校網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）', '無限個 AR 互動體驗（支援 iOS / Android / PC / Mac）'] },
+        { id: 'ngo-special', name: '慈善機構／NGO 專屬方案', badge: '慈善與非牟利組織優惠 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為註冊慈善機構與非牟利組織（NGO）提供的公益優惠年繳方案，助力社區推廣與籌款展覽。', perks: ['最多支援 10 個同工協作帳號', '100 GB 雲端儲存空間', '無限個 AR 互動體驗，推動公益教育與展覽', '專屬獨立機構網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）'] }
       ]
     },
     bag: {
@@ -325,24 +327,25 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: '年間サブスクリプション・学校・NGO・受託制作',
+      eyebrow: '表示価格はすべて香港ドル（HK$）· 年間サブスクリプション・学校・NGO・受託制作',
       title: 'ARWISDOM Studio を今すぐ導入',
-      monthly: '年間契約（月払い）',
-      annual: '年間契約（年額一括 20%OFF）',
-      perMo: '/月',
+      quarterly: '年間契約（四半期払い）',
+      annual: '年間契約（年額一括・20%以上OFF）',
+      perQtr: '/四半期',
       perYr: '/年',
-      oneTime: '買い切り制作',
-      termBadge: '12ヶ月年間契約プラン',
-      cmpMonthlyLbl: '月払いオプション',
-      cmpAnnualLbl: '年額一括（20%OFF）',
-      saveTxt: (amt) => `年間 $${amt.toLocaleString()} お得`,
+      oneTime: '〜（カスタム制作）',
+      fromPrefix: '',
+      termBadge: '12ヶ月年間契約プラン · 香港ドル HK$',
+      cmpQtrLbl: '四半期払い（年4回）',
+      cmpAnnualLbl: '年額一括（割引適用）',
+      saveTxt: (amt, pct) => `年間 HK$${amt.toLocaleString()} お得（${pct}%OFF）`,
       addBtn: (n) => `${n} を追加`,
       items: [
-        { id: 'creator-pro', name: 'Creator Basic', badge: '年間契約 · 教育・個人クリエイター', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '12ヶ月年間サブスクリプション契約（月払い・年額一括20%OFFから選択可能）。教育・個人クリエイターに最適。', perks: ['30件のAR体験を作成可能', '月間10,000 ARビュー付属', '5 GB クラウドストレージ付属', 'ノーコード制作スタジオ・画像認識・SLAM対応', 'カスタム起動画面・QRキット・分析ダッシュボード'] },
-        { id: 'studio-premium', name: 'Creator Advance', badge: '年間契約 · 一番人気', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '12ヶ月年間サブスクリプション契約（月払い・年額一括20%OFFから選択可能）。全12種のARモードを標準搭載。', perks: ['全12種類のARモードを標準搭載', '月間100,000 ARビュー付属', '100件のAR体験を作成可能', '10 GB クラウドストレージ付属', '独自ドメイン対応は追加オプション'] },
-        { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] },
-        { id: 'school-account', name: '学校アカウントプラン', badge: '教育機関向け年額プラン · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '教員と生徒全員で無制限にAR体験を制作・公開できる学校・キャンパス向け年額プラン。', perks: ['教員・生徒アカウント最大1,000名まで対応', '100 GB クラウドストレージ付属', '学校専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）', 'AR体験の作成数無制限（iOS・Android・PC・Mac対応）'] },
-        { id: 'ngo-special', name: '慈善団体・NGO特別プラン', badge: '非営利・慈善団体特別優遇 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '登録慈善団体・非営利組織（NGO）向けの年額特別プラン。啓発・展示・寄付キャンペーンに最適。', perks: ['スタッフ協働アカウント最大10名まで対応', '100 GB クラウドストレージ付属', 'AR体験の作成数無制限で啓発・展示を支援', '団体専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）'] }
+        { id: 'creator-pro', name: 'Creator Basic', badge: '年間契約 · 教育・個人クリエイター', quarterly: 1900, annual: 6000, oneTime: false, highlight: false, desc: '12ヶ月年間契約（年額一括 HK$6,000 または四半期払い HK$1,900）。教育・個人クリエイターに最適。', perks: ['30件のAR体験を作成可能', '月間10,000 ARビュー付属', '5 GB クラウドストレージ付属', 'ARWISDOM Studio Standard 操作マニュアル付属', 'ノーコード制作スタジオ・画像／SLAM・QR・分析ダッシュボード'] },
+        { id: 'studio-premium', name: 'Creator Advance', badge: '年間契約 · 一番人気', quarterly: 5000, annual: 16000, oneTime: false, highlight: true, desc: '12ヶ月年間契約（年額一括 HK$16,000 または四半期払い HK$5,000）。全12種のARモードを標準搭載。', perks: ['全12種類のARモードを標準搭載', '月間100,000 ARビュー付属', '100件のAR体験を作成可能', '10 GB クラウドストレージ付属', 'ARWISDOM Studio プラットフォーム操作マニュアル付属', '独自ドメイン対応は追加オプション'] },
+        { id: 'turnkey-campaign', name: 'カスタムAR制作パック', badge: '丸ごとお任せ · HK$13,800〜', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します（HK$13,800〜）。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] },
+        { id: 'school-account', name: '学校アカウントプラン', badge: '教育機関向け年額プラン · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '教員と生徒全員で無制限にAR体験を制作・公開できる学校・キャンパス向け年額プラン。', perks: ['教員・生徒アカウント最大1,000名まで対応', '100 GB クラウドストレージ付属', '学校専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）', 'AR体験の作成数無制限（iOS・Android・PC・Mac対応）'] },
+        { id: 'ngo-special', name: '慈善団体・NGO特別プラン', badge: '非営利・慈善団体特別優遇 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '登録慈善団体・非営利組織（NGO）向けの年額特別プラン。啓発・展示・寄付キャンペーンに最適。', perks: ['スタッフ協働アカウント最大10名まで対応', '100 GB クラウドストレージ付属', 'AR体験の作成数無制限で啓発・展示を支援', '団体専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）'] }
       ]
     },
     bag: {
@@ -364,7 +367,7 @@ const state = {
   lang: localStorage.getItem('arwisdom_lang') || 'en',
   featureFilter: 'All',
   appIdx: 0,
-  billing: 'monthly',
+  billing: 'annual',
   bag: JSON.parse(localStorage.getItem('arwisdom_bag') || '[]')
 };
 
@@ -427,7 +430,7 @@ function renderAll() {
       sub: 'We integrate augmented reality, video mapping, artificial intelligence, and interactive sensing to build lasting, innovative applications.',
       previewLabel: 'Preview PDF (EN)',
       downloadLabel: 'Download PDF (EN)',
-      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN.pdf?v=31',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN.pdf?v=32',
       downloadHref: '/download/brochure-en.pdf',
       downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_EN.pdf',
       pdfMeta: 'ENGLISH EDITION · 8 PAGES · 2.3 MB',
@@ -444,7 +447,7 @@ function renderAll() {
       sub: '我們融合擴增實境、光雕投影映射、人工智能與互動感測技術，打造歷久彌新的創新應用。',
       previewLabel: '線上預覽 PDF（繁中）',
       downloadLabel: '直接下載 PDF（繁中）',
-      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=31',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=32',
       downloadHref: '/download/brochure-zh.pdf',
       downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf',
       pdfMeta: '繁體中文 / EN 雙語版 · 8 頁完整圖文 · 3.5 MB',
@@ -461,7 +464,7 @@ function renderAll() {
       sub: '拡張現実・プロジェクションマッピング・AI・インタラクティブセンシング技術を融合し、持続的な価値を生む革新的な体験を創り出します。',
       previewLabel: 'PDFをプレビュー（日本語）',
       downloadLabel: 'PDFをダウンロード（日本語）',
-      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_JA.pdf?v=31',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_JA.pdf?v=32',
       downloadHref: '/download/brochure-ja.pdf',
       downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_JA.pdf',
       pdfMeta: '日本語版 · 全8ページ · 3.4 MB',
@@ -523,10 +526,10 @@ function renderAll() {
 
   const customI18n = {
     en: {
-      badge: 'CUSTOMISED AR SOLUTIONS · WE BUILD FOR YOU',
+      badge: 'CUSTOMISED AR SOLUTIONS · STARTING FROM HK$13,800',
       title: 'Need a Customised AR Solution? Talk to Our Agent — We Build for You.',
-      sub: 'From bespoke 3D modeling and AI avatars to museum installations, custom CRM/API integrations, and global multi-language campaigns across iOS, Android, PC & Mac—our specialist team designs, builds, and launches everything end to end.',
-      chips: ['Bespoke 3D & AI Avatars', 'Custom UX & API Integration', 'End-to-End Turnkey Launch', 'Dedicated Project Agent'],
+      sub: 'From bespoke 3D modeling and AI avatars to museum installations, custom CRM/API integrations, and global multi-language campaigns across iOS, Android, PC & Mac—our specialist team designs, builds, and launches everything end to end (starting from HK$13,800).',
+      chips: ['Starting from HK$13,800', 'Bespoke 3D & AI Avatars', 'Custom UX & API Integration', 'Dedicated Project Agent'],
       note: 'PROJECT INQUIRY FORM · DIRECT TO OUR AR AGENT',
       lblName: 'Name',
       phName: 'Alex Chen',
@@ -545,10 +548,10 @@ function renderAll() {
       copyBtn: 'Copy Brief'
     },
     'zh-Hant': {
-      badge: '專屬客製化 AR 解決方案 · 專人為您量身打造',
+      badge: '專屬客製化 AR 解決方案 · HK$13,800 起',
       title: '需要客製化 AR 專案？聯繫我們的專員——我們為您全程打造。',
-      sub: '無論是專屬 3D 角色建模、AI 虛擬導覽員、博物館與展場空間投影、企業系統 API 串接，或是跨 iOS、Android、PC 與 Mac 的多語行銷活動，我們的團隊皆能從企劃到上線一站式包辦。',
-      chips: ['客製 3D 與 AI 虛擬人', '專屬 UX 與系統整合', '一站式專案全包上線', '專屬專案顧問對接'],
+      sub: '無論是專屬 3D 角色建模、AI 虛擬導覽員、博物館與展場空間投影、企業系統 API 串接，或是跨 iOS、Android、PC 與 Mac 的多語行銷活動，我們的團隊皆能從企劃到上線一站式包辦（專案費用由 HK$13,800 起）。',
+      chips: ['客製專案 HK$13,800 起', '客製 3D 與 AI 虛擬人', '專屬 UX 與系統整合', '專屬專案顧問對接'],
       note: '客製專案諮詢表單 · 直達專屬 AR 專案顧問',
       lblName: '姓名',
       phName: '陳小明',
@@ -567,10 +570,10 @@ function renderAll() {
       copyBtn: '複製表單內容'
     },
     ja: {
-      badge: 'オーダーメイドAR開発 · すべて私たちが制作します',
+      badge: 'オーダーメイドAR開発 · HK$13,800〜',
       title: 'カスタムARソリューションをご希望ですか？専任エージェントにご相談ください。',
-      sub: 'オリジナル3D制作やAIアバター、博物館・展示会の空間演出、企業システム・API連携、iOS・Android・PC・Mac対応の多言語キャンペーンまで、企画から公開までワンストップで制作いたします。',
-      chips: ['カスタム3D＆AIアバター', '独自UX・APIシステム連携', '企画〜公開まで丸ごと制作', '専任エージェント対応'],
+      sub: 'オリジナル3D制作やAIアバター、博物館・展示会の空間演出、企業システム・API連携、iOS・Android・PC・Mac対応の多言語キャンペーンまで、企画から公開までワンストップで制作いたします（HK$13,800〜）。',
+      chips: ['カスタム制作 HK$13,800〜', 'カスタム3D＆AIアバター', '独自UX・APIシステム連携', '専任エージェント対応'],
       note: 'カスタムARご相談フォーム · 専任エージェント直通',
       lblName: 'お名前',
       phName: '山田 太郎',
@@ -1008,33 +1011,37 @@ function renderPlans() {
   document.getElementById('plans-eyebrow').textContent = d.eyebrow;
   document.getElementById('plans-title').textContent = d.title;
 
-  const mBtn = document.getElementById('bill-monthly');
+  const qBtn = document.getElementById('bill-monthly');
   const aBtn = document.getElementById('bill-annual');
-  mBtn.textContent = d.monthly;
+  qBtn.textContent = d.quarterly;
   aBtn.textContent = d.annual;
-  mBtn.classList.toggle('active', state.billing === 'monthly');
+  qBtn.classList.toggle('active', state.billing === 'quarterly');
   aBtn.classList.toggle('active', state.billing === 'annual');
 
   document.getElementById('plans-grid').innerHTML = d.items.map(p => {
-    const price = p.annualOnly ? p.annual : (state.billing === 'annual' ? p.annual : p.monthly);
-    const unit = p.oneTime ? d.oneTime : (p.annualOnly ? d.perYr : d.perMo);
+    const isAnnualPay = p.annualOnly || state.billing === 'annual';
+    const price = p.oneTime ? p.annual : (isAnnualPay ? p.annual : p.quarterly);
+    const unit = p.oneTime ? d.oneTime : (isAnnualPay ? d.perYr : d.perQtr);
+    const prefix = p.oneTime ? (d.fromPrefix || '') : '';
     const pillBg = p.badgeBg || (p.highlight ? '#D9F93B' : 'var(--bg)');
     const pillFg = p.badgeFg || 'var(--ink)';
     const hasPayChoice = !p.oneTime && !p.annualOnly;
-    const annualSavings = hasPayChoice ? (p.monthly - p.annual) * 12 : 0;
+    const qtrAnnualTotal = hasPayChoice ? p.quarterly * 4 : 0;
+    const annualSavings = hasPayChoice ? qtrAnnualTotal - p.annual : 0;
+    const savePct = hasPayChoice && qtrAnnualTotal > 0 ? Math.round((annualSavings / qtrAnnualTotal) * 100) : 0;
     const compareHtml = hasPayChoice ? `
       <div class="plan-pay-compare">
         <div class="mono" style="font-size:10px;font-weight:800;color:var(--cobalt);letter-spacing:0.04em;margin-bottom:2px;">${d.termBadge}</div>
-        <div class="plan-pay-row ${state.billing === 'monthly' ? 'active-opt' : ''}">
-          <span>${d.cmpMonthlyLbl}</span>
-          <span class="mono">$${p.monthly.toLocaleString()}${d.perMo} ($${(p.monthly * 12).toLocaleString()}${d.perYr})</span>
-        </div>
         <div class="plan-pay-row ${state.billing === 'annual' ? 'active-opt' : ''}">
           <span>${d.cmpAnnualLbl}</span>
-          <span class="mono">$${p.annual.toLocaleString()}${d.perMo} ($${(p.annual * 12).toLocaleString()}${d.perYr})</span>
+          <span class="mono">HK$${p.annual.toLocaleString()}${d.perYr}</span>
+        </div>
+        <div class="plan-pay-row ${state.billing === 'quarterly' ? 'active-opt' : ''}">
+          <span>${d.cmpQtrLbl}</span>
+          <span class="mono">HK$${p.quarterly.toLocaleString()}${d.perQtr} (HK$${qtrAnnualTotal.toLocaleString()}${d.perYr})</span>
         </div>
         <div style="margin-top:2px;">
-          <span class="plan-pay-save mono">${d.saveTxt(annualSavings)}</span>
+          <span class="plan-pay-save mono">${d.saveTxt(annualSavings, savePct)}</span>
         </div>
       </div>
     ` : '';
@@ -1045,8 +1052,8 @@ function renderPlans() {
           <h3 style="margin:12px 0 6px;font-size:20px;">${p.name}</h3>
           <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${p.desc}</p>
           <div style="margin-bottom:10px;">
-            <span class="mono" style="font-size:28px;font-weight:900;">$${price.toLocaleString()}</span>
-            <span class="mono" style="font-size:12px;color:var(--muted);">${unit}</span>
+            <span class="mono" style="font-size:26px;font-weight:900;">${prefix}HK$${price.toLocaleString()}</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);"> ${unit}</span>
           </div>
           ${compareHtml}
           <ul style="list-style:none;padding:12px 0 0;margin:0;border-top:1px solid rgba(20,20,19,0.14);display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);">
@@ -1079,14 +1086,15 @@ function renderBag() {
   const rows = state.bag.map((item, idx) => {
     const plan = d.plans.items.find(p => p.id === item.planId);
     if (!plan) return '';
-    const price = plan.annualOnly ? plan.annual : (item.billing === 'annual' ? plan.annual : plan.monthly);
+    const isQtr = item.billing === 'quarterly' || item.billing === 'monthly';
+    const price = plan.oneTime || plan.annualOnly || !isQtr ? plan.annual : plan.quarterly;
     total += price * item.qty;
-    const suffix = plan.oneTime ? d.plans.oneTime : (plan.annualOnly ? d.plans.perYr : (item.billing === 'annual' ? d.plans.annual : d.plans.monthly));
+    const suffix = plan.oneTime ? d.plans.oneTime : (plan.annualOnly ? d.plans.perYr : (isQtr ? d.plans.quarterly : d.plans.annual));
     return `
       <div class="bag-row">
         <div style="min-width:0;">
           <strong style="display:block;font-size:14px;">${plan.name} (${suffix})</strong>
-          <span class="mono" style="font-size:12px;color:var(--muted);">$${price.toLocaleString()} × ${item.qty}</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">HK$${price.toLocaleString()} × ${item.qty}</span>
         </div>
         <button type="button" data-rem-bag="${idx}" style="border:none;background:none;color:var(--vermilion);font-weight:800;font-size:12px;cursor:pointer;">${d.bag.remove}</button>
       </div>
@@ -1095,7 +1103,7 @@ function renderBag() {
 
   document.getElementById('bag-count').textContent = count;
   document.getElementById('drawer-count').textContent = count;
-  document.getElementById('bag-total').textContent = `$${total.toLocaleString()}`;
+  document.getElementById('bag-total').textContent = `HK$${total.toLocaleString()}`;
   const list = document.getElementById('bag-items');
   if (!state.bag.length) {
     list.innerHTML = `<div style="text-align:center;padding:42px 0;"><strong style="display:block;margin-bottom:6px;">${d.bag.emptyTitle}</strong><span style="font-size:13px;color:var(--muted);">${d.bag.emptySub}</span></div>`;
@@ -1112,7 +1120,7 @@ function renderBag() {
 document.querySelectorAll('#lang-switcher button').forEach(btn => {
   btn.addEventListener('click', () => { state.lang = btn.dataset.lang; renderAll(); });
 });
-document.getElementById('bill-monthly').addEventListener('click', () => { state.billing = 'monthly'; renderPlans(); });
+document.getElementById('bill-monthly').addEventListener('click', () => { state.billing = 'quarterly'; renderPlans(); });
 document.getElementById('bill-annual').addEventListener('click', () => { state.billing = 'annual'; renderPlans(); });
 document.getElementById('bag-open-btn').addEventListener('click', () => document.getElementById('bag-backdrop').classList.add('open'));
 document.getElementById('bag-close-btn').addEventListener('click', () => document.getElementById('bag-backdrop').classList.remove('open'));
@@ -1150,7 +1158,7 @@ function renderSavedRequests() {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(20,20,19,0.08);font-size:12px;">
       <div style="min-width:0;">
         <strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.itemsSummary}</strong>
-        <span class="mono" style="color:var(--muted);">$${Number(r.estimatedTotal || 0).toLocaleString()} · ${r.status}</span>
+        <span class="mono" style="color:var(--muted);">HK$${Number(r.estimatedTotal || 0).toLocaleString()} · ${r.status}</span>
       </div>
       <button type="button" data-del-req="${r.id}" style="border:none;background:none;color:var(--vermilion);font-weight:700;font-size:11px;cursor:pointer;flex-shrink:0;">${labels.del}</button>
     </div>
@@ -1188,7 +1196,8 @@ document.getElementById('brief-form').addEventListener('submit', async (e) => {
   const estimatedTotal = state.bag.reduce((sum, item) => {
     const plan = d.plans.items.find(p => p.id === item.planId);
     if (!plan) return sum;
-    return sum + (plan.annualOnly ? plan.annual : (item.billing === 'annual' ? plan.annual : plan.monthly)) * item.qty;
+    const isQtr = item.billing === 'quarterly' || item.billing === 'monthly';
+    return sum + (plan.oneTime || plan.annualOnly || !isQtr ? plan.annual : plan.quarterly) * item.qty;
   }, 0);
   const itemsSummary = state.bag.length
     ? state.bag.map(item => {
