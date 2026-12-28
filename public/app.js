@@ -950,7 +950,17 @@ const APP_IMAGES_2 = {
   marketing: 'assets/apps/app-marketing-2.jpg',
   law: 'assets/apps/app-law-2.jpg',
   exhibition: 'assets/apps/app-exhibition-2.jpg',
-  medical: 'assets/apps/app-medical-2.jpg'
+  medical: 'assets/apps/app-medical-2.jpg',
+  engineering: 'assets/apps/app-engineering-2.jpg',
+  scitech: 'assets/apps/app-scitech-2.jpg',
+  gallery: 'assets/apps/app-gallery-2.jpg',
+  game: 'assets/apps/app-game-2.jpg',
+  pets: 'assets/apps/app-pets-2.jpg',
+  tourism: 'assets/apps/app-tourism-2.jpg',
+  design: 'assets/apps/app-design-2.jpg',
+  drama: 'assets/apps/app-drama-2.jpg',
+  fnb: 'assets/apps/app-fnb-2.jpg',
+  museum: 'assets/apps/app-museum-2.jpg'
 };
 
 const APP_V2_CAPTIONS = {
