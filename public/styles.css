@@ -1171,6 +1171,106 @@ body {
   gap: 8px;
 }
 
+/* Brand Philosophy Tagline Band */
+.tagline-band {
+  padding: 0 0 36px;
+}
+.tagline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--vermilion);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+}
+@media (min-width: 900px) {
+  .tagline-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 26px 32px;
+  }
+}
+.tagline-main {
+  flex: 1;
+  min-width: 0;
+}
+.tagline-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tagline-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--vermilion);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.tagline-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tagline-pillar {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 247, 240, 0.28);
+  background: rgba(250, 247, 240, 0.08);
+  color: var(--citrus);
+  font-size: 11px;
+  font-weight: 700;
+}
+.tagline-headline {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--bg);
+  letter-spacing: -0.01em;
+}
+.tagline-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(250, 247, 240, 0.85);
+  max-width: 780px;
+}
+.tagline-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  flex-shrink: 0;
+}
+@media (min-width: 900px) {
+  .tagline-aside {
+    align-items: flex-end;
+  }
+}
+.tagline-pdf-btn {
+  padding: 12px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tagline-pdf-meta {
+  font-size: 11px;
+  color: rgba(250, 247, 240, 0.72);
+  letter-spacing: 0.04em;
+}
+
 
 
 
