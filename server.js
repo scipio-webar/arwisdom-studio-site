@@ -25,6 +25,13 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'arwisdom-studio' });
 });
 
+// Direct download route for the bilingual PDF brochure (forces download on desktop & mobile)
+app.get('/download/brochure.pdf', (_req, res) => {
+  const filePath = path.join(__dirname, 'public', 'assets', 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.download(filePath, 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf');
+});
+
 // SPA / root fallback
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

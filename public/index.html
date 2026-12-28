@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <div class="ticker">
@@ -31,6 +31,7 @@
         <a href="#applications" id="nav-apps" class="nav-anchor">Applications</a>
         <a href="#trial" id="nav-trial" class="nav-anchor">30-Day Trial</a>
         <a href="#plans" id="nav-plans" class="nav-anchor">Studio Premium</a>
+        <a href="#plans-brochure" id="nav-brochure" class="nav-anchor">PDF Brochure</a>
       </nav>
 
       <div class="header-actions">
@@ -85,7 +86,7 @@
       </div>
     </section>
 
-    <!-- Brand Philosophy Tagline & Brochure Download -->
+    <!-- Brand Philosophy Tagline & Brochure Preview + Download -->
     <section id="brand-tagline" class="tagline-band">
       <div class="container">
         <div class="tagline-card">
@@ -98,11 +99,17 @@
             <p id="tagline-sub" class="tagline-sub"></p>
           </div>
           <div class="tagline-aside">
-            <a id="brochure-download-btn" href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=28" target="_blank" rel="noopener noreferrer" class="btn btn-citrus tagline-pdf-btn">
-              <span aria-hidden="true">📄</span>
-              <span id="brochure-download-label">Download Brochure (PDF)</span>
-            </a>
-            <span id="brochure-download-meta" class="tagline-pdf-meta mono">EN / 繁體中文 · 8 PAGES</span>
+            <div class="tagline-pdf-actions">
+              <a id="brochure-preview-btn" href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=29" target="_blank" rel="noopener noreferrer" class="btn btn-preview-light">
+                <span aria-hidden="true">👁</span>
+                <span id="brochure-preview-label">Preview PDF</span>
+              </a>
+              <a id="brochure-download-btn" href="/download/brochure.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" class="btn btn-citrus tagline-pdf-btn">
+                <span aria-hidden="true">⬇</span>
+                <span id="brochure-download-label">Download PDF</span>
+              </a>
+            </div>
+            <span id="brochure-download-meta" class="tagline-pdf-meta mono">EN / 繁體中文 · 8 PAGES · 3.5 MB</span>
           </div>
         </div>
       </div>
@@ -289,6 +296,22 @@
           </div>
         </div>
         <div id="plans-grid" class="plans-grid-5"></div>
+        <div id="plans-brochure" class="plans-brochure-bar">
+          <div class="plans-brochure-copy">
+            <strong id="plans-brochure-title">Share ARWISDOM Studio Premium With Your Team, School, or Organisation</strong>
+            <span id="plans-brochure-sub">Includes all 12 AR modes, 18 industry cases, and all 5 subscription &amp; institutional plans (EN / 繁體中文).</span>
+          </div>
+          <div class="plans-brochure-btns">
+            <a href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=29" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span aria-hidden="true">👁</span>
+              <span id="plans-preview-label">Preview PDF</span>
+            </a>
+            <a href="/download/brochure.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" class="btn btn-primary">
+              <span aria-hidden="true">⬇</span>
+              <span id="plans-download-label">Download PDF</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -369,6 +392,16 @@
           <strong style="color:var(--ink);">ARWISDOM STUDIO PREMIUM · MADMADMAN.COM</strong>
           <p id="footer-copy" style="margin:4px 0 0;"></p>
         </div>
+        <div class="footer-brochure-links">
+          <a href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=29" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span aria-hidden="true">👁</span>
+            <span id="footer-preview-label">Preview Brochure</span>
+          </a>
+          <a href="/download/brochure.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" class="btn btn-citrus">
+            <span aria-hidden="true">⬇</span>
+            <span id="footer-download-label">Download PDF</span>
+          </a>
+        </div>
         <div class="mono">iOS / Android / PC / Mac · EN / 繁體中文 / 日本語 · WebXR / SLAM / Image / Face / Geo</div>
       </div>
     </div>
@@ -410,6 +443,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-client.bundle.js?v=13"></script>
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>

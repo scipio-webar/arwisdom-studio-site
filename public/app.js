@@ -408,40 +408,74 @@ function renderAll() {
 
   const taglineI18n = {
     en: {
+      navPdf: 'PDF Brochure',
       eyebrow: 'THE WISE USE OF AR',
       pillars: ['Augmented Reality', 'Video Mapping', 'Artificial Intelligence', 'Interactive Sensing'],
       headline: 'Beyond a fleeting surprise — the wise use of AR.',
       sub: 'We integrate augmented reality, video mapping, artificial intelligence, and interactive sensing to build lasting, innovative applications.',
-      pdfLabel: 'Download Brochure (PDF)',
-      pdfMeta: 'EN / 繁體中文 · 8 PAGES'
+      previewLabel: 'Preview PDF',
+      downloadLabel: 'Download PDF',
+      pdfMeta: 'EN / 繁體中文 · 8 PAGES · 3.5 MB',
+      plansBarTitle: 'Share ARWISDOM Studio Premium With Your Team, School, or Organisation',
+      plansBarSub: 'Includes all 12 AR modes, 18 industry photorealistic cases, and all 5 subscription & institutional plans (EN / 繁體中文).',
+      footerPreview: 'Preview Brochure',
+      footerDownload: 'Download PDF'
     },
     'zh-Hant': {
+      navPdf: '產品手冊 PDF',
       eyebrow: 'AR 的智慧運用 · 核心理念',
       pillars: ['擴增實境 AR', '光雕投影映射', '人工智能 AI', '互動感測技術'],
       headline: '不止於一時驚喜，更是 AR 的智慧運用。',
       sub: '我們融合擴增實境、光雕投影映射、人工智能與互動感測技術，打造歷久彌新的創新應用。',
-      pdfLabel: '下載雙語產品手冊 (PDF)',
-      pdfMeta: '繁體中文 / EN · 8 頁完整圖文'
+      previewLabel: '線上預覽 PDF',
+      downloadLabel: '直接下載 PDF',
+      pdfMeta: '繁體中文 / EN · 8 頁完整圖文 · 3.5 MB',
+      plansBarTitle: '下載完整中英雙語產品手冊，方便分享給團隊、學校或機構決策者',
+      plansBarSub: '收錄完整 12 大 AR 模式、18 大產業實景案例與全 5 項最新訂閱／學校／慈善機構方案。',
+      footerPreview: '線上預覽手冊',
+      footerDownload: '下載 PDF 手冊'
     },
     ja: {
+      navPdf: 'PDF資料',
       eyebrow: 'ARの賢い活用 · ビジョン',
       pillars: ['拡張現実 AR', 'プロジェクションマッピング', '人工知能 AI', 'インタラクティブセンシング'],
       headline: '一時的な驚きで終わらせない、ARの賢い活用を。',
       sub: '拡張現実・プロジェクションマッピング・AI・インタラクティブセンシング技術を融合し、持続的な価値を生む革新的な体験を創り出します。',
-      pdfLabel: '製品パンフレット (PDF)',
-      pdfMeta: '英語 / 繁体字中国語 · 全8ページ'
+      previewLabel: 'PDFをプレビュー',
+      downloadLabel: 'PDFをダウンロード',
+      pdfMeta: '英語 / 繁体字中国語 · 全8ページ · 3.5 MB',
+      plansBarTitle: 'チーム・学校・団体での社内共有に便利な8ページ製品パンフレット',
+      plansBarSub: '全12種のARモード、18業種の導入イメージ、学校・NGO特別プランを含む全5プランを収録（英語・繁体字中国語）。',
+      footerPreview: '資料をプレビュー',
+      footerDownload: 'PDFをダウンロード'
     }
   };
   const tg = taglineI18n[state.lang] || taglineI18n.en;
+  const navPdfEl = document.getElementById('nav-brochure');
+  if (navPdfEl) navPdfEl.textContent = tg.navPdf;
   const tgEyebrow = document.getElementById('tagline-eyebrow');
   if (tgEyebrow) {
     tgEyebrow.textContent = tg.eyebrow;
     document.getElementById('tagline-pillars').innerHTML = tg.pillars.map(p => `<span class="tagline-pillar">${p}</span>`).join('');
     document.getElementById('tagline-headline').textContent = tg.headline;
     document.getElementById('tagline-sub').textContent = tg.sub;
-    document.getElementById('brochure-download-label').textContent = tg.pdfLabel;
+    const prevLbl = document.getElementById('brochure-preview-label');
+    if (prevLbl) prevLbl.textContent = tg.previewLabel;
+    const dlLbl = document.getElementById('brochure-download-label');
+    if (dlLbl) dlLbl.textContent = tg.downloadLabel;
     document.getElementById('brochure-download-meta').textContent = tg.pdfMeta;
   }
+  const pbTitle = document.getElementById('plans-brochure-title');
+  if (pbTitle) {
+    pbTitle.textContent = tg.plansBarTitle;
+    document.getElementById('plans-brochure-sub').textContent = tg.plansBarSub;
+    document.getElementById('plans-preview-label').textContent = tg.previewLabel;
+    document.getElementById('plans-download-label').textContent = tg.downloadLabel;
+  }
+  const ftPrev = document.getElementById('footer-preview-label');
+  if (ftPrev) ftPrev.textContent = tg.footerPreview;
+  const ftDl = document.getElementById('footer-download-label');
+  if (ftDl) ftDl.textContent = tg.footerDownload;
 
   document.getElementById('wf-eyebrow').textContent = d.workflow.eyebrow;
   document.getElementById('wf-title').textContent = d.workflow.title;
