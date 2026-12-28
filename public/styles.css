@@ -1455,6 +1455,92 @@ body {
   box-shadow: 2px 2px 0px var(--ink);
 }
 
+/* Plan Comparison Table on Web Page */
+.plans-comparison-wrap {
+  margin-top: 26px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.plan-cmp-header {
+  padding: 16px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+.plan-cmp-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+}
+.plan-cmp-header p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgba(250, 247, 240, 0.78);
+}
+.plan-cmp-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.plan-cmp-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.plan-cmp-table th {
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--stone);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 12px;
+  border-bottom: 2px solid var(--ink);
+  border-right: 1px solid rgba(20, 20, 19, 0.14);
+}
+.plan-cmp-table th.col-adv {
+  background: var(--citrus);
+  color: var(--ink);
+}
+.plan-cmp-table th.col-sch {
+  background: var(--cobalt);
+  color: var(--bg);
+}
+.plan-cmp-table th.col-ngo {
+  background: var(--vermilion);
+  color: var(--bg);
+}
+.plan-cmp-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+  border-right: 1px solid rgba(20, 20, 19, 0.1);
+  vertical-align: top;
+  line-height: 1.4;
+}
+.plan-cmp-table tbody tr:nth-child(even) td {
+  background: rgba(250, 247, 240, 0.7);
+}
+.plan-cmp-table td.col-adv {
+  background: rgba(217, 249, 59, 0.14) !important;
+  font-weight: 700;
+}
+.plan-cmp-yes {
+  color: var(--cobalt);
+  font-weight: 900;
+}
+.plan-cmp-no {
+  color: #9A958A;
+  font-weight: 600;
+}
+
+
 
 
 
