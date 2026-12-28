@@ -1922,7 +1922,7 @@ document.getElementById('custom-inquiry-form')?.addEventListener('submit', (e) =
   const email = document.getElementById('custom-email').value.trim();
   const desc = document.getElementById('custom-desc').value.trim();
 
-  const recipient = ['scipio', 'magazinar.com'].join('@');
+  const recipient = ['info', 'madmadman.com'].join('@');
   const subject = `[ARWISDOM Custom AR Inquiry] ${company} — ${name}`;
   const body = [
     'Customised AR Solution Inquiry (ARWISDOM Studio Premium)',
