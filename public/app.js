@@ -85,17 +85,20 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: 'STUDIO PREMIUM & TURNKEY PACKS',
+      eyebrow: 'STUDIO PREMIUM, SCHOOL, NGO & TURNKEY PACKS',
       title: 'Launch With ARWISDOM Studio',
       monthly: 'Monthly',
       annual: 'Annual -20%',
       perMo: '/mo',
+      perYr: '/yr',
       oneTime: 'one-time',
       addBtn: (n) => `Add ${n} to Bag`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro', badge: 'SOLO & EDUCATORS', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: 'Ideal for educators, indie publishers, and creators launching interactive WebAR projects fast.', perks: ['No-Code ARWISDOM Visual Studio', 'Image & World Surface Tracking', '25,000 monthly WebAR views', 'Custom splash screen & QR kit', 'Built-in engagement analytics'] },
-        { id: 'studio-premium', name: 'Studio Premium', badge: 'MOST POPULAR', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'Full-power WebAR platform for brands, agencies, toy makers, and commercial publishing teams.', perks: ['Unlimited projects & 100-target multi-tracking', 'Face AR, Hand Gestures & Geo-Location AR', 'White-label custom domain (madmadman.com)', '3D Configurator + 500 AI 3D credits/mo', 'Priority CDN, GA4/CRM hooks & team seats'] },
-        { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] }
+        { id: 'creator-pro', name: 'Creator Basic', badge: 'SOLO & EDUCATORS', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: 'Ideal for educators, indie publishers, and creators launching interactive WebAR projects fast.', perks: ['30 AR experiences included', '10,000 monthly AR views', '5 GB cloud storage', 'No-Code ARWISDOM Visual Studio & Image / SLAM tracking', 'Custom splash screen, QR kit & built-in analytics'] },
+        { id: 'studio-premium', name: 'Creator Advance', badge: 'MOST POPULAR', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'Full-power WebAR platform equipped with all 12 AR modes for brands, agencies, toy makers, and commercial publishing teams.', perks: ['Equipped with all 12 AR modes', '100,000 monthly AR views', '100 AR experiences included', '10 GB cloud storage', 'Custom domain available at extra cost'] },
+        { id: 'turnkey-campaign', name: 'Turnkey AR Production', badge: 'DONE-FOR-YOU', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your flagship WebAR campaign.', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] },
+        { id: 'school-account', name: 'School Account', badge: 'EDUCATION CAMPUS · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Campus-wide WebAR platform empowering teachers and students to create and publish unlimited AR experiences.', perks: ['Up to 1,000 accounts for teachers & students', '100 GB cloud storage for 3D & media assets', 'Unique custom domain name for your school', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)', 'Unlimited AR experiences across iOS, Android, PC & Mac'] },
+        { id: 'ngo-special', name: 'Charity / NGO Special Plan', badge: 'CHARITY & NGO SPECIAL · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Dedicated annual WebAR grant-tier plan tailored for registered charity organisations and non-profits (NGOs).', perks: ['Up to 10 coworker accounts with shared workspace', '100 GB cloud storage for campaigns & exhibitions', 'Unlimited AR experiences for outreach & fundraising', 'Unique custom domain name for your organisation', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)'] }
       ]
     },
     bag: {
@@ -198,17 +201,20 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: '尊榮訂閱與專案製作方案',
+      eyebrow: '尊榮訂閱、學校、慈善機構與專案方案',
       title: '立即啟用 ARWISDOM Studio',
       monthly: '月繳',
       annual: '年繳 8 折',
       perMo: '/月',
+      perYr: '/年',
       oneTime: '專案一次計費',
       addBtn: (n) => `加入「${n}」`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro 創作者版', badge: '教育與獨立創作', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '適合教育工作者、獨立出版者與創意人快速推出互動 WebAR 專案。', perks: ['零程式碼 ARWISDOM 視覺化工作室', '支援圖像追蹤與平面 SLAM 追蹤', '每月 25,000 次 WebAR 瀏覽額度', '自訂載入畫面與高解析 QR 套件', '內建互動數據分析儀表板'] },
-        { id: 'studio-premium', name: 'Studio Premium 尊榮版', badge: '最受歡迎', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '專為品牌、代理商、玩具大廠與商業出版團隊打造的全功能 WebAR 旗艦平台。', perks: ['無限專案數與百圖多目標同步追蹤', '臉部 AR、手勢互動與 GPS 地理 AR', '白牌自訂網域（支援 madmadman.com）', '3D 產品客製器 + 每月 500 AI 建模點數', '全球高速 CDN、GA4 串接與團隊協作'] },
-        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] }
+        { id: 'creator-pro', name: 'Creator Basic 創作者基礎版', badge: '教育與獨立創作', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '適合教育工作者、獨立出版者與創意人快速推出互動 WebAR 專案。', perks: ['包含 30 個 AR 互動體驗', '每月 10,000 次 AR 瀏覽額度', '5 GB 雲端儲存空間', '零程式碼視覺化工作室、圖像與平面 SLAM 追蹤', '自訂載入畫面、高解析 QR 套件與數據分析'] },
+        { id: 'studio-premium', name: 'Creator Advance 創作者進階版', badge: '最受歡迎', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '完整配備 12 種專業 AR 模式，專為品牌、代理商、玩具大廠與商業出版團隊打造。', perks: ['完整配備 12 種專業 AR 模式', '每月 100,000 次 AR 瀏覽額度', '包含 100 個 AR 互動體驗', '10 GB 雲端儲存空間', '可另行加購專屬自訂網域（Custom Domain）'] },
+        { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '專人全包', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] },
+        { id: 'school-account', name: '學校教育專屬帳號方案', badge: '學校校園年繳方案 · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為中小學、大專院校與教育機構打造的全校級 WebAR 創作與教學平台。', perks: ['最多支援 1,000 個教師及學生帳號', '100 GB 雲端儲存空間（3D 與影音素材）', '專屬獨立學校網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）', '無限個 AR 互動體驗（支援 iOS / Android / PC / Mac）'] },
+        { id: 'ngo-special', name: '慈善機構／NGO 專屬方案', badge: '慈善與非牟利組織優惠 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為註冊慈善機構與非牟利組織（NGO）提供的公益優惠年繳方案，助力社區推廣與籌款展覽。', perks: ['最多支援 10 個同工協作帳號', '100 GB 雲端儲存空間', '無限個 AR 互動體驗，推動公益教育與展覽', '專屬獨立機構網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）'] }
       ]
     },
     bag: {
@@ -311,17 +317,20 @@ const I18N = {
       ]
     },
     plans: {
-      eyebrow: 'プレミアムプラン＆受託制作パッケージ',
+      eyebrow: 'プレミアム・学校・慈善団体／NGO・受託制作パッケージ',
       title: 'ARWISDOM Studio を今すぐ導入',
       monthly: '月払い',
       annual: '年払い 20%OFF',
       perMo: '/月',
+      perYr: '/年',
       oneTime: '買い切り制作',
       addBtn: (n) => `${n} を追加`,
       items: [
-        { id: 'creator-pro', name: 'Creator Pro', badge: '教育・個人クリエイター', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '教育機関、個人出版、クリエイターがスピーディにWebARを公開するための定番プラン。', perks: ['ノーコード ARWISDOM ビジュアルスタジオ', '画像認識・空間SLAMトラッキング対応', '月間25,000 WebARビュー付属', 'カスタム起動画面＆印刷用QRキット', '標準アナリティクスダッシュボード'] },
-        { id: 'studio-premium', name: 'Studio Premium', badge: '一番人気', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: 'ブランド、代理店、トイメーカー、商業出版向けのフルスペックWebARプラットフォーム。', perks: ['プロジェクト無制限＆最大100枚マルチ認識', '顔AR・ハンドジェスチャー・GPS Geo-AR対応', '独自ドメイン完全ホワイトラベル (madmadman.com)', '3Dコンフィギュレーター + 月500 AI生成クレジット', '高速CDN、GA4/CRM連携＆チーム共同編集'] },
-        { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] }
+        { id: 'creator-pro', name: 'Creator Basic', badge: '教育・個人クリエイター', monthly: 490, annual: 390, oneTime: false, highlight: false, desc: '教育機関、個人出版、クリエイターがスピーディにWebARを公開するための定番プラン。', perks: ['30件のAR体験を作成可能', '月間10,000 ARビュー付属', '5 GB クラウドストレージ付属', 'ノーコード制作スタジオ・画像認識・SLAM対応', 'カスタム起動画面・QRキット・分析ダッシュボード'] },
+        { id: 'studio-premium', name: 'Creator Advance', badge: '一番人気', monthly: 1490, annual: 1190, oneTime: false, highlight: true, desc: '全12種類のARモードを搭載したブランド・代理店・商業出版向けの本格WebARプラットフォーム。', perks: ['全12種類のARモードを標準搭載', '月間100,000 ARビュー付属', '100件のAR体験を作成可能', '10 GB クラウドストレージ付属', '独自ドメイン対応は追加オプション'] },
+        { id: 'turnkey-campaign', name: 'ターンキーAR制作パック', badge: '丸ごとお任せ', monthly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] },
+        { id: 'school-account', name: '学校アカウントプラン', badge: '教育機関向け年額プラン · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '教員と生徒全員で無制限にAR体験を制作・公開できる学校・キャンパス向け年額プラン。', perks: ['教員・生徒アカウント最大1,000名まで対応', '100 GB クラウドストレージ付属', '学校専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）', 'AR体験の作成数無制限（iOS・Android・PC・Mac対応）'] },
+        { id: 'ngo-special', name: '慈善団体・NGO特別プラン', badge: '非営利・慈善団体特別優遇 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, monthly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '登録慈善団体・非営利組織（NGO）向けの年額特別プラン。啓発・展示・寄付キャンペーンに最適。', perks: ['スタッフ協働アカウント最大10名まで対応', '100 GB クラウドストレージ付属', 'AR体験の作成数無制限で啓発・展示を支援', '団体専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）'] }
       ]
     },
     bag: {
@@ -939,12 +948,14 @@ function renderPlans() {
   aBtn.classList.toggle('active', state.billing === 'annual');
 
   document.getElementById('plans-grid').innerHTML = d.items.map(p => {
-    const price = state.billing === 'annual' ? p.annual : p.monthly;
-    const unit = p.oneTime ? d.oneTime : d.perMo;
+    const price = p.annualOnly ? p.annual : (state.billing === 'annual' ? p.annual : p.monthly);
+    const unit = p.oneTime ? d.oneTime : (p.annualOnly ? d.perYr : d.perMo);
+    const pillBg = p.badgeBg || (p.highlight ? '#D9F93B' : 'var(--bg)');
+    const pillFg = p.badgeFg || 'var(--ink)';
     return `
-      <div class="plan-card ${p.highlight ? 'featured' : ''}">
+      <div class="plan-card ${p.highlight ? 'featured' : ''} ${p.institutional ? 'plan-institutional' : ''}">
         <div>
-          <span class="tag-pill mono" style="background:${p.highlight ? '#D9F93B' : 'var(--bg)'};">${p.badge}</span>
+          <span class="tag-pill mono" style="background:${pillBg};color:${pillFg};">${p.badge}</span>
           <h3 style="margin:12px 0 6px;font-size:20px;">${p.name}</h3>
           <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${p.desc}</p>
           <div style="margin-bottom:14px;">
@@ -964,9 +975,10 @@ function renderPlans() {
 
   document.querySelectorAll('[data-add-plan]').forEach(btn => btn.addEventListener('click', () => {
     const plan = t().plans.items.find(x => x.id === btn.dataset.addPlan);
-    const existing = state.bag.find(i => i.planId === plan.id && i.billing === state.billing);
+    const billingKey = plan.oneTime ? 'oneTime' : (plan.annualOnly ? 'annualOnly' : state.billing);
+    const existing = state.bag.find(i => i.planId === plan.id && i.billing === billingKey);
     if (existing) existing.qty++;
-    else state.bag.push({ planId: plan.id, billing: state.billing, qty: 1 });
+    else state.bag.push({ planId: plan.id, billing: billingKey, qty: 1 });
     localStorage.setItem('arwisdom_bag', JSON.stringify(state.bag));
     renderBag();
     showToast(t().bag.addedToast(plan.name));
@@ -979,9 +991,10 @@ function renderBag() {
   let total = 0;
   const rows = state.bag.map((item, idx) => {
     const plan = d.plans.items.find(p => p.id === item.planId);
-    const price = item.billing === 'annual' ? plan.annual : plan.monthly;
+    if (!plan) return '';
+    const price = plan.annualOnly ? plan.annual : (item.billing === 'annual' ? plan.annual : plan.monthly);
     total += price * item.qty;
-    const suffix = plan.oneTime ? d.plans.oneTime : (item.billing === 'annual' ? d.plans.annual : d.plans.monthly);
+    const suffix = plan.oneTime ? d.plans.oneTime : (plan.annualOnly ? d.plans.perYr : (item.billing === 'annual' ? d.plans.annual : d.plans.monthly));
     return `
       <div class="bag-row">
         <div style="min-width:0;">
@@ -1088,7 +1101,7 @@ document.getElementById('brief-form').addEventListener('submit', async (e) => {
   const estimatedTotal = state.bag.reduce((sum, item) => {
     const plan = d.plans.items.find(p => p.id === item.planId);
     if (!plan) return sum;
-    return sum + (item.billing === 'annual' ? plan.annual : plan.monthly) * item.qty;
+    return sum + (plan.annualOnly ? plan.annual : (item.billing === 'annual' ? plan.annual : plan.monthly)) * item.qty;
   }, 0);
   const itemsSummary = state.bag.length
     ? state.bag.map(item => {
@@ -1156,8 +1169,8 @@ const TRIAL_I18N = {
       ['events', 'Events & Tourism']
     ],
     plans: [
-      ['studio-premium', 'Studio Premium (30-Day Free Trial)'],
-      ['creator-pro', 'Creator Pro (30-Day Free Trial)']
+      ['studio-premium', 'Creator Advance (30-Day Free Trial)'],
+      ['creator-pro', 'Creator Basic (30-Day Free Trial)']
     ],
     submitBtn: 'Submit Test Trial Application',
     myTrialsTitle: 'My Test Trial Submissions',
@@ -1196,8 +1209,8 @@ const TRIAL_I18N = {
       ['events', '展覽活動與文化觀光']
     ],
     plans: [
-      ['studio-premium', 'Studio Premium 尊榮版（30 天免費試用）'],
-      ['creator-pro', 'Creator Pro 創作者版（30 天免費試用）']
+      ['studio-premium', 'Creator Advance 創作者進階版（30 天免費試用）'],
+      ['creator-pro', 'Creator Basic 創作者基礎版（30 天免費試用）']
     ],
     submitBtn: '送出 30 天免費試用測試申請',
     myTrialsTitle: '我的測試試用申請紀錄',
@@ -1236,8 +1249,8 @@ const TRIAL_I18N = {
       ['events', 'イベント・観光・ギャラリー']
     ],
     plans: [
-      ['studio-premium', 'Studio Premium（30日間無料トライアル）'],
-      ['creator-pro', 'Creator Pro（30日間無料トライアル）']
+      ['studio-premium', 'Creator Advance（30日間無料トライアル）'],
+      ['creator-pro', 'Creator Basic（30日間無料トライアル）']
     ],
     submitBtn: '30日間無料トライアル（テスト申込）を送信',
     myTrialsTitle: 'テスト申込履歴',
