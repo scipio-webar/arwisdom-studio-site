@@ -942,8 +942,95 @@ const APP_IMAGES = {
   museum: 'assets/apps/app-museum.jpg'
 };
 
+const APP_IMAGES_2 = {
+  education: 'assets/apps/app-education-2.jpg',
+  launch: 'assets/apps/app-launch-2.jpg',
+  publishing: 'assets/apps/app-publishing-2.jpg',
+  toys: 'assets/apps/app-toys-2.jpg',
+  marketing: 'assets/apps/app-marketing-2.jpg',
+  law: 'assets/apps/app-law-2.jpg',
+  exhibition: 'assets/apps/app-exhibition-2.jpg',
+  medical: 'assets/apps/app-medical-2.jpg'
+};
+
+const APP_V2_CAPTIONS = {
+  en: {
+    s1: 'DEPLOYMENT 01',
+    s2: 'DEPLOYMENT 02 · INSPIRING IDEA',
+    caps: {
+      education: 'Classroom flashcards summoning interactive 3D heart & DNA models',
+      launch: 'VIP press invitation card revealing 1:1 holographic watch & band swapper',
+      publishing: 'Storybook pages leaping alive with animated 3D characters & castles',
+      toys: 'Trading cards & tabletop board games triggering live 3D mecha battles',
+      marketing: 'Shelf bottle scan launching 3D flavor burst & Scratch-and-Win rewards',
+      law: 'NFC partner card launching holographic greeting & 3D property boundary map',
+      exhibition: 'Booth wall graphic revealing exploded 3D EV drivetrain & live specs',
+      medical: 'Home prescription & inhaler box launching 3D breathing & dosage guide',
+      engineering: 'Turbine QR tag revealing exploded 3D schematic & maintenance guide',
+      scitech: 'Investor pitch deck summoning floating 3D battery & wafer prototype',
+      gallery: 'Artwork scan unlocking X-ray underpainting & kinetic brushstroke layers',
+      game: 'City plaza GPS boss raid summoning giant 3D dragon over public fountain',
+      pets: 'Pet-food bag scan launching 3D portion bowl & nutrition coaching',
+      tourism: 'Heritage street GPS walking arrows & historical Then & Now tramway',
+      design: 'Printed swatch catalog placing 1:1 sofa with live fabric/wood switchers',
+      drama: 'Theater lobby playbill unfolding glowing 3D miniature stage diorama',
+      fnb: 'Scanning the restaurant menu to summon steaming 1:1 3D signature dishes',
+      museum: 'Outdoor heritage plaque reconstructing ancient palace across live view'
+    }
+  },
+  'zh-Hant': {
+    s1: '應用示範 01',
+    s2: '應用示範 02 · 靈感落地',
+    caps: {
+      education: '課堂掃描生物閃卡，即時浮現 3D 立體心臟與 DNA 雙螺旋模型',
+      launch: '掃描 VIP 發表會邀請函，呈現 1:1 全息手錶與錶帶即時切換',
+      publishing: '親子掃描兒童繪本內頁，立體小龍與浮空城堡躍出紙面',
+      toys: '桌遊與集換式卡牌一掃召喚 3D 機甲角色與立體光環對戰',
+      marketing: '門市掃描飲品瓶身，觸發 3D 水果飛濺特效與即時刮刮樂優惠',
+      law: '輕靠合夥人 NFC 名片，啟動全息介紹與 3D 產權地界地圖',
+      exhibition: '商展牆面一掃展開 3D 電動車動力系統爆炸剖面與互動規格',
+      medical: '居家掃描處方藥盒與吸入器，呈現 3D 肺部示範與用藥步驟教學',
+      engineering: '工廠掃描機台 QR 標籤，即時浮現 3D 渦輪爆炸圖與維保指引',
+      scitech: '簡報白皮書一掃在會議桌上召喚 3D 固態電池與晶圓原型機',
+      gallery: '畫廊掃描油畫真跡，透視 X 光底稿分層與立體筆觸動態演出',
+      game: '城市廣場 GPS AR 團戰，在噴水池上空召喚巨型 3D 水晶巨龍',
+      pets: '掃描寵物飼料袋，啟動 3D 餵食份量碗與營養成分互動指南',
+      tourism: '歷史街區 GPS 實景導航箭頭，重現懷舊電車古今對照風貌',
+      design: '掃描色票型錄，於客廳實景 1:1 擺放沙發並即時切換布料木紋',
+      drama: '劇院大廳掃描節目冊，瞬間展開發光 3D 微縮旋轉舞台模型',
+      fnb: '餐桌掃描紙本菜單，立體 1:1 熱騰騰招牌料理與調酒躍然桌上',
+      museum: '古蹟觀景台掃描解說牌，於實景中 3D 復原完整古代宮殿建築'
+    }
+  },
+  ja: {
+    s1: '導入事例 01',
+    s2: '導入事例 02 · 活用アイデア',
+    caps: {
+      education: '理科フラッシュカードをスキャンして3D心臓・DNAモデルを授業で体験',
+      launch: 'VIP招待状スキャンで1:1スマートウォッチとバンド切替ホログラムが出現',
+      publishing: '絵本をスキャンすると立体ドラゴンと浮遊城がページから飛び出す体験',
+      toys: 'トレカやボードゲームから3Dメカキャラが出現する対戦バトル演出',
+      marketing: '店頭ボトルをスキャンして3Dフルーツ演出＆スクラッチ抽選クーポン起動',
+      law: 'パートナーNFC名刺タッチで挨拶ホログラムと3D敷地境界マップを表示',
+      exhibition: '展示会壁面スキャンでEV駆動系の3D分解カットモデルと仕様を提示',
+      medical: '自宅で吸入器・薬箱をスキャンし3D呼吸ステップと服薬ガイドを表示',
+      engineering: '工場タービンのQRスキャンで3D分解図と整備手順を現場に重ね表示',
+      scitech: '投資家向け資料から3D全固体電池・ウェハ試作機をテーブル上に召喚',
+      gallery: '絵画スキャンでX線下絵レイヤーと立体的な筆致アニメーションを解放',
+      game: '街の広場でGPS連動ARレイド開催、噴水上に巨大3Dドラゴンが出現',
+      pets: 'ペットフード袋スキャンで3D給餌量ボウルと栄養バランスを可視化',
+      tourism: '歴史地区でGPS矢印ナビと往年の路面電車の古今比較ARを展開',
+      design: '生地見本帳スキャンで実寸ソファを部屋に配置し素材色を即時切替',
+      drama: '劇場ロビーのパンフレットから光り輝く3Dミニチュア舞台ジオラマを展開',
+      fnb: 'レストランのメニュー表をスキャンし湯気立つ1:1実寸3D料理を卓上に召喚',
+      museum: '史跡の案内板スキャンで失われた歴史建築を風景上に3D完全復元'
+    }
+  }
+};
+
 function renderApplications() {
   const d = t().apps;
+  const v2Meta = APP_V2_CAPTIONS[state.lang] || APP_V2_CAPTIONS.en;
   document.getElementById('apps-eyebrow').textContent = d.eyebrow;
   document.getElementById('apps-title').textContent = d.title;
   document.getElementById('apps-sub').textContent = d.sub;
@@ -960,12 +1047,23 @@ function renderApplications() {
   if (state.appIdx >= d.items.length) state.appIdx = 0;
   const a = d.items[state.appIdx];
   const aImg = APP_IMAGES[a.id] || 'assets/arwisdom-hero.jpg';
+  const aImg2 = APP_IMAGES_2[a.id] || '';
+  const cap2 = (v2Meta.caps && v2Meta.caps[a.id]) || '';
+  const visual2Html = aImg2 ? `
+    <div class="spotlight-photo-2-wrap">
+      <span class="spotlight-photo-badge mono">${v2Meta.s2}</span>
+      <img src="${aImg2}" alt="${a.name} — ${cap2}" class="spotlight-photo" />
+      ${cap2 ? `<div class="spotlight-photo-cap">${cap2}</div>` : ''}
+    </div>
+  ` : '';
+
   document.getElementById('app-spotlight').innerHTML = `
     <div class="spotlight-grid">
       <div class="spotlight-left" style="background:${a.accent};">
         <div>
           <span class="tag-pill mono" style="background:#D9F93B;color:#141413;margin-bottom:12px;">${a.name}</span>
           <div class="spotlight-photo-wrap">
+            ${aImg2 ? `<span class="spotlight-photo-badge mono">${v2Meta.s1}</span>` : ''}
             <img src="${aImg}" alt="${a.name} WebAR photorealistic illustration" class="spotlight-photo" />
           </div>
           <h3 style="margin:12px 0 8px;font-size:22px;line-height:1.18;">${a.headline}</h3>
@@ -977,6 +1075,7 @@ function renderApplications() {
         </div>
       </div>
       <div class="spotlight-right">
+        ${visual2Html}
         <div>
           <p class="mono" style="font-size:12px;color:var(--muted);margin:0 0 12px;font-weight:700;">${d.useCasesHeading}</p>
           <ul class="idea-list">
@@ -993,11 +1092,13 @@ function renderApplications() {
 
   document.getElementById('app-cards-overview').innerHTML = d.items.map((app, idx) => {
     const thumb = APP_IMAGES[app.id] || 'assets/arwisdom-hero.jpg';
+    const thumb2 = APP_IMAGES_2[app.id] || '';
+    const thumbHtml = thumb2
+      ? `<div class="overview-thumb-wrap overview-thumb-dual"><img src="${thumb}" alt="${app.name} #1" class="overview-thumb" loading="lazy" /><img src="${thumb2}" alt="${app.name} #2" class="overview-thumb" loading="lazy" /></div>`
+      : `<div class="overview-thumb-wrap"><img src="${thumb}" alt="${app.name}" class="overview-thumb" loading="lazy" /></div>`;
     return `
       <button type="button" class="overview-btn overview-btn-visual ${idx === state.appIdx ? 'active' : ''}" data-pick-app="${idx}">
-        <div class="overview-thumb-wrap">
-          <img src="${thumb}" alt="${app.name}" class="overview-thumb" loading="lazy" />
-        </div>
+        ${thumbHtml}
         <div class="overview-body">
           <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;align-items:baseline;">
             <strong style="font-size:14px;">${app.name}</strong>
