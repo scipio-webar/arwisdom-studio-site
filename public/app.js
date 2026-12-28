@@ -413,13 +413,16 @@ function renderAll() {
       pillars: ['Augmented Reality', 'Video Mapping', 'Artificial Intelligence', 'Interactive Sensing'],
       headline: 'Beyond a fleeting surprise — the wise use of AR.',
       sub: 'We integrate augmented reality, video mapping, artificial intelligence, and interactive sensing to build lasting, innovative applications.',
-      previewLabel: 'Preview PDF',
-      downloadLabel: 'Download PDF',
-      pdfMeta: 'EN / 繁體中文 · 8 PAGES · 3.5 MB',
+      previewLabel: 'Preview PDF (EN)',
+      downloadLabel: 'Download PDF (EN)',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN.pdf?v=30',
+      downloadHref: '/download/brochure-en.pdf',
+      downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_EN.pdf',
+      pdfMeta: 'ENGLISH EDITION · 8 PAGES · 2.3 MB',
       plansBarTitle: 'Share ARWISDOM Studio Premium With Your Team, School, or Organisation',
-      plansBarSub: 'Includes all 12 AR modes, 18 industry photorealistic cases, and all 5 subscription & institutional plans (EN / 繁體中文).',
-      footerPreview: 'Preview Brochure',
-      footerDownload: 'Download PDF'
+      plansBarSub: 'Available in English, Traditional Chinese (Bilingual), and Japanese — covering all 12 AR modes, 18 industries & 5 plans.',
+      footerPreview: 'Preview PDF (EN)',
+      footerDownload: 'Download PDF (EN)'
     },
     'zh-Hant': {
       navPdf: '產品手冊 PDF',
@@ -427,13 +430,16 @@ function renderAll() {
       pillars: ['擴增實境 AR', '光雕投影映射', '人工智能 AI', '互動感測技術'],
       headline: '不止於一時驚喜，更是 AR 的智慧運用。',
       sub: '我們融合擴增實境、光雕投影映射、人工智能與互動感測技術，打造歷久彌新的創新應用。',
-      previewLabel: '線上預覽 PDF',
-      downloadLabel: '直接下載 PDF',
-      pdfMeta: '繁體中文 / EN · 8 頁完整圖文 · 3.5 MB',
-      plansBarTitle: '下載完整中英雙語產品手冊，方便分享給團隊、學校或機構決策者',
-      plansBarSub: '收錄完整 12 大 AR 模式、18 大產業實景案例與全 5 項最新訂閱／學校／慈善機構方案。',
-      footerPreview: '線上預覽手冊',
-      footerDownload: '下載 PDF 手冊'
+      previewLabel: '線上預覽 PDF（繁中）',
+      downloadLabel: '直接下載 PDF（繁中）',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=30',
+      downloadHref: '/download/brochure-zh.pdf',
+      downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf',
+      pdfMeta: '繁體中文 / EN 雙語版 · 8 頁完整圖文 · 3.5 MB',
+      plansBarTitle: '下載完整產品手冊，方便分享給團隊、學校或機構決策者',
+      plansBarSub: '提供繁體中文（中英雙語）、英文版及日文版——完整收錄 12 大 AR 模式、18 大產業與全 5 項最新方案。',
+      footerPreview: '預覽手冊（繁中）',
+      footerDownload: '下載 PDF（繁中）'
     },
     ja: {
       navPdf: 'PDF資料',
@@ -441,18 +447,34 @@ function renderAll() {
       pillars: ['拡張現実 AR', 'プロジェクションマッピング', '人工知能 AI', 'インタラクティブセンシング'],
       headline: '一時的な驚きで終わらせない、ARの賢い活用を。',
       sub: '拡張現実・プロジェクションマッピング・AI・インタラクティブセンシング技術を融合し、持続的な価値を生む革新的な体験を創り出します。',
-      previewLabel: 'PDFをプレビュー',
-      downloadLabel: 'PDFをダウンロード',
-      pdfMeta: '英語 / 繁体字中国語 · 全8ページ · 3.5 MB',
-      plansBarTitle: 'チーム・学校・団体での社内共有に便利な8ページ製品パンフレット',
-      plansBarSub: '全12種のARモード、18業種の導入イメージ、学校・NGO特別プランを含む全5プランを収録（英語・繁体字中国語）。',
-      footerPreview: '資料をプレビュー',
-      footerDownload: 'PDFをダウンロード'
+      previewLabel: 'PDFをプレビュー（日本語）',
+      downloadLabel: 'PDFをダウンロード（日本語）',
+      previewHref: 'assets/ARWISDOM_Studio_Premium_Pamphlet_JA.pdf?v=30',
+      downloadHref: '/download/brochure-ja.pdf',
+      downloadFile: 'ARWISDOM_Studio_Premium_Pamphlet_JA.pdf',
+      pdfMeta: '日本語版 · 全8ページ · 3.4 MB',
+      plansBarTitle: 'チーム・学校・団体での共有に便利な8ページ公式パンフレット',
+      plansBarSub: '日本語版・英語版・繁体字中国語版の3言語をご用意。全12種ARモード、18業種、学校・NGO含む全5プランを収録。',
+      footerPreview: '資料プレビュー（日本語）',
+      footerDownload: 'PDFダウンロード（日本語）'
     }
   };
   const tg = taglineI18n[state.lang] || taglineI18n.en;
   const navPdfEl = document.getElementById('nav-brochure');
   if (navPdfEl) navPdfEl.textContent = tg.navPdf;
+  const syncPdfLink = (id, href, downloadName) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.href = href;
+    if (downloadName) el.setAttribute('download', downloadName);
+  };
+  syncPdfLink('brochure-preview-btn', tg.previewHref);
+  syncPdfLink('brochure-download-btn', tg.downloadHref, tg.downloadFile);
+  syncPdfLink('plans-preview-btn', tg.previewHref);
+  syncPdfLink('plans-download-btn', tg.downloadHref, tg.downloadFile);
+  syncPdfLink('footer-preview-btn', tg.previewHref);
+  syncPdfLink('footer-download-btn', tg.downloadHref, tg.downloadFile);
+
   const tgEyebrow = document.getElementById('tagline-eyebrow');
   if (tgEyebrow) {
     tgEyebrow.textContent = tg.eyebrow;

@@ -299,16 +299,21 @@
         <div id="plans-brochure" class="plans-brochure-bar">
           <div class="plans-brochure-copy">
             <strong id="plans-brochure-title">Share ARWISDOM Studio Premium With Your Team, School, or Organisation</strong>
-            <span id="plans-brochure-sub">Includes all 12 AR modes, 18 industry cases, and all 5 subscription &amp; institutional plans (EN / 繁體中文).</span>
+            <span id="plans-brochure-sub">Available in English, Traditional Chinese (Bilingual), and Japanese — covering all 12 AR modes, 18 industries &amp; 5 plans.</span>
+            <div class="plans-brochure-langs mono" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;font-size:11px;font-weight:700;">
+              <a href="/download/brochure-en.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN.pdf" style="color:var(--cobalt);text-decoration:underline;">⬇ English PDF</a>
+              <a href="/download/brochure-zh.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" style="color:var(--cobalt);text-decoration:underline;">⬇ 繁體中文 / EN PDF</a>
+              <a href="/download/brochure-ja.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_JA.pdf" style="color:var(--cobalt);text-decoration:underline;">⬇ 日本語 PDF</a>
+            </div>
           </div>
           <div class="plans-brochure-btns">
-            <a href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=29" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <a id="plans-preview-btn" href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN.pdf?v=30" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               <span aria-hidden="true">👁</span>
-              <span id="plans-preview-label">Preview PDF</span>
+              <span id="plans-preview-label">Preview PDF (EN)</span>
             </a>
-            <a href="/download/brochure.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" class="btn btn-primary">
+            <a id="plans-download-btn" href="/download/brochure-en.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN.pdf" class="btn btn-primary">
               <span aria-hidden="true">⬇</span>
-              <span id="plans-download-label">Download PDF</span>
+              <span id="plans-download-label">Download PDF (EN)</span>
             </a>
           </div>
         </div>
@@ -393,13 +398,13 @@
           <p id="footer-copy" style="margin:4px 0 0;"></p>
         </div>
         <div class="footer-brochure-links">
-          <a href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf?v=29" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <a id="footer-preview-btn" href="assets/ARWISDOM_Studio_Premium_Pamphlet_EN.pdf?v=30" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             <span aria-hidden="true">👁</span>
-            <span id="footer-preview-label">Preview Brochure</span>
+            <span id="footer-preview-label">Preview PDF (EN)</span>
           </a>
-          <a href="/download/brochure.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf" class="btn btn-citrus">
+          <a id="footer-download-btn" href="/download/brochure-en.pdf" download="ARWISDOM_Studio_Premium_Pamphlet_EN.pdf" class="btn btn-citrus">
             <span aria-hidden="true">⬇</span>
-            <span id="footer-download-label">Download PDF</span>
+            <span id="footer-download-label">Download PDF (EN)</span>
           </a>
         </div>
         <div class="mono">iOS / Android / PC / Mac · EN / 繁體中文 / 日本語 · WebXR / SLAM / Image / Face / Geo</div>
@@ -443,6 +448,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-client.bundle.js?v=13"></script>
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>

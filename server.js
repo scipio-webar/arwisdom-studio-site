@@ -25,11 +25,24 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'arwisdom-studio' });
 });
 
-// Direct download route for the bilingual PDF brochure (forces download on desktop & mobile)
-app.get('/download/brochure.pdf', (_req, res) => {
-  const filePath = path.join(__dirname, 'public', 'assets', 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf');
+// Direct download routes for English, Traditional Chinese (Bilingual), and Japanese PDF brochures
+const BROCHURE_FILES = {
+  en: 'ARWISDOM_Studio_Premium_Pamphlet_EN.pdf',
+  zh: 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf',
+  ja: 'ARWISDOM_Studio_Premium_Pamphlet_JA.pdf'
+};
+app.get('/download/brochure-:lang.pdf', (req, res) => {
+  const filename = BROCHURE_FILES[req.params.lang] || BROCHURE_FILES.zh;
+  const filePath = path.join(__dirname, 'public', 'assets', filename);
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.download(filePath, 'ARWISDOM_Studio_Premium_Pamphlet_EN_ZH.pdf');
+  res.download(filePath, filename);
+});
+app.get('/download/brochure.pdf', (req, res) => {
+  const lang = String(req.query.lang || 'zh').toLowerCase();
+  const filename = BROCHURE_FILES[lang] || BROCHURE_FILES.zh;
+  const filePath = path.join(__dirname, 'public', 'assets', filename);
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.download(filePath, filename);
 });
 
 // SPA / root fallback
