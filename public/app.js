@@ -1049,6 +1049,16 @@ function renderApplications() {
   const aImg = APP_IMAGES[a.id] || 'assets/arwisdom-hero.jpg';
   const aImg2 = APP_IMAGES_2[a.id] || '';
   const cap2 = (v2Meta.caps && v2Meta.caps[a.id]) || '';
+  const LIGHT_HIGHLIGHTS = [
+    { bg: '#FDE2E1', chip: '#FFFFFF', statBg: '#C93B32', statFg: '#FFFFFF' }, // 1. Light Red
+    { bg: '#FEEAD6', chip: '#FFFFFF', statBg: '#C95B12', statFg: '#FFFFFF' }, // 2. Light Orange
+    { bg: '#FEF7CC', chip: '#FFFFFF', statBg: '#A67200', statFg: '#FFFFFF' }, // 3. Light Yellow
+    { bg: '#DFF6E7', chip: '#FFFFFF', statBg: '#177A4A', statFg: '#FFFFFF' }, // 4. Light Green
+    { bg: '#DFEEFF', chip: '#FFFFFF', statBg: '#1D5BFF', statFg: '#FFFFFF' }, // 5. Light Blue
+    { bg: '#E5E7FF', chip: '#FFFFFF', statBg: '#4248B8', statFg: '#FFFFFF' }, // 6. Light Indigo
+    { bg: '#F1E4FF', chip: '#FFFFFF', statBg: '#7A35B8', statFg: '#FFFFFF' }  // 7. Light Violet
+  ];
+  const hl = LIGHT_HIGHLIGHTS[state.appIdx % LIGHT_HIGHLIGHTS.length];
   const visual2Html = aImg2 ? `
     <div class="spotlight-photo-2-wrap">
       <span class="spotlight-photo-badge mono">${v2Meta.s2}</span>
@@ -1059,19 +1069,19 @@ function renderApplications() {
 
   document.getElementById('app-spotlight').innerHTML = `
     <div class="spotlight-grid">
-      <div class="spotlight-left" style="background:${a.accent};">
+      <div class="spotlight-left" style="background:${hl.bg};color:var(--ink);">
         <div>
-          <span class="tag-pill mono" style="background:#D9F93B;color:#141413;margin-bottom:12px;">${a.name}</span>
+          <span class="tag-pill mono" style="background:${hl.chip};color:var(--ink);margin-bottom:12px;">${a.name}</span>
           <div class="spotlight-photo-wrap">
             ${aImg2 ? `<span class="spotlight-photo-badge mono">${v2Meta.s1}</span>` : ''}
             <img src="${aImg}" alt="${a.name} WebAR photorealistic illustration" class="spotlight-photo" />
           </div>
-          <h3 style="margin:12px 0 8px;font-size:22px;line-height:1.18;">${a.headline}</h3>
-          <p style="margin:0;font-size:14px;opacity:0.92;">${a.summary}</p>
+          <h3 style="margin:12px 0 8px;font-size:22px;line-height:1.18;color:var(--ink);">${a.headline}</h3>
+          <p style="margin:0;font-size:14px;color:rgba(20,20,19,0.82);">${a.summary}</p>
         </div>
-        <div style="padding-top:14px;border-top:1px solid rgba(250,247,240,0.28);display:flex;justify-content:space-between;align-items:center;">
-          <span class="mono" style="font-size:12px;">${d.impactLabel}</span>
-          <span class="tag-pill mono" style="background:#141413;color:#D9F93B;">${a.stat}</span>
+        <div style="padding-top:14px;border-top:1.5px solid rgba(20,20,19,0.16);display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:12px;font-weight:700;color:rgba(20,20,19,0.72);">${d.impactLabel}</span>
+          <span class="tag-pill mono" style="background:${hl.statBg};color:${hl.statFg};">${a.stat}</span>
         </div>
       </div>
       <div class="spotlight-right">

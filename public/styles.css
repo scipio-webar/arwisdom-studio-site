@@ -449,7 +449,7 @@ body {
 @media (min-width: 900px) { .spotlight-grid { grid-template-columns: 0.9fr 1.1fr; } }
 .spotlight-left {
   padding: 28px;
-  color: var(--bg);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1057,9 +1057,9 @@ body {
   border-radius: 12px;
   overflow: hidden;
   border: 2px solid var(--ink);
-  background: var(--ink);
+  background: var(--surface);
   margin: 10px 0 4px;
-  box-shadow: 3px 3px 0 rgba(20, 20, 19, 0.35);
+  box-shadow: 3px 3px 0 rgba(20, 20, 19, 0.16);
 }
 .spotlight-photo-2-wrap {
   position: relative;
@@ -1068,9 +1068,9 @@ body {
   border-radius: 12px;
   overflow: hidden;
   border: 2px solid var(--ink);
-  background: var(--ink);
+  background: var(--surface);
   margin-bottom: 4px;
-  box-shadow: 3px 3px 0 rgba(20, 20, 19, 0.2);
+  box-shadow: 3px 3px 0 rgba(20, 20, 19, 0.16);
 }
 .spotlight-photo-badge {
   position: absolute;
@@ -1078,9 +1078,9 @@ body {
   left: 8px;
   padding: 3px 9px;
   border-radius: 7px;
-  background: rgba(20, 20, 19, 0.86);
-  color: var(--citrus);
-  border: 1.5px solid var(--citrus);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
