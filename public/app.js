@@ -38,8 +38,8 @@ const I18N = {
         { title: '07. World & Surface SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'Anchor true-to-scale 3D products, furniture, and animated characters onto tables, floors, and outdoor ground planes.' },
         { title: '08. Face Tracking & Try-On AR', cat: 'Tracking', tag: 'MODE 08 · FACE', color: '#1D5BFF', desc: 'Browser-native face mesh try-ons for eyewear, masks, hats, and beauty plus viral branded face filters without social apps.' },
         { title: '09. Body & Hand Gesture AR', cat: 'Tracking', tag: 'MODE 09 · GESTURE', color: '#1D5BFF', desc: 'Touchless hand-gesture controls and full-body AR tracking for interactive installations, gaming, and virtual apparel.' },
-        { title: '10. 360° AR Portals', cat: 'Immersive', tag: 'MODE 10 · PORTAL', color: '#D9F93B', desc: 'Step through a floating AR doorway into immersive 360° showrooms, galleries, or brand worlds right from any smartphone.' },
-        { title: '11. Spatial AR Projection', cat: 'Immersive', tag: 'MODE 11 · PROJECTION', color: '#D9F93B', desc: 'Project life-size 3D holograms, animated light layers, and interactive spatial overlays onto walls, stages, facades, and physical products.' },
+        { title: '10. 360° Environment Scanning AR', cat: 'Immersive', tag: 'MODE 10 · 360° SCAN', color: '#D9F93B', desc: 'Scan entire rooms and surroundings in 360° all-round spatial mesh—anchoring full-environment AR scenes and immersive portals across walls, floors, and ceilings.' },
+        { title: '11. AR Projection (Alpha Video)', cat: 'Immersive', tag: 'MODE 11 · PROJECTION', color: '#D9F93B', desc: 'Project transparent alpha-channel videos—featuring real human presenters or animated cartoon characters—directly onto physical objects, gift boxes, and stages.' },
         { title: '12. 3D Product Configurator AR', cat: 'Immersive', tag: 'MODE 12 · 3D CONFIG', color: '#D9F93B', desc: 'Let buyers swap colors, materials, and parts live inside AR space with instant inquiry or checkout actions.' },
         { title: 'No-Code Visual & Logic Editor', cat: 'Studio', tag: 'STUDIO', color: '#141413', desc: 'Drag-and-drop 3D scenes, timeline animations, branching quizzes, and mini-game tap actions without writing code.' },
         { title: 'AI 3D & Texture Generator', cat: 'Studio', tag: 'AI TOOLS', color: '#141413', desc: 'Generate lightweight, mobile-optimized 3D props and playful textures directly inside ARWISDOM Studio.' },
@@ -151,8 +151,8 @@ const I18N = {
         { title: '07. 空間平面 SLAM (6DoF)', cat: 'Tracking', tag: '模式 07 · SLAM', color: '#1D5BFF', desc: '將真實比例的 3D 商品、家具或角色穩固放置於桌面、地板與戶外地面空間。' },
         { title: '08. 臉部追蹤與虛擬試戴 AR', cat: 'Tracking', tag: '模式 08 · 臉部', color: '#1D5BFF', desc: '瀏覽器原生臉部虛擬試戴（眼鏡、面具、帽飾、美妝）與免透過社群 App 的品牌濾鏡。' },
         { title: '09. 身體與手勢體感 AR', cat: 'Tracking', tag: '模式 09 · 手勢', color: '#1D5BFF', desc: '免觸控手勢控制與全身 AR 追蹤，完美應用於互動裝置、體感遊戲與虛擬試穿。' },
-        { title: '10. 360° AR 任意門', cat: 'Immersive', tag: '模式 10 · 任意門', color: '#D9F93B', desc: '舉起手機走進懸浮的 AR 傳送門，身歷其境探索 360° 品牌展間、美術館與奇幻場景。' },
-        { title: '11. 空間 AR 投影映射', cat: 'Immersive', tag: '模式 11 · AR 投影', color: '#D9F93B', desc: '將 1:1 全息立體影像、動態光影層與互動介面精準投影疊加於牆面、舞台、建築立面與實體商品。' },
+        { title: '10. 360° 全方位環境掃描 AR', cat: 'Immersive', tag: '模式 10 · 360° 掃描', color: '#D9F93B', desc: '全方位 360° 掃描周圍牆面、地板、天花板與空間網格，在完整環境中精準建構沉浸式互動場景與任意門。' },
+        { title: '11. AR 透明去背影片投影', cat: 'Immersive', tag: '模式 11 · AR 投影', color: '#D9F93B', desc: '將 Alpha 透明通道去背影片——包含真人導覽演出或生動卡通角色——直接投影於實體物件、禮盒、展台與牆面之上。' },
         { title: '12. 互動 3D 產品客製器 AR', cat: 'Immersive', tag: '模式 12 · 3D 客製', color: '#D9F93B', desc: '讓買家在 AR 空間內即時切換材質、顏色與配件，滿意後直接導流下單或預約。' },
         { title: '零程式碼視覺邏輯編輯器', cat: 'Studio', tag: '創作工具', color: '#141413', desc: '拖拉即可編排 3D 場景、時間軸動畫、互動問答與小遊戲點擊事件，無需撰寫程式。' },
         { title: '內建 AI 3D 建模與材質助手', cat: 'Studio', tag: 'AI 賦能', color: '#141413', desc: '於工作室內直接生成輕量化、針對手機優化的 3D 道具與創意材質。' },
@@ -264,8 +264,8 @@ const I18N = {
         { title: '07. 空間・平面SLAM (6DoF)', cat: 'Tracking', tag: 'MODE 07 · SLAM', color: '#1D5BFF', desc: 'テーブルや床、屋外空間に実寸大の3D商品・家具・キャラクターをリアルに固定配置。' },
         { title: '08. 顔認識・バーチャル試着 AR', cat: 'Tracking', tag: 'MODE 08 · 顔AR', color: '#1D5BFF', desc: 'ブラウザ標準でメガネ・マスク・帽子・コスメのバーチャル試着やブランド限定顔フィルターを実現。' },
         { title: '09. ボディ＆ハンドジェスチャー AR', cat: 'Tracking', tag: 'MODE 09 · ジェスチャー', color: '#1D5BFF', desc: '非接触ハンドジェスチャー操作と全身トラッキングで、体験型展示・ミニゲーム・バーチャル試着に対応。' },
-        { title: '10. 360° ARポータル', cat: 'Immersive', tag: 'MODE 10 · ポータル', color: '#D9F93B', desc: '空間に出現するARドアをくぐり抜け、360°バーチャルショールームやギャラリー、ブランド世界へ没入体験。' },
-        { title: '11. 空間ARプロジェクション', cat: 'Immersive', tag: 'MODE 11 · AR投影', color: '#D9F93B', desc: '実寸大の3Dホログラムや光のアニメーション、インタラクティブ層を壁面・ステージ・建物・実物製品へ空間投影。' },
+        { title: '10. 360° 全方位環境スキャンAR', cat: 'Immersive', tag: 'MODE 10 · 360°スキャン', color: '#D9F93B', desc: '壁・床・天井など周囲360°の空間メッシュを丸ごとスキャンし、部屋全体へ没入型ARシーンやポータルを自在に配置。' },
+        { title: '11. ARプロジェクション（透過動画）', cat: 'Immersive', tag: 'MODE 11 · AR投影', color: '#D9F93B', desc: '実写の人物プレゼンターやアニメキャラクターのアルファチャンネル透過動画を、実物オブジェクトやパッケージ上へ直接AR投影。' },
         { title: '12. 3D商品コンフィギュレーター AR', cat: 'Immersive', tag: 'MODE 12 · 3D設定', color: '#D9F93B', desc: 'AR空間上で色・素材・パーツをリアルタイムに変更し、そのまま購入・問い合わせ導線へ接続。' },
         { title: 'ノーコード・ロジックエディタ', cat: 'Studio', tag: '制作ツール', color: '#141413', desc: 'ドラッグ＆ドロップで3D配置、タイムライン演出、分岐クイズ、ミニゲームのタップ動作をコード不要で作成。' },
         { title: 'AI 3Dアセット＆テクスチャ生成', cat: 'Studio', tag: 'AI搭載', color: '#141413', desc: 'モバイル向けに軽量化された3Dオブジェクトやオリジナル質感をスタジオ内でAI生成。' },
@@ -749,10 +749,10 @@ const MODE_IMAGES = {
   4: 'assets/modes/mode-05.jpg',
   5: 'assets/arwisdom-toys.jpg',
   6: 'assets/arwisdom-launch.jpg',
-  7: 'assets/modes/mode-08.jpg',
+  7: 'assets/modes/mode-08.jpg?v=25',
   8: 'assets/modes/mode-09.jpg',
-  9: 'assets/modes/mode-10.jpg',
-  10: 'assets/modes/mode-04.jpg',
+  9: 'assets/modes/mode-10.jpg?v=25',
+  10: 'assets/modes/mode-11.jpg?v=25',
   11: 'assets/modes/mode-12.jpg'
 };
 
@@ -812,7 +812,7 @@ const APP_IMAGES = {
   tourism: 'assets/apps/app-tourism.jpg',
   design: 'assets/apps/app-design.jpg',
   drama: 'assets/apps/app-drama.jpg',
-  fnb: 'assets/apps/app-fnb.jpg',
+  fnb: 'assets/apps/app-fnb.jpg?v=25',
   museum: 'assets/apps/app-museum.jpg'
 };
 
