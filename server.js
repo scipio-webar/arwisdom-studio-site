@@ -58,6 +58,20 @@ app.get('/download/manual-:tier.pdf', (req, res) => {
   res.download(filePath, filename);
 });
 
+// Direct download routes for 16-page A4 Multi-Target + NFC Booklet & 48 Clean Trigger Images ZIP
+app.get('/download/booklet.pdf', (_req, res) => {
+  const filename = 'ARWISDOM_Studio_Interactive_AR_Booklet_A4_16P.pdf';
+  const filePath = path.join(__dirname, 'public', 'assets', filename);
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.download(filePath, filename);
+});
+app.get('/download/booklet-triggers.zip', (_req, res) => {
+  const filename = 'ARWISDOM_Booklet_Trigger_Images.zip';
+  const filePath = path.join(__dirname, 'public', 'assets', filename);
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.download(filePath, filename);
+});
+
 // SPA / root fallback
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
