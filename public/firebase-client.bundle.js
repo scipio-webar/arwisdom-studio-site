@@ -20488,6 +20488,11 @@ This typically indicates that your device does not have a healthy Internet conne
       );
     }
   };
+  function setDoc(e, t, n) {
+    e = __PRIVATE_cast(e, DocumentReference);
+    const r = __PRIVATE_cast(e.firestore, Firestore), i = __PRIVATE_applyFirestoreDataConverter(e.converter, t, n);
+    return executeWrite(r, [__PRIVATE_parseSetData(__PRIVATE_newUserDataReader(r), "setDoc", e._key, i, null !== e.converter, n).toMutation(e._key, Precondition.none())]);
+  }
   function deleteDoc(e) {
     return executeWrite(__PRIVATE_cast(e.firestore, Firestore), [new __PRIVATE_DeleteMutation(e._key, Precondition.none())]);
   }
@@ -20725,12 +20730,71 @@ This typically indicates that your device does not have a healthy Internet conne
       );
     });
   }
+  async function saveMappingProject({ id, name: name4, lang, projectJson, surfaceCount, createdAt }) {
+    const user = await ensureSignedIn();
+    if (!user) return null;
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const payload = {
+      ownerId: user.uid,
+      name: String(name4 || "Untitled Mapping").trim().slice(0, 120) || "Untitled Mapping",
+      lang: ["en", "zh-Hant", "ja"].includes(lang) ? lang : "en",
+      projectJson: String(projectJson || "{}").slice(0, 4e5),
+      surfaceCount: Number.isFinite(Number(surfaceCount)) ? Math.max(0, Math.min(200, Math.round(Number(surfaceCount)))) : 0,
+      createdAt: createdAt || now,
+      updatedAt: now
+    };
+    try {
+      if (id) {
+        await setDoc(doc(db, "mapping_projects", id), payload, { merge: false });
+        return { id, updatedAt: now, createdAt: payload.createdAt, user };
+      }
+      const ref = await addDoc(collection(db, "mapping_projects"), payload);
+      return { id: ref.id, updatedAt: now, createdAt: payload.createdAt, user };
+    } catch (err) {
+      handleFirestoreError(err, id ? OperationType2.UPDATE : OperationType2.CREATE, id ? `mapping_projects/${id}` : "mapping_projects");
+    }
+  }
+  async function deleteMappingProject(projectId) {
+    if (!auth.currentUser || !projectId) return;
+    try {
+      await deleteDoc(doc(db, "mapping_projects", projectId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType2.DELETE, `mapping_projects/${projectId}`);
+    }
+  }
+  function subscribeMappingProjects({ onProjects, onAuthChange }) {
+    let unsub = null;
+    return onAuthStateChanged(auth, (user) => {
+      if (unsub) {
+        unsub();
+        unsub = null;
+      }
+      if (onAuthChange) onAuthChange(user);
+      if (!user) {
+        if (onProjects) onProjects([]);
+        return;
+      }
+      const q2 = query(collection(db, "mapping_projects"), where("ownerId", "==", user.uid));
+      unsub = onSnapshot(
+        q2,
+        (snap) => {
+          const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+          if (onProjects) onProjects(docs);
+        },
+        (err) => handleFirestoreError(err, OperationType2.LIST, "mapping_projects")
+      );
+    });
+  }
   window.ARWISDOM_FIREBASE = {
     submitDemoRequest,
     deleteDemoRequest,
     submitTrialApplication,
     deleteTrialApplication,
     subscribeUserData,
+    saveMappingProject,
+    deleteMappingProject,
+    subscribeMappingProjects,
+    signInWithGoogle: ensureSignedIn,
     signOutUser: () => signOut(auth),
     getCurrentUser: () => auth.currentUser,
     isEmbedded: () => window.self !== window.top

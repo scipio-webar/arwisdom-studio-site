@@ -14,6 +14,7 @@ import {
   getFirestore,
   onSnapshot,
   query,
+  setDoc,
   where
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
@@ -184,12 +185,77 @@ function subscribeUserData({ onRequests, onTrials, onAuthChange }) {
   });
 }
 
+async function saveMappingProject({ id, name, lang, projectJson, surfaceCount, createdAt }) {
+  const user = await ensureSignedIn();
+  if (!user) return null;
+
+  const now = new Date().toISOString();
+  const payload = {
+    ownerId: user.uid,
+    name: String(name || 'Untitled Mapping').trim().slice(0, 120) || 'Untitled Mapping',
+    lang: ['en', 'zh-Hant', 'ja'].includes(lang) ? lang : 'en',
+    projectJson: String(projectJson || '{}').slice(0, 400000),
+    surfaceCount: Number.isFinite(Number(surfaceCount))
+      ? Math.max(0, Math.min(200, Math.round(Number(surfaceCount))))
+      : 0,
+    createdAt: createdAt || now,
+    updatedAt: now
+  };
+
+  try {
+    if (id) {
+      await setDoc(doc(db, 'mapping_projects', id), payload, { merge: false });
+      return { id, updatedAt: now, createdAt: payload.createdAt, user };
+    }
+    const ref = await addDoc(collection(db, 'mapping_projects'), payload);
+    return { id: ref.id, updatedAt: now, createdAt: payload.createdAt, user };
+  } catch (err) {
+    handleFirestoreError(err, id ? OperationType.UPDATE : OperationType.CREATE, id ? `mapping_projects/${id}` : 'mapping_projects');
+  }
+}
+
+async function deleteMappingProject(projectId) {
+  if (!auth.currentUser || !projectId) return;
+  try {
+    await deleteDoc(doc(db, 'mapping_projects', projectId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `mapping_projects/${projectId}`);
+  }
+}
+
+function subscribeMappingProjects({ onProjects, onAuthChange }) {
+  let unsub = null;
+  return onAuthStateChanged(auth, (user) => {
+    if (unsub) { unsub(); unsub = null; }
+    if (onAuthChange) onAuthChange(user);
+    if (!user) {
+      if (onProjects) onProjects([]);
+      return;
+    }
+    const q = query(collection(db, 'mapping_projects'), where('ownerId', '==', user.uid));
+    unsub = onSnapshot(
+      q,
+      (snap) => {
+        const docs = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+        if (onProjects) onProjects(docs);
+      },
+      (err) => handleFirestoreError(err, OperationType.LIST, 'mapping_projects')
+    );
+  });
+}
+
 window.ARWISDOM_FIREBASE = {
   submitDemoRequest,
   deleteDemoRequest,
   submitTrialApplication,
   deleteTrialApplication,
   subscribeUserData,
+  saveMappingProject,
+  deleteMappingProject,
+  subscribeMappingProjects,
+  signInWithGoogle: ensureSignedIn,
   signOutUser: () => signOut(auth),
   getCurrentUser: () => auth.currentUser,
   isEmbedded: () => window.self !== window.top
