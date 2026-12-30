@@ -121,7 +121,103 @@ export default {
       return new Response(request.method === 'HEAD' ? null : object.body, { headers });
     }
 
-    // 5. Serve static site assets from ./public
+    // 5. Video Mapping Studio — List / Save / Delete projects in D1
+    if (pathname === '/api/mapping-projects' && request.method === 'GET') {
+      if (!env.DB) {
+        return json({ ok: false, error: 'D1 binding DB is not configured.' }, 500);
+      }
+      const ownerId = (url.searchParams.get('ownerId') || '').trim();
+      if (!ownerId || ownerId.length > 128) {
+        return json({ ok: false, error: 'Valid ownerId is required.' }, 400);
+      }
+      const { results } = await env.DB.prepare(
+        `SELECT id, owner_id, name, lang, project_json, surface_count, created_at, updated_at
+         FROM mapping_projects WHERE owner_id = ?1 ORDER BY updated_at DESC LIMIT 50`
+      ).bind(ownerId).all();
+      return json({ ok: true, projects: results || [] });
+    }
+
+    if (pathname === '/api/mapping-projects' && request.method === 'POST') {
+      if (!env.DB) {
+        return json({ ok: false, error: 'D1 binding DB is not configured.' }, 500);
+      }
+      try {
+        const body = await request.json();
+        const ownerId = typeof body?.ownerId === 'string' ? body.ownerId.trim().slice(0, 128) : '';
+        const ownerEmail = typeof body?.ownerEmail === 'string' ? body.ownerEmail.trim().slice(0, 200) : '';
+        const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : 'Untitled Mapping';
+        const lang = ['en', 'zh-Hant', 'ja'].includes(body?.lang) ? body.lang : 'en';
+        const projectJson = typeof body?.projectJson === 'string' ? body.projectJson : '';
+        const surfaceCount = Number.isFinite(Number(body?.surfaceCount))
+          ? Math.max(0, Math.min(200, Math.round(Number(body.surfaceCount))))
+          : 0;
+
+        if (!ownerId || !projectJson || projectJson.length > 400000) {
+          return json({ ok: false, error: 'Valid ownerId and projectJson are required.' }, 400);
+        }
+
+        const id = typeof body?.id === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(body.id)
+          ? body.id
+          : `MAP-${generateRequestId().slice(4)}-${Date.now().toString(36)}`;
+        const now = new Date().toISOString();
+
+        await env.DB.prepare(
+          `INSERT INTO mapping_projects (id, owner_id, owner_email, name, lang, project_json, surface_count, created_at, updated_at)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)
+           ON CONFLICT(id) DO UPDATE SET
+             name = excluded.name,
+             lang = excluded.lang,
+             project_json = excluded.project_json,
+             surface_count = excluded.surface_count,
+             updated_at = excluded.updated_at
+           WHERE mapping_projects.owner_id = excluded.owner_id`
+        ).bind(id, ownerId, ownerEmail, name || 'Untitled Mapping', lang, projectJson, surfaceCount, now).run();
+
+        return json({ ok: true, id, updatedAt: now }, 201);
+      } catch (_err) {
+        return json({ ok: false, error: 'Invalid mapping project payload.' }, 400);
+      }
+    }
+
+    if (pathname.startsWith('/api/mapping-projects/') && request.method === 'DELETE') {
+      if (!env.DB) {
+        return json({ ok: false, error: 'D1 binding DB is not configured.' }, 500);
+      }
+      const id = decodeURIComponent(pathname.slice('/api/mapping-projects/'.length));
+      const ownerId = (url.searchParams.get('ownerId') || '').trim();
+      if (!id || !ownerId) {
+        return json({ ok: false, error: 'Project id and ownerId are required.' }, 400);
+      }
+      await env.DB.prepare('DELETE FROM mapping_projects WHERE id = ?1 AND owner_id = ?2')
+        .bind(id, ownerId)
+        .run();
+      return json({ ok: true, deleted: id });
+    }
+
+    // 6. Video Mapping Studio — Upload projection video / stage photo to R2
+    if (pathname === '/api/mapping-media' && request.method === 'POST') {
+      if (!env.MEDIA_BUCKET) {
+        return json({ ok: false, error: 'R2 binding MEDIA_BUCKET is not configured.' }, 500);
+      }
+      try {
+        const form = await request.formData();
+        const file = form.get('file');
+        const ownerId = String(form.get('ownerId') || 'anon').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64) || 'anon';
+        if (!file || typeof file === 'string') {
+          return json({ ok: false, error: 'Media file is required.' }, 400);
+        }
+        const safeName = String(file.name || 'media').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 80);
+        const key = `mapping/${ownerId}/${Date.now()}-${safeName}`;
+        await env.MEDIA_BUCKET.put(key, file.stream(), {
+          httpMetadata: { contentType: file.type || 'application/octet-stream' }
+        });
+        return json({ ok: true, key, url: `/media/${encodeURIComponent(key)}` }, 201);
+      } catch (_err) {
+        return json({ ok: false, error: 'Failed to upload media to R2.' }, 400);
+      }
+    }
+
+    // 7. Serve static site assets from ./public
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }

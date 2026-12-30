@@ -27,7 +27,7 @@ const I18N = {
       eyebrow: '12 WEBAR MODES + STUDIO PLATFORM',
       title: '12 AR Modes Inside ARWISDOM Studio Premium',
       sub: 'QR code, NFC tap, GPS geo-location, AI-powered AR avatars, spatial AR projection, 6DoF SLAM, and 360° portals—all running straight in the mobile browser with zero app downloads.',
-      cats: { All: '12 AR Modes', Activation: 'Activation (3)', Tracking: 'Tracking & AI (6)', Immersive: 'Immersive 3D (3)', Studio: 'Studio & Analytics (4)' },
+      cats: { All: '12 AR Modes', Activation: 'Activation (3)', Tracking: 'Tracking & AI (6)', Immersive: 'Immersive 3D (3)', Studio: 'Studio & Analytics (5)' },
       items: [
         { title: '01. QR Code Activation AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: 'Launch WebAR instantly from print books, packaging, billboards, menus, and event badges with dynamic, updatable QR kits.' },
         { title: '02. NFC Tap-to-Activate AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'Tap any smartphone to NFC-embedded toys, vinyl sleeves, business cards, or museum plaques to summon AR without opening a scanner.' },
@@ -44,7 +44,8 @@ const I18N = {
         { title: 'No-Code Visual & Logic Editor', cat: 'Studio', tag: 'STUDIO', color: '#141413', desc: 'Drag-and-drop 3D scenes, timeline animations, branching quizzes, and mini-game tap actions without writing code.' },
         { title: 'AI 3D & Texture Generator', cat: 'Studio', tag: 'AI TOOLS', color: '#141413', desc: 'Generate lightweight, mobile-optimized 3D props and playful textures directly inside ARWISDOM Studio.' },
         { title: 'White-Label Domain & 2-Click Embed', cat: 'Studio', tag: 'PUBLISHING', color: '#141413', desc: 'Publish on your own brand domain with custom loaders, or embed WebAR viewers on Shopify, WooCommerce, and custom sites.' },
-        { title: 'Real-Time Analytics & CRM Hooks', cat: 'Studio', tag: 'ANALYTICS', color: '#141413', desc: 'Track QR, NFC, and GPS activations, dwell time, CTA clicks, device mix, and conversions with GA4 & webhooks.' }
+        { title: 'Real-Time Analytics & CRM Hooks', cat: 'Studio', tag: 'ANALYTICS', color: '#141413', desc: 'Track QR, NFC, and GPS activations, dwell time, CTA clicks, device mix, and conversions with GA4 & webhooks.' },
+        { title: 'Video Mapping Authoring Studio', cat: 'Studio', tag: 'PREMIUM EXTRA', color: '#FF3B1D', ctaHref: '/video-mapping', ctaLabel: 'Launch Studio →', desc: 'Browser-native WebGL projection mapping workbench with perspective homography, mesh warping, edge feathering, cues, cloud save, and fullscreen projector output.' }
       ]
     },
     apps: {
@@ -103,7 +104,7 @@ const I18N = {
       addBtn: (n) => `Add ${n} to Bag`,
       items: [
         { id: 'creator-pro', name: 'Creator Basic', badge: 'ANNUAL PLAN · SOLO & EDUCATORS', quarterly: 2000, annual: 6000, oneTime: false, highlight: false, desc: '12-month annual subscription (annual upfront or quarterly payment) offering 4 AR modes (01 QR, 02 NFC, 03 GPS & 05 Image Tracking).', perks: ['4 AR modes included (01 QR · 02 NFC · 03 GPS · 05 Image Tracking)', '30 AR experiences included', '10,000 monthly AR views', '5 GB cloud storage', 'ARWISDOM Studio Basic Manual included'], manual: { title: 'ARWISDOM Studio Basic Operation Manual', meta: '4 AR Modes (01, 02, 03, 05) · Full Specs · 6 Pages (EN/繁中)', previewHref: 'assets/ARWISDOM_Studio_Basic_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-basic.pdf', filename: 'ARWISDOM_Studio_Basic_Operation_Manual.pdf' } },
-        { id: 'studio-premium', name: 'Creator Advance', badge: 'ANNUAL PLAN · MOST POPULAR', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12-month annual subscription (annual upfront or quarterly payment) equipped with all 12 AR modes for brands & agencies.', perks: ['Equipped with all 12 AR modes', '100,000 monthly AR views', '100 AR experiences included', '10 GB cloud storage', 'ARWISDOM Studio Premium Manual included', 'Custom domain available at extra cost'], manual: { title: 'ARWISDOM Studio Premium Operation Manual', meta: 'All 12 AR Modes (01–12) · Full Specs · 8 Pages (EN/繁中)', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
+        { id: 'studio-premium', name: 'Creator Advance', badge: 'ANNUAL PLAN · MOST POPULAR', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12-month annual subscription (annual upfront or quarterly payment) equipped with all 12 AR modes for brands & agencies.', perks: ['Equipped with all 12 AR modes', 'Bonus: Video Mapping Authoring Studio (Cloud Sync + Clean Output)', '100,000 monthly AR views', '100 AR experiences included', '10 GB cloud storage', 'ARWISDOM Studio Premium Manual included', 'Custom domain available at extra cost'], manual: { title: 'ARWISDOM Studio Premium Operation Manual', meta: 'All 12 AR Modes (01–12) · Full Specs · 8 Pages (EN/繁中)', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
         { id: 'turnkey-campaign', name: 'Turnkey / Custom-Built AR', badge: 'CUSTOM BUILT · FROM HK$13,800', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'Our ARWISDOM creative engineers design, model, build, and launch your bespoke WebAR campaign (starting from HK$13,800).', perks: ['Custom 3D modeling & playful character animation', 'Bespoke UX for launch, toy, book, or retail', 'Cross-platform QA on iOS, Android, PC & Mac', 'Print-ready QR kit & website embed snippet', 'Dedicated launch support & analytics report'] },
         { id: 'school-account', name: 'School Account', badge: 'EDUCATION CAMPUS · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Campus-wide WebAR platform empowering teachers and students to create and publish unlimited AR experiences.', perks: ['Up to 1,000 accounts for teachers & students', '100 GB cloud storage for 3D & media assets', 'Unique custom domain name for your school', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)', 'Unlimited AR experiences across iOS, Android, PC & Mac'] },
         { id: 'ngo-special', name: 'Charity / NGO Special Plan', badge: 'CHARITY & NGO SPECIAL · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: 'Dedicated annual WebAR grant-tier plan tailored for registered charity organisations and non-profits (NGOs).', perks: ['Up to 10 coworker accounts with shared workspace', '100 GB cloud storage for campaigns & exhibitions', 'Unlimited AR experiences for outreach & fundraising', 'Unique custom domain name for your organisation', '100,000 clicks/day (annual limit: 1,000,000 clicks/yr)'] }
@@ -151,7 +152,7 @@ const I18N = {
       eyebrow: '12 大 WEBAR 模式 + 工作室平台',
       title: 'ARWISDOM Studio Premium 完整 12 種 AR 模式',
       sub: '涵蓋 QR Code、NFC 感應、GPS 定位、AI 智能虛擬化身、空間 AR 投影、6DoF 平面追蹤與 360° 任意門，全數免下載 App 直接於手機瀏覽器運行。',
-      cats: { All: '12 種 AR 模式', Activation: '啟動觸發 (3)', Tracking: '追蹤與 AI (6)', Immersive: '沉浸 3D (3)', Studio: '工作室與分析 (4)' },
+      cats: { All: '12 種 AR 模式', Activation: '啟動觸發 (3)', Tracking: '追蹤與 AI (6)', Immersive: '沉浸 3D (3)', Studio: '工作室與分析 (5)' },
       items: [
         { title: '01. QR Code 即掃啟動 AR', cat: 'Activation', tag: '模式 01 · QR', color: '#FF3B1D', desc: '從實體書籍、包裝盒、戶外看板、菜單與活動識別證一掃即啟，支援隨時更新內容的動態 QR 套件。' },
         { title: '02. NFC 輕觸感應 AR', cat: 'Activation', tag: '模式 02 · NFC', color: '#FF3B1D', desc: '手機輕靠內嵌 NFC 晶片的公仔、黑膠唱片、名片或展覽說明牌，免開掃描器直接召喚 AR 體驗。' },
@@ -168,7 +169,8 @@ const I18N = {
         { title: '零程式碼視覺邏輯編輯器', cat: 'Studio', tag: '創作工具', color: '#141413', desc: '拖拉即可編排 3D 場景、時間軸動畫、互動問答與小遊戲點擊事件，無需撰寫程式。' },
         { title: '內建 AI 3D 建模與材質助手', cat: 'Studio', tag: 'AI 賦能', color: '#141413', desc: '於工作室內直接生成輕量化、針對手機優化的 3D 道具與創意材質。' },
         { title: '白牌自訂網域與兩鍵嵌入', cat: 'Studio', tag: '發佈整合', color: '#141413', desc: '綁定專屬品牌網域與自訂載入畫面，或兩鍵嵌入 Shopify、WooCommerce 與品牌官網。' },
-        { title: '即時數據分析與 CRM 串接', cat: 'Studio', tag: '成效洞察', color: '#141413', desc: '即時追蹤 QR、NFC 與 GPS 啟動次數、停留時長、點擊轉換率，並無縫串接 GA4 與 Webhook。' }
+        { title: '即時數據分析與 CRM 串接', cat: 'Studio', tag: '成效洞察', color: '#141413', desc: '即時追蹤 QR、NFC 與 GPS 啟動次數、停留時長、點擊轉換率，並無縫串接 GA4 與 Webhook。' },
+        { title: '光雕投影映射工作室（Video Mapping）', cat: 'Studio', tag: '尊榮加值功能', color: '#FF3B1D', ctaHref: '/video-mapping', ctaLabel: '啟動光雕工作室 →', desc: '瀏覽器原生 WebGL 光雕投影編排工具：支援透視四邊形與曲面網格變形、邊緣融合羽化、遮罩、雲端儲存與全螢幕無浮水印投影輸出。' }
       ]
     },
     apps: {
@@ -227,7 +229,7 @@ const I18N = {
       addBtn: (n) => `加入「${n}」`,
       items: [
         { id: 'creator-pro', name: 'Creator Basic 創作者基礎版', badge: '12 個月年約 · 教育與獨立創作', quarterly: 2000, annual: 6000, oneTime: false, highlight: false, desc: '12 個月年約訂閱方案（可選一次年繳 HK$6,000 或季繳 HK$2,000），提供 4 種 AR 模式（01 二維碼、02 NFC 感應、03 GPS 定位、05 單圖追蹤；不含 AI 模式）。', perks: ['支援 4 種 AR 模式（01 二維碼 · 02 NFC · 03 GPS · 05 單圖追蹤）', '包含 30 個 AR 互動體驗', '每月 10,000 次 AR 瀏覽額度', '5 GB 雲端儲存空間', '附贈 ARWISDOM Studio Basic 操作手冊'], manual: { title: 'ARWISDOM Studio Basic 操作手冊', meta: '4 種 AR 模式 (01/02/03/05) · 完整方案規格 · 6 頁中英雙語', previewHref: 'assets/ARWISDOM_Studio_Basic_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-basic.pdf', filename: 'ARWISDOM_Studio_Basic_Operation_Manual.pdf' } },
-        { id: 'studio-premium', name: 'Creator Advance 創作者進階版', badge: '12 個月年約 · 最受歡迎', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12 個月年約訂閱方案（可選一次年繳 HK$15,000 或季繳 HK$5,000），完整配備 12 種專業 AR 模式。', perks: ['完整配備 12 種專業 AR 模式', '每月 100,000 次 AR 瀏覽額度', '包含 100 個 AR 互動體驗', '10 GB 雲端儲存空間', '附贈 ARWISDOM Studio Premium 操作手冊', '可另行加購專屬自訂網域（Custom Domain）'], manual: { title: 'ARWISDOM Studio Premium 操作手冊', meta: '完整 12 種 AR 模式 (01–12) · 專業規格 · 8 頁中英雙語', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
+        { id: 'studio-premium', name: 'Creator Advance 創作者進階版', badge: '12 個月年約 · 最受歡迎', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12 個月年約訂閱方案（可選一次年繳 HK$15,000 或季繳 HK$5,000），完整配備 12 種專業 AR 模式。', perks: ['完整配備 12 種專業 AR 模式', '加贈：光雕投影映射工作室（雲端同步 + 無浮水印輸出）', '每月 100,000 次 AR 瀏覽額度', '包含 100 個 AR 互動體驗', '10 GB 雲端儲存空間', '附贈 ARWISDOM Studio Premium 操作手冊', '可另行加購專屬自訂網域（Custom Domain）'], manual: { title: 'ARWISDOM Studio Premium 操作手冊', meta: '完整 12 種 AR 模式 (01–12) · 專業規格 · 8 頁中英雙語', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
         { id: 'turnkey-campaign', name: '客製化旗艦專案製作', badge: '客製開發 · HK$13,800 起', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: '由 ARWISDOM 創意工程團隊為您從零規劃、建模、開發至上線旗艦級 WebAR 活動（HK$13,800 起）。', perks: ['專屬 3D 角色與產品建模動畫製作', '新品發表、AR 玩具、繪本或零售客製 UX', 'iOS、Android、PC 與 Mac 跨平台實機測試', '印刷級 QR 套件與官網嵌入程式碼', '專屬上線護航與完整成效結案報告'] },
         { id: 'school-account', name: '學校教育專屬帳號方案', badge: '學校校園年繳方案 · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為中小學、大專院校與教育機構打造的全校級 WebAR 創作與教學平台。', perks: ['最多支援 1,000 個教師及學生帳號', '100 GB 雲端儲存空間（3D 與影音素材）', '專屬獨立學校網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）', '無限個 AR 互動體驗（支援 iOS / Android / PC / Mac）'] },
         { id: 'ngo-special', name: '慈善機構／NGO 專屬方案', badge: '慈善與非牟利組織優惠 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '專為註冊慈善機構與非牟利組織（NGO）提供的公益優惠年繳方案，助力社區推廣與籌款展覽。', perks: ['最多支援 10 個同工協作帳號', '100 GB 雲端儲存空間', '無限個 AR 互動體驗，推動公益教育與展覽', '專屬獨立機構網域名稱（Unique Domain）', '每日最高 100,000 次點擊（全年上限 1,000,000 次）'] }
@@ -275,7 +277,7 @@ const I18N = {
       eyebrow: '12種類のWEBARモード + 制作スタジオ',
       title: 'ARWISDOM Studio Premium の全12種ARモード',
       sub: 'QRコード、NFCタッチ、GPSロケーション、AI搭載ARアバター、空間ARプロジェクション、6DoF SLAM、360°ポータルまでアプリ不要で完結。',
-      cats: { All: '12種のARモード', Activation: '起動トリガー (3)', Tracking: '認識・AI (6)', Immersive: '没入3D (3)', Studio: '制作・分析 (4)' },
+      cats: { All: '12種のARモード', Activation: '起動トリガー (3)', Tracking: '認識・AI (6)', Immersive: '没入3D (3)', Studio: '制作・分析 (5)' },
       items: [
         { title: '01. QRコード起動 AR', cat: 'Activation', tag: 'MODE 01 · QR', color: '#FF3B1D', desc: '書籍、パッケージ、屋外看板、メニュー、イベントパスからカメラで即起動。中身を後から更新できる動的QRに対応。' },
         { title: '02. NFCタッチ起動 AR', cat: 'Activation', tag: 'MODE 02 · NFC', color: '#FF3B1D', desc: 'NFC内蔵トイ、レコードジャケット、名刺、美術館プレートにスマホをかざすだけでスキャン不要のAR体験を起動。' },
@@ -292,7 +294,8 @@ const I18N = {
         { title: 'ノーコード・ロジックエディタ', cat: 'Studio', tag: '制作ツール', color: '#141413', desc: 'ドラッグ＆ドロップで3D配置、タイムライン演出、分岐クイズ、ミニゲームのタップ動作をコード不要で作成。' },
         { title: 'AI 3Dアセット＆テクスチャ生成', cat: 'Studio', tag: 'AI搭載', color: '#141413', desc: 'モバイル向けに軽量化された3Dオブジェクトやオリジナル質感をスタジオ内でAI生成。' },
         { title: '独自ドメイン＆2クリック埋め込み', cat: 'Studio', tag: '配信・連携', color: '#141413', desc: '自社ドメインでの透かしなし配信や、Shopify・WooCommerce・ブランドLPへの簡単埋め込みに対応。' },
-        { title: 'リアルタイム分析＆CRM連携', cat: 'Studio', tag: '効果測定', color: '#141413', desc: 'QR・NFC・GPS別の起動数、滞在時間、CTAクリック率を可視化しGA4やWebhookへシームレス連携。' }
+        { title: 'リアルタイム分析＆CRM連携', cat: 'Studio', tag: '効果測定', color: '#141413', desc: 'QR・NFC・GPS別の起動数、滞在時間、CTAクリック率を可視化しGA4やWebhookへシームレス連携。' },
+        { title: 'ビデオマッピング制作スタジオ', cat: 'Studio', tag: 'プレミアム特典', color: '#FF3B1D', ctaHref: '/video-mapping', ctaLabel: 'スタジオを起動 →', desc: 'ブラウザ標準WebGLプロジェクションマッピング制作ツール。透視ホモグラフィ・曲面メッシュ変形・エッジ融合・クラウド保存・透かしなし全画面投影に対応。' }
       ]
     },
     apps: {
@@ -351,7 +354,7 @@ const I18N = {
       addBtn: (n) => `${n} を追加`,
       items: [
         { id: 'creator-pro', name: 'Creator Basic', badge: '年間契約 · 教育・個人クリエイター', quarterly: 2000, annual: 6000, oneTime: false, highlight: false, desc: '12ヶ月年間契約（年額一括 HK$6,000 または四半期払い HK$2,000）。4種のARモード（01 QR・02 NFC・03 GPS・05 画像認識／AIモード除く）を搭載。', perks: ['4種類のARモードを搭載（01 QR・02 NFC・03 GPS・05 画像認識）', '30件のAR体験を作成可能', '月間10,000 ARビュー付属', '5 GB クラウドストレージ付属', 'ARWISDOM Studio Basic 操作マニュアル付属'], manual: { title: 'ARWISDOM Studio Basic 操作マニュアル', meta: '4種ARモード (01/02/03/05)・詳細仕様・全6ページ（英／繁中）', previewHref: 'assets/ARWISDOM_Studio_Basic_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-basic.pdf', filename: 'ARWISDOM_Studio_Basic_Operation_Manual.pdf' } },
-        { id: 'studio-premium', name: 'Creator Advance', badge: '年間契約 · 一番人気', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12ヶ月年間契約（年額一括 HK$15,000 または四半期払い HK$5,000）。全12種のARモードを標準搭載。', perks: ['全12種類のARモードを標準搭載', '月間100,000 ARビュー付属', '100件のAR体験を作成可能', '10 GB クラウドストレージ付属', 'ARWISDOM Studio Premium 操作マニュアル付属', '独自ドメイン対応は追加オプション'], manual: { title: 'ARWISDOM Studio Premium 操作マニュアル', meta: '全12種ARモード (01–12)・詳細仕様・全8ページ（英／繁中）', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
+        { id: 'studio-premium', name: 'Creator Advance', badge: '年間契約 · 一番人気', quarterly: 5000, annual: 15000, oneTime: false, highlight: true, desc: '12ヶ月年間契約（年額一括 HK$15,000 または四半期払い HK$5,000）。全12種のARモードを標準搭載。', perks: ['全12種類のARモードを標準搭載', '特典：ビデオマッピング制作スタジオ（クラウド同期＋透かしなし出力）', '月間100,000 ARビュー付属', '100件のAR体験を作成可能', '10 GB クラウドストレージ付属', 'ARWISDOM Studio Premium 操作マニュアル付属', '独自ドメイン対応は追加オプション'], manual: { title: 'ARWISDOM Studio Premium 操作マニュアル', meta: '全12種ARモード (01–12)・詳細仕様・全8ページ（英／繁中）', previewHref: 'assets/ARWISDOM_Studio_Premium_Operation_Manual.pdf?v=37', downloadHref: '/download/manual-premium.pdf', filename: 'ARWISDOM_Studio_Premium_Operation_Manual.pdf' } },
         { id: 'turnkey-campaign', name: 'カスタムAR制作パック', badge: '丸ごとお任せ · HK$13,800〜', quarterly: 13800, annual: 13800, oneTime: true, highlight: false, desc: 'ARWISDOM専門チームが企画・3D制作・UX設計・公開までワンストップで担当します（HK$13,800〜）。', perks: ['オリジナル3Dモデリング＆キャラクター演出', 'ローンチ・トイ・出版・小売向けカスタムUX', 'iOS・Android・PC・Mac クロスプラットフォームQA検証', '印刷対応QRキット＆Webサイト埋め込みコード', 'ローンチ伴走サポート＆効果測定レポート'] },
         { id: 'school-account', name: '学校アカウントプラン', badge: '教育機関向け年額プラン · ANNUAL', badgeBg: '#1D5BFF', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '教員と生徒全員で無制限にAR体験を制作・公開できる学校・キャンパス向け年額プラン。', perks: ['教員・生徒アカウント最大1,000名まで対応', '100 GB クラウドストレージ付属', '学校専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）', 'AR体験の作成数無制限（iOS・Android・PC・Mac対応）'] },
         { id: 'ngo-special', name: '慈善団体・NGO特別プラン', badge: '非営利・慈善団体特別優遇 · ANNUAL', badgeBg: '#FF3B1D', badgeFg: '#FAF7F0', institutional: true, quarterly: 12800, annual: 12800, oneTime: false, annualOnly: true, highlight: false, desc: '登録慈善団体・非営利組織（NGO）向けの年額特別プラン。啓発・展示・寄付キャンペーンに最適。', perks: ['スタッフ協働アカウント最大10名まで対応', '100 GB クラウドストレージ付属', 'AR体験の作成数無制限で啓発・展示を支援', '団体専用の独自ドメイン名（Unique Domain）', '1日最大100,000クリック（年間上限100万クリック）'] }
@@ -409,6 +412,12 @@ function renderAll() {
   const navVideoEl = document.getElementById('nav-video');
   if (navVideoEl) navVideoEl.textContent = videoNavLabels[state.lang] || videoNavLabels.en;
   document.getElementById('nav-features').textContent = d.nav.features;
+  const mappingNavLabels = { en: 'Video Mapping', 'zh-Hant': '光雕投影', ja: 'ビデオマッピング' };
+  const navMappingEl = document.getElementById('nav-mapping');
+  if (navMappingEl) {
+    navMappingEl.textContent = mappingNavLabels[state.lang] || mappingNavLabels.en;
+    navMappingEl.href = `/video-mapping?lang=${encodeURIComponent(state.lang)}`;
+  }
   document.getElementById('nav-apps').textContent = d.nav.apps;
   const trialNavLabels = { en: '30-Day Trial', 'zh-Hant': '30天免費試用', ja: '30日間無料試用' };
   const heroTrialCta = { en: 'Apply 30-Day Free Trial →', 'zh-Hant': '申請 30 天免費試用 →', ja: '30日間無料トライアル申込 →' };
@@ -907,6 +916,9 @@ function renderFeatures() {
     const visual = imgSrc
       ? `<img src="${imgSrc}" alt="${f.title}" loading="lazy" />`
       : (MODE_SVGS[f._idx] || MODE_SVGS[0]);
+    const ctaHtml = f.ctaHref
+      ? `<div style="margin-top:8px;"><a href="${f.ctaHref}?lang=${encodeURIComponent(state.lang)}" class="btn btn-citrus" style="padding:7px 12px;font-size:12px;">${f.ctaLabel || 'Launch →'}</a></div>`
+      : '';
     return `
       <article class="feature-card">
         <div class="feature-art">${visual}</div>
@@ -916,9 +928,52 @@ function renderFeatures() {
         </div>
         <h3 style="margin:0;font-size:16px;">${f.title}</h3>
         <p style="margin:0;font-size:14px;color:var(--muted);">${f.desc}</p>
+        ${ctaHtml}
       </article>
     `;
   }).join('');
+
+  const spotlightEl = document.getElementById('video-mapping-spotlight');
+  if (spotlightEl) {
+    const vmCopy = {
+      en: {
+        badge: 'STUDIO PREMIUM EXTRA FEATURE · LIVE WEBGL TOOL',
+        title: 'Video Mapping Authoring Studio',
+        desc: 'Warp videos, live camera feeds, and generative shaders onto real-world architecture, exhibition booths, and stage props directly in your browser. Includes exact 3×3 perspective homography, 4×4 mesh warping, edge feathering, blackout masks, cues, Cloud Save (Firestore + D1/R2), and clean fullscreen projector output.',
+        cta: 'Launch Video Mapping Studio →',
+        chips: ['WebGL Homography', '4×4 Mesh Warp', 'Edge Blending', 'Cloud Sync', 'Projector Output']
+      },
+      'zh-Hant': {
+        badge: 'STUDIO PREMIUM 尊榮加值功能 · 線上 WEBGL 光雕工具',
+        title: 'ARWISDOM 光雕投影映射工作室（Video Mapping Studio）',
+        desc: '免安裝軟體，直接在瀏覽器完成建築光雕、展位裸眼投影與舞台道具映射！內建精準 3×3 透視變形、4×4 曲面網格、邊緣融合羽化、多邊形遮罩、場景快照、雲端同步（Firestore + Cloudflare D1/R2）與無浮水印全螢幕投影輸出。',
+        cta: '立即啟動光雕投影工作室 →',
+        chips: ['WebGL 透視變形', '4×4 曲面網格', '邊緣融合羽化', '雲端專案同步', '全螢幕投影輸出']
+      },
+      ja: {
+        badge: 'STUDIO PREMIUM プレミアム追加機能 · WEBGL ツール',
+        title: 'ARWISDOM ビデオマッピング制作スタジオ',
+        desc: '専用ソフト不要で、ブラウザから建築物・展示ブース・ステージ造形へ映像やライブカメラを直接プロジェクションマッピング。正確な3×3透視ホモグラフィ、4×4曲面メッシュ変形、エッジ融合、マスク、クラウド同期（Firestore + D1/R2）、透かしなし全画面出力に対応。',
+        cta: 'ビデオマッピングスタジオを起動 →',
+        chips: ['WebGL 透視変換', '4×4 メッシュ変形', 'エッジ融合', 'クラウド同期', '全画面投影出力']
+      }
+    }[state.lang] || {};
+    spotlightEl.innerHTML = `
+      <div style="background:#141413;color:#FAF7F0;border:2px solid #141413;border-radius:18px;padding:24px 26px;box-shadow:4px 4px 0px #FF3B1D;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="flex:1;min-width:260px;">
+          <span class="tag-pill mono" style="background:#D9F93B;color:#141413;display:inline-block;margin-bottom:10px;">${vmCopy.badge}</span>
+          <h3 style="margin:0 0 8px;font-size:22px;color:#FAF7F0;">${vmCopy.title}</h3>
+          <p style="margin:0 0 14px;font-size:14px;color:rgba(250,247,240,0.82);max-width:720px;line-height:1.6;">${vmCopy.desc}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${(vmCopy.chips || []).map(c => `<span class="mono" style="font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid rgba(250,247,240,0.28);color:#D9F93B;">${c}</span>`).join('')}
+          </div>
+        </div>
+        <div style="flex-shrink:0;">
+          <a href="/video-mapping?lang=${encodeURIComponent(state.lang)}" class="btn btn-citrus" style="padding:13px 22px;font-size:14px;font-weight:800;">${vmCopy.cta}</a>
+        </div>
+      </div>
+    `;
+  }
 }
 
 const APP_IMAGES = {

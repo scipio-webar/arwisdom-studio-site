@@ -28,3 +28,18 @@ CREATE TABLE IF NOT EXISTS webar_assets (
 
 CREATE INDEX IF NOT EXISTS idx_webar_assets_category
   ON webar_assets (category);
+
+CREATE TABLE IF NOT EXISTS mapping_projects (
+  id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  owner_email TEXT,
+  name TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'en',
+  project_json TEXT NOT NULL,
+  surface_count INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_mapping_projects_owner
+  ON mapping_projects (owner_id, updated_at DESC);
